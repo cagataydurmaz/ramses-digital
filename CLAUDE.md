@@ -49,5 +49,5 @@ Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayr�
 - Derinleşme sırası: Kocaeli → İstanbul → Sakarya → İzmir → Ankara (24 Kasım'da hepsinin ilk turu yapıldı). Yeni ilçe/sektör sayfası yalnızca Search Console'da o ilçe/hizmet adıyla ~10+ gösterim varsa açılır.
 - Sektör × şehir: `sektorSehir.ts`'de içerik yazılan şehir+meslek kombinasyonu otomatik sayfa olur (Kocaeli'de 10 sektör).
 - Üst alan (hero) düzeni: solda başlık, sağda sayfaya özel telefon animasyonu (`src/components/telefon/*`, `GoogleAramaAnimasyonu`).
-- Formlar ve asistan e-posta değil WhatsApp'a gönderir (`src/lib/whatsapp.ts`); Gmail görünür yerlerde kullanılmaz.
+- Formlar ve asistan e-posta değil WhatsApp'a gönderir (`src/lib/whatsapp.ts`); e-posta (ramsesdijital@gmail.com) yalnızca iletişim, gizlilik ve çerez sayfalarında görünür.
 - 1 Aralık aylık raporundan sonra İç Anadolu + Karadeniz için veri bazlı karar.

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import KurucuKutusu from '@/components/KurucuKutusu'
 import { trackLead } from '@/lib/tracking'
-import { Phone, MessageCircle, Clock, Send, CheckCircle2, Loader2, MapPin } from 'lucide-react'
+import { Phone, MessageCircle, Clock, Send, CheckCircle2, Loader2, MapPin, Mail } from 'lucide-react'
 import { waMesaj, waLink, whatsappAc } from '@/lib/whatsapp'
 
 const services = [
@@ -145,6 +145,17 @@ export default function ContactPage() {
                       <p className="text-white text-sm font-medium mb-0.5">WhatsApp</p>
                       <a href="https://wa.me/905355601936" className="text-zinc-400 hover:text-white text-sm transition-colors">
                         0535 560 19 36
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 bg-blue-500/10 rounded-xl flex items-center justify-center shrink-0">
+                      <Mail size={16} className="text-blue-400" />
+                    </div>
+                    <div>
+                      <p className="text-white text-sm font-medium mb-0.5">E-posta</p>
+                      <a href="mailto:ramsesdijital@gmail.com" className="text-zinc-400 hover:text-white text-sm transition-colors">
+                        ramsesdijital@gmail.com
                       </a>
                     </div>
                   </div>
