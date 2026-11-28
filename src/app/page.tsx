@@ -422,15 +422,15 @@ export default function HomePage() {
           <div className="mobile-hide-blur absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.09)_0%,rgba(59,130,246,0.03)_40%,transparent_70%)] rounded-full" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
+          <div className="istatistik-serit grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
             {stats.map((stat, i) => {
               const Icon = stat.icon
               const c = statColorMap[stat.color]
               return (
                 <FadeIn key={stat.label} delay={i * 0.1}>
                   {/* Mobilde yatay ve kısa: ikon solda, rakam ve etiket yanında */}
-                  <div className="group flex items-center gap-2.5 sm:block sm:text-center bg-white/[0.02] border border-white/[0.14] rounded-2xl p-3 sm:py-6 sm:px-3 card-hover">
-                    <div className={`w-9 h-9 sm:w-11 sm:h-11 shrink-0 sm:mx-auto sm:mb-3 rounded-xl ${c.bg} flex items-center justify-center ${c.bgHover} transition-colors`}>
+                  <div className="istatistik-hucre group flex items-center gap-2.5 sm:block sm:text-center bg-white/[0.02] border border-white/[0.14] rounded-2xl p-3 sm:py-6 sm:px-3 card-hover">
+                    <div className={`istatistik-ikon w-9 h-9 sm:w-11 sm:h-11 shrink-0 sm:mx-auto sm:mb-3 rounded-xl ${c.bg} flex items-center justify-center ${c.bgHover} transition-colors`}>
                       <Icon size={17} className={c.text} />
                     </div>
                     <div className="min-w-0">

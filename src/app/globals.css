@@ -637,3 +637,11 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
 .tema-acik .post-content .stat-label { color: #667085; }
 .tema-acik .post-content .callout { background: #ECFDF5; border-color: #A7F3D0; }
 .tema-acik .post-content .callout-title { color: #047857; }
+
+/* Ana sayfa istatistikleri: masaüstünde tek sade şerit (kart yok, ikon yok, ince ayraç) */
+@media (min-width: 1024px) {
+  .istatistik-serit { gap: 0; background: #FFFFFF; border: 1px solid #E4E9F2; border-radius: 1rem; }
+  .istatistik-serit > * + * { border-left: 1px solid #E4E9F2; }
+  .istatistik-serit .istatistik-hucre { background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none !important; transform: none !important; padding: 1.75rem 1rem; }
+  .istatistik-serit .istatistik-ikon { display: none; }
+}
