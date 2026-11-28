@@ -153,7 +153,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               {/* Sosyal medya linkleri — aria-label ile ekran okuyucu desteği */}
               <a
-                href="https://instagram.com/ramses.digital"
+                href="https://www.instagram.com/ramsesdijital/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram sayfamızı ziyaret edin"
