@@ -23,7 +23,7 @@ export default function GizlilikPolitikasiPage() {
             </p>
             <div className="mt-3 bg-white/[0.03] border border-white/[0.06] rounded-xl p-4">
               <p><strong className="text-white">İşletme Adı:</strong> Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı</p>
-              <p className="mt-1"><strong className="text-white">E-posta:</strong> ramsesdigitalagency@gmail.com</p>
+              <p className="mt-1"><strong className="text-white">E-posta:</strong> ramsesdijital@gmail.com</p>
               <p className="mt-1"><strong className="text-white">Telefon:</strong> +90 (535) 560 19 36</p>
             </div>
           </section>
@@ -100,8 +100,8 @@ export default function GizlilikPolitikasiPage() {
             </ul>
             <p className="mt-3">
               Bu haklarınızı kullanmak için{' '}
-              <a href="mailto:ramsesdigitalagency@gmail.com" className="text-blue-400 hover:text-blue-300">
-                ramsesdigitalagency@gmail.com
+              <a href="mailto:ramsesdijital@gmail.com" className="text-blue-400 hover:text-blue-300">
+                ramsesdijital@gmail.com
               </a>{' '}
               adresine yazılı başvuruda bulunabilirsiniz.
             </p>

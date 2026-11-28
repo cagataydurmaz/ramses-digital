@@ -146,7 +146,7 @@ export default function RootLayout({
                 address: { '@type': 'PostalAddress', streetAddress: 'Körfez Mah. Sanayi Cd., Berk Sk., Dolphin AVM Kat:2', postalCode: '41050', addressLocality: 'İzmit', addressRegion: 'Kocaeli', addressCountry: 'TR' },
                 hasMap: 'https://maps.app.goo.gl/xKzk4Q5VCeK4ePbz6',
                 founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu' },
-                email: 'ramsesdigitalagency@gmail.com',
+                email: 'ramsesdijital@gmail.com',
                 openingHoursSpecification: [
                   {
                     '@type': 'OpeningHoursSpecification',

@@ -35,7 +35,7 @@ export default function IletisimLayout({ children }: { children: React.ReactNode
               '@type': 'Organization',
               name: 'Ramses Dijital',
               telephone: '+905355601936',
-              email: 'ramsesdigitalagency@gmail.com',
+              email: 'ramsesdijital@gmail.com',
               openingHoursSpecification: [
                 {
                   '@type': 'OpeningHoursSpecification',
