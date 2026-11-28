@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/hizmetler', label: 'Hizmetler' },
   { href: '/hakkimizda', label: 'Hakkımızda' },
   { href: '/portfolyo', label: 'Portföy' },
+  { href: '/urunler', label: 'Ürünlerimiz' },
   { href: '/blog', label: 'Blog' },
   { href: '/iletisim', label: 'İletişim' },
 ]
@@ -29,6 +30,7 @@ const mobilHizmetler = [
 ]
 const mobilSayfalar = [
   { href: '/portfolyo', label: 'Portföy' },
+  { href: '/urunler', label: 'Ürünlerimiz' },
   { href: '/blog', label: 'Blog' },
   { href: '/hakkimizda', label: 'Hakkımızda' },
   { href: '/iletisim', label: 'İletişim' },

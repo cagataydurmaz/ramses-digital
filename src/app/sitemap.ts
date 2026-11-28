@@ -106,6 +106,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/yazilim-ajansi' },
     { path: '/hakkimizda' },
     { path: '/portfolyo' },
+    { path: '/urunler' },
+    { path: '/urunler/psikorapor' },
     { path: '/blog' },
     { path: '/iletisim' },
     { path: '/teklif-al' },

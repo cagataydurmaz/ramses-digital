@@ -20,6 +20,7 @@ const quickLinks = [
   { href: '/sehirler', label: 'Şehirler' },
   { href: '/hakkimizda', label: 'Hakkımızda' },
   { href: '/portfolyo', label: 'Portföy' },
+  { href: '/urunler', label: 'Ürünlerimiz' },
   { href: '/blog', label: 'Blog' },
   { href: '/iletisim', label: 'İletişim' },
   { href: '/teklif-al', label: 'AI Teklif Al' },

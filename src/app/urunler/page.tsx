@@ -1,0 +1,104 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Image from 'next/image'
+import { ArrowRight, Boxes, Code2, FileText, Workflow } from 'lucide-react'
+import KisaOzet from '@/components/KisaOzet'
+
+const URL = 'https://ramsesdigital.com/urunler'
+
+export const metadata: Metadata = {
+  title: 'Ürünlerimiz: Hazır Yazılım Çözümleri | Ramses Dijital',
+  description:
+    'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri. PsikoRapor: psikologlar için otomatik test puanlama ve e-postayla raporlama.',
+  alternates: { canonical: URL },
+  openGraph: {
+    title: 'Ürünlerimiz — Ramses Dijital',
+    description: 'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri: PsikoRapor ve size özel çözümler.',
+    url: URL,
+    images: ['https://ramsesdigital.com/og-image.png'],
+  },
+}
+
+const ozel = [
+  { icon: Code2, t: 'Size özel yazılım', d: 'İşinize özel panel, randevu, teklif veya raporlama sistemleri.', href: '/yazilim-ajansi' },
+  { icon: Workflow, t: 'İş akışı otomasyonu', d: 'Formdan gelen talebi, e-postayı ve tabloları birbirine bağlayan n8n akışları.', href: '/hizmetler/n8n-otomasyon' },
+]
+
+export default function UrunlerSayfasi() {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Ürünlerimiz',
+    url: URL,
+    publisher: { '@id': 'https://ramsesdigital.com/#organization' },
+    hasPart: [{ '@type': 'SoftwareApplication', name: 'PsikoRapor', url: 'https://ramsesdigital.com/urunler/psikorapor' }],
+  }
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+
+      <section className="tema-koyu tema-hero relative pt-28 md:pt-32 pb-12 md:pb-16 px-6 overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.18)_0%,rgba(59,130,246,0.06)_40%,transparent_70%)] rounded-full pointer-events-none" />
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
+          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-6">
+            <Boxes size={14} className="text-blue-400" />
+            <span className="text-blue-400 text-xs font-medium tracking-wider uppercase">Ramses Dijital ürünleri</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-[1.1]">
+            Ürünlerimiz
+            <br />
+            <span className="gradient-text">Hazır yazılım çözümleri</span>
+          </h1>
+          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+            Ajans işlerimizin yanında, belirli bir mesleğin tekrar eden işini kolaylaştıran ürünler geliştiriyoruz. Kurulum ve destek bizden.
+          </p>
+        </div>
+      </section>
+
+      <KisaOzet>
+        İlk ürünümüz PsikoRapor: psikologların danışana uyguladığı testleri otomatik puanlar ve raporu e-postayla iletir. İşinize özel bir yazılım ya da otomasyon için de bizimle çalışabilirsiniz.
+      </KisaOzet>
+
+      <section className="px-6 pb-16 md:pb-24">
+        <div className="max-w-5xl mx-auto">
+          <Link
+            href="/urunler/psikorapor"
+            className="group grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-10 items-center bg-[#0D1225] border border-white/[0.06] hover:border-blue-500/40 rounded-3xl p-5 md:p-8 transition-colors"
+          >
+            <div className="tema-koyu relative mx-auto w-[200px] md:w-full rounded-[1.8rem] bg-[#05070d] p-2 ring-1 ring-white/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[9/16] rounded-[1.4rem] overflow-hidden">
+                <Image src="/video/bilgi/psikorapor-kapak.jpg" alt="PsikoRapor tanıtım görseli" fill sizes="(max-width: 768px) 200px, 260px" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+            </div>
+            <div className="text-center md:text-left">
+              <p className="inline-flex items-center gap-2 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-3"><FileText size={14} /> Psikologlar için</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">PsikoRapor</h2>
+              <p className="text-zinc-400 leading-relaxed mb-5">
+                Danışan testi doldurur, puanlanmış rapor psikoloğun e-postasına gelir. MMPI başta olmak üzere 15 ölçek; norm tablosu, profil grafiği, kaynaklı yorumlar ve riskli madde uyarısı. Yapay zekâ yalnızca sonuçları özetler, tanı koymaz.
+              </p>
+              <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
+                {['MMPI', 'Young Şema', 'Beck', 'PCL-5', 'ASRS', '+10 ölçek'].map((e) => (
+                  <span key={e} className="text-xs bg-white/[0.04] border border-white/[0.08] text-zinc-300 rounded-full px-3 py-1">{e}</span>
+                ))}
+              </div>
+              <span className="inline-flex items-center gap-2 text-blue-400 font-semibold group-hover:gap-3 transition-all">
+                Ürünü inceleyin, videoyu izleyin <ArrowRight size={16} />
+              </span>
+            </div>
+          </Link>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            {ozel.map(({ icon: Icon, t, d, href }) => (
+              <Link key={t} href={href} className="kart-kompakt group bg-[#0D1225] border border-white/[0.06] hover:border-blue-500/40 rounded-2xl p-6 transition-colors">
+                <span className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4"><Icon size={18} /></span>
+                <h3 className="text-white font-semibold text-lg mb-1.5">{t}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed mb-3">{d}</p>
+                <span className="inline-flex items-center gap-1.5 text-blue-400 text-sm font-medium">Detaylar <ArrowRight size={14} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
