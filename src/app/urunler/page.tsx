@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Boxes, Code2, FileText, Workflow } from 'lucide-react'
+import { ArrowRight, Boxes, Code2, FileText, Gavel, Workflow } from 'lucide-react'
 import KisaOzet from '@/components/KisaOzet'
 
 const URL = 'https://ramsesdigital.com/urunler'
@@ -9,11 +9,11 @@ const URL = 'https://ramsesdigital.com/urunler'
 export const metadata: Metadata = {
   title: 'Ürünlerimiz: Hazır Yazılım Çözümleri | Ramses Dijital',
   description:
-    'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri. PsikoRapor: psikologlar için otomatik test puanlama ve e-postayla raporlama.',
+    'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri: psikologlar için PsikoRapor, avukatlar için sesli ön görüşme ÖnGörüşme.',
   alternates: { canonical: URL },
   openGraph: {
     title: 'Ürünlerimiz — Ramses Dijital',
-    description: 'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri: PsikoRapor ve size özel çözümler.',
+    description: 'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri: PsikoRapor, ÖnGörüşme ve size özel çözümler.',
     url: URL,
     images: ['https://ramsesdigital.com/og-image.png'],
   },
@@ -31,7 +31,10 @@ export default function UrunlerSayfasi() {
     name: 'Ürünlerimiz',
     url: URL,
     publisher: { '@id': 'https://ramsesdigital.com/#organization' },
-    hasPart: [{ '@type': 'SoftwareApplication', name: 'PsikoRapor', url: 'https://ramsesdigital.com/urunler/psikorapor' }],
+    hasPart: [
+      { '@type': 'SoftwareApplication', name: 'PsikoRapor', url: 'https://ramsesdigital.com/urunler/psikorapor' },
+      { '@type': 'SoftwareApplication', name: 'ÖnGörüşme', url: 'https://ramsesdigital.com/urunler/ongorusme' },
+    ],
   }
   return (
     <>
@@ -56,7 +59,7 @@ export default function UrunlerSayfasi() {
       </section>
 
       <KisaOzet>
-        İlk ürünümüz PsikoRapor: psikologların danışana uyguladığı testleri otomatik puanlar ve raporu e-postayla iletir. İşinize özel bir yazılım ya da otomasyon için de bizimle çalışabilirsiniz.
+        PsikoRapor psikologların danışana uyguladığı testleri otomatik puanlar; ÖnGörüşme ise müvekkilin sesli anlatımını avukat için düzenli bir dosyaya çevirir. İşinize özel bir yazılım ya da otomasyon için de bizimle çalışabilirsiniz.
       </KisaOzet>
 
       <section className="px-6 pb-16 md:pb-24">
@@ -78,6 +81,32 @@ export default function UrunlerSayfasi() {
               </p>
               <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
                 {['MMPI', 'Young Şema', 'Beck', 'PCL-5', 'ASRS', '+10 ölçek'].map((e) => (
+                  <span key={e} className="text-xs bg-white/[0.04] border border-white/[0.08] text-zinc-300 rounded-full px-3 py-1">{e}</span>
+                ))}
+              </div>
+              <span className="inline-flex items-center gap-2 text-blue-400 font-semibold group-hover:gap-3 transition-all">
+                Ürünü inceleyin, videoyu izleyin <ArrowRight size={16} />
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            href="/urunler/ongorusme"
+            className="group mt-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-10 items-center bg-[#0D1225] border border-white/[0.06] hover:border-blue-500/40 rounded-3xl p-5 md:p-8 transition-colors"
+          >
+            <div className="tema-koyu relative mx-auto w-[200px] md:w-full rounded-[1.8rem] bg-[#05070d] p-2 ring-1 ring-white/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[9/16] rounded-[1.4rem] overflow-hidden">
+                <Image src="/video/bilgi/ongorusme-kapak.jpg" alt="ÖnGörüşme tanıtım görseli" fill sizes="(max-width: 768px) 200px, 260px" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+            </div>
+            <div className="text-center md:text-left">
+              <p className="inline-flex items-center gap-2 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-3"><Gavel size={14} /> Avukatlar için</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">ÖnGörüşme</h2>
+              <p className="text-zinc-400 leading-relaxed mb-5">
+                Müvekkil derdini bağlantıdan sesli anlatır; eksik bilgiler kısa sorularla tamamlanır. Avukata özet, tarih sırası, süre uyarıları, sorulacaklar ve istenecek belgelerle düzenli bir dosya gelir. Hukuki görüş vermez.
+              </p>
+              <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
+                {['Sesli anlatım', 'Kısa sorular', 'Süre uyarıları', 'İş hukuku paketi', 'Uygulama gerekmez'].map((e) => (
                   <span key={e} className="text-xs bg-white/[0.04] border border-white/[0.08] text-zinc-300 rounded-full px-3 py-1">{e}</span>
                 ))}
               </div>

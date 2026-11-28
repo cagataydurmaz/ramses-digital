@@ -163,7 +163,7 @@ Her bölgenin ekonomisine ve arama alışkanlığına göre hazırlanmış web t
 
 - [Hakkımızda](https://ramsesdigital.com/hakkimizda): Kuruluş hikayesi, değerler, ekip ve büyüme yolculuğu (2019'dan bugüne).
 - [Portföy](https://ramsesdigital.com/portfolyo): Gerçek, canlı müşteri projeleri — doğrulanabilir referanslar.
-- [Ürünlerimiz](https://ramsesdigital.com/urunler): Ramses Dijital'in geliştirdiği hazır yazılımlar. [PsikoRapor](https://ramsesdigital.com/urunler/psikorapor): psikologlar için MMPI başta olmak üzere 15 ölçeği otomatik puanlayan, raporu e-postayla ileten web uygulaması (yapay zekâ yalnızca özetler, tanı koymaz).
+- [Ürünlerimiz](https://ramsesdigital.com/urunler): Ramses Dijital'in geliştirdiği hazır yazılımlar. [PsikoRapor](https://ramsesdigital.com/urunler/psikorapor): psikologlar için MMPI başta olmak üzere 15 ölçeği otomatik puanlayan, raporu e-postayla ileten web uygulaması (yapay zekâ yalnızca özetler, tanı koymaz). [ÖnGörüşme](https://ramsesdigital.com/urunler/ongorusme): avukatlar için sesli ön görüşme; müvekkil bağlantıdan anlatır, avukata özet, tarih sırası, süre uyarıları, sorulacaklar ve istenecek belgelerle dosya gelir (hukuki görüş vermez).
 - [Blog](https://ramsesdigital.com/blog): SEO, Google Ads, GEO/AEO, e-posta pazarlama ve dijital strateji üzerine içerikler.
 - [İletişim](https://ramsesdigital.com/iletisim): İletişim bilgileri ve ücretsiz danışmanlık talebi.
 
