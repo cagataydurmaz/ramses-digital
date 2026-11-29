@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 import { posts } from '@/lib/posts'
 import { projects } from '@/lib/portfolio'
 import { ilceler } from '@/lib/ilceler'
-import { ilSeo } from '@/lib/ilSeo'
+import { ilSeo, IL_SEO_GUNCELLEME } from '@/lib/ilSeo'
 import { sektorSehir } from '@/lib/sektorSehir'
 import { araclar } from '@/lib/araclar'
 import { sektorler } from '@/lib/sektorler'
@@ -136,7 +136,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const ilSeoPages = [
-    ...ilSeo.map((i) => ({ url: `${base}/${i.slug}-seo` })),
+    // lastmod: sayfada da gösterilen gerçek içerik güncelleme tarihi (ilSeo.ts)
+    ...ilSeo.map((i) => ({ url: `${base}/${i.slug}-seo`, lastModified: new Date(i.guncelleme ?? IL_SEO_GUNCELLEME) })),
     { url: `${base}/gebze-google-ads` },
     { url: `${base}/gebze-dijital-pazarlama` },
     { url: `${base}/dilovasi-dijital-pazarlama` },

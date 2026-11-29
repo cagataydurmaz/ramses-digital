@@ -16,7 +16,7 @@ import GoogleAramaAnimasyonu from '@/components/GoogleAramaAnimasyonu'
 export const metadata: Metadata = {
   title: 'Antalya SEO Ajansı — Ramses Dijital',
   description:
-    'Antalya\'da SEO hizmeti. Otelcilik, gayrimenkul ve turizm sektörüne özel çok dilli SEO, yerel SEO ve GEO/AEO.',
+    'Antalya SEO ajansı: otelcilik, gayrimenkul ve turizm işletmelerine çok dilli SEO, yerel SEO ve GEO/AEO. Ücretsiz site analizi, aylık rapor, taahhüt yok.',
   alternates: { canonical: 'https://ramsesdigital.com/antalya-seo' },
   openGraph: {
     title: 'Antalya SEO Ajansı | Ramses Dijital',

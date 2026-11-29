@@ -14,7 +14,7 @@ import CalendlyButton from '@/components/CalendlyButton'
 import ReviewsMarquee from '@/components/ReviewsMarquee'
 import RelatedPages from '@/components/RelatedPages'
 import KisaOzet from '@/components/KisaOzet'
-import type { IlSeoVeri } from '@/lib/ilSeo'
+import { IL_SEO_GUNCELLEME, type IlSeoVeri } from '@/lib/ilSeo'
 import HeroGuvenSatiri from '@/components/HeroGuvenSatiri'
 import GoogleAramaAnimasyonu from '@/components/GoogleAramaAnimasyonu'
 import { ilSeoYakindan } from '@/lib/ilSeoYakindan'
@@ -52,6 +52,7 @@ export function ilSeoMetadata(v: IlSeoVeri): Metadata {
 
 export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
   const url = `${SITE}/${v.slug}-seo`
+  const guncelleme = v.guncelleme ?? IL_SEO_GUNCELLEME
   const sec = secici(v.slug)
   const yakindan = ilSeoYakindan[v.slug]
   const genelSss = [
@@ -85,6 +86,15 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': url,
+        url,
+        name: `${v.ad} SEO Ajansı`,
+        inLanguage: 'tr-TR',
+        dateModified: guncelleme,
+        isPartOf: { '@type': 'WebSite', url: SITE, name: 'Ramses Dijital' },
+      },
       {
         '@type': 'Service',
         name: `${v.ad} SEO Hizmeti`,
@@ -151,7 +161,7 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
         </div>
       </section>
 
-      <KisaOzet>{kisaOzet}</KisaOzet>
+      <KisaOzet guncelleme={guncelleme}>{kisaOzet}</KisaOzet>
 
       {v.mahalleler && (
         <>

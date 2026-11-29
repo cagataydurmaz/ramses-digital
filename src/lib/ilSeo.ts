@@ -25,6 +25,7 @@ export interface IlSeoVeri {
   aramalar: { tur: string; ornek: string; rekabet: string; yaklasim: string }[]
   sss: { q: string; a: string }[]
   ilgili?: { label: string; href: string }[]
+  guncelleme?: string // bu kaydın son gerçek içerik güncellemesi (YYYY-AA-GG); yoksa IL_SEO_GUNCELLEME
 }
 
 const soruSatiri = {
@@ -33,6 +34,11 @@ const soruSatiri = {
   rekabet: 'Değişken',
   yaklasim: 'Net cevap veren rehber içerikler; güven ve marka bilinirliği sağlar.',
 }
+
+// İl/ilçe SEO sayfalarının son GERÇEK içerik güncelleme tarihi (YYYY-AA-GG). Sayfada "Son güncelleme", şemada dateModified
+// ve site haritasında lastmod olarak kullanılır. Yalnızca bu sayfaların içeriği gerçekten değişince elle güncellenir;
+// tek bir kayıt değiştiyse o kayda `guncelleme` yazılır.
+export const IL_SEO_GUNCELLEME = '2026-11-30'
 
 export const ilSeo: IlSeoVeri[] = [
   {

@@ -19,7 +19,7 @@ import GoogleAramaAnimasyonu from '@/components/GoogleAramaAnimasyonu'
 export const metadata: Metadata = {
   title: 'İzmit SEO Ajansı | SEO Hizmeti ve Fiyatları — Ramses Dijital',
   description:
-    'İzmit SEO ajansı: yerel ve kurumsal SEO, SEO firması hizmetleri, paketler ve fiyat aralıkları.',
+    'İzmit SEO ajansı: yerel ve kurumsal SEO, paketler ve fiyat bilgisi. Ücretsiz site analizi, aylık rapor, taahhüt yok. İzmit’te yüz yüze görüşebiliriz.',
   alternates: { canonical: 'https://ramsesdigital.com/izmit-seo' },
   openGraph: {
     title: 'İzmit SEO Hizmeti | Ramses Dijital',
