@@ -145,8 +145,8 @@ export default function SeoHizmetPage() {
           </div>
           <div className="space-y-4">
             {process.map((p) => (
-              <div key={p.step} className="flex gap-6 items-start bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6">
-                <div className="text-3xl font-bold gradient-text shrink-0">{p.step}</div>
+              <div key={p.step} className="belir flex gap-6 items-start bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6">
+                <div className="surec-no text-3xl font-bold gradient-text shrink-0">{p.step}</div>
                 <div>
                   <h3 className="text-white font-semibold text-lg mb-1">{p.title}</h3>
                   <p className="text-zinc-400 text-sm leading-relaxed">{p.desc}</p>
@@ -162,9 +162,9 @@ export default function SeoHizmetPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 text-center">SEO Neden Kritik?</h2>
           <div className="space-y-5 text-zinc-300 leading-relaxed">
-            <p><strong className="text-white">Tüketicilerin %93&apos;ü</strong> bir hizmet veya ürün ararken önce Google&apos;a yöneliyor. Hedef anahtar kelimelerinizde ilk üçte yer almak, web sitenize gelen organik trafiğin <strong className="text-white">%75&apos;ini</strong> bir anda kazanmanız anlamına geliyor.</p>
+            <p>Bir hizmet veya ürün arayan müşterilerin çoğu aramaya Google&apos;da başlar ve ilk sıralardaki sonuçlardan birini seçer. Backlinko&apos;nun yaklaşık 4 milyon arama sonucunu incelediği araştırmaya göre ilk sıradaki sonuç tıklamaların ortalama <strong className="text-white">%27,6&apos;sını</strong>, ilk üç sonuç ise <strong className="text-white">%54,4&apos;ünü</strong> alıyor. <span className="text-zinc-500 text-sm">(Kaynak: <a href="https://backlinko.com/google-ctr-stats" target="_blank" rel="noopener noreferrer nofollow" className="underline">Backlinko, Google tıklanma oranı araştırması</a>)</span></p>
             <p>SEO, sadece teknik değil; <strong className="text-white">strateji + içerik + otorite</strong> üçgenidir. Doğru anahtar kelime seçimi, kullanıcı niyetine uygun içerik üretimi ve sektörel backlink stratejileri bir araya gelmediğinde sıralama yarısında kalırsınız.</p>
-            <p>2026&apos;da SEO artık sadece Google demek değil. ChatGPT, Gemini, Perplexity gibi yapay zeka motorları kullanıcının %30&apos;una hizmet veriyor. Bu yüzden modern SEO &ldquo;GEO&rdquo; (Generative Engine Optimization) ve &ldquo;AEO&rdquo; (Answer Engine Optimization) olmadan eksik kalır.</p>
+            <p>2026&apos;da SEO artık sadece Google demek değil. BrightLocal&apos;ın 2026 tüketici araştırmasına göre ABD&apos;de yerel işletme önerisi için ChatGPT gibi yapay zekâ araçlarını kullananların oranı bir yılda <strong className="text-white">%6&apos;dan %45&apos;e</strong> çıktı <span className="text-zinc-500 text-sm">(Kaynak: <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener noreferrer nofollow" className="underline">BrightLocal Yerel Tüketici Araştırması 2026</a>)</span>. Bu yüzden modern SEO &ldquo;GEO&rdquo; (Generative Engine Optimization) ve &ldquo;AEO&rdquo; (Answer Engine Optimization) olmadan eksik kalır.</p>
             <p>Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı olarak ekibimizle, klasik SEO&apos;dan AI motorlarına kadar tüm arama ekosistemini kapsayan stratejiler kuruyoruz. NAP tutarlılığı, Google Business Profile optimizasyonu, yerel ve global anahtar kelime stratejileri uzmanlık alanımızdır.</p>
           </div>
         </div>

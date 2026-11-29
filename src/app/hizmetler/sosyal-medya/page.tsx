@@ -212,8 +212,8 @@ export default function SosyalMedyaPage() {
           </div>
           <div className="space-y-4">
             {process.map((p) => (
-              <div key={p.step} className="flex gap-6 items-start bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6">
-                <div className="text-3xl font-bold gradient-text shrink-0">{p.step}</div>
+              <div key={p.step} className="belir flex gap-6 items-start bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6">
+                <div className="surec-no text-3xl font-bold gradient-text shrink-0">{p.step}</div>
                 <div>
                   <h3 className="text-white font-semibold text-lg mb-1">{p.title}</h3>
                   <p className="text-zinc-400 text-sm leading-relaxed">{p.desc}</p>
