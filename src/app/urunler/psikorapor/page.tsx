@@ -62,7 +62,7 @@ const olcekler = [
 const seffaflik = [
   { icon: Table2, k: 'Norm tabloları', t: 'MMPI T puanları norm tablolarından hesaplanır.', d: 'Dahlstrom ve Welsh, An MMPI Handbook (1960). Özgün MMPI normlarıdır; Türk uyarlaması normları değildir.' },
   { icon: BookOpen, k: 'Kaynak kitaplar', t: 'Ölçek ve kod tipi yorumları klinik kaynaklara dayanır.', d: 'Duckworth ve Anderson (1986); Graham (1987). Diğer ölçekler kendi standart puanlama anahtarlarıyla değerlendirilir.' },
-  { icon: Sparkles, k: 'Yapay zekâ', t: 'Yalnızca hazır sonuçları özetler.', d: 'Puan hesaplamaz, tanı koymaz. Son söz her zaman uzmanındır.' },
+  { icon: Sparkles, k: 'Yapay zekâ', t: 'Yalnızca hazır sonuçları özetler.', d: 'Puan hesaplamaz, tanı koymaz. Nihai klinik değerlendirme her zaman uzmana aittir.' },
 ]
 
 const dahil = [
@@ -187,7 +187,7 @@ export default function PsikoRaporSayfasi() {
         ust="Rapor e-postanıza gelir"
         baslik="Puanlama ve norm tablosu sizin yerinize"
         metin="Test gönderildiği anda rapor hazırdır. Elle puanlama, tabloya bakma ve rapor yazma için harcanan zaman danışanınıza kalır."
-        maddeler={['Ölçek puanları ve profil grafiği', 'Ölçek ve kod tipi yorumları (kaynaklı)', 'Riskli madde işaretlenirse e-posta başlığında uyarı', 'Kısa ön değerlendirme; son söz uzmanın']}
+        maddeler={['Ölçek puanları ve profil grafiği', 'Ölçek ve kod tipi yorumları (kaynaklı)', 'Riskli madde işaretlenirse e-posta başlığında uyarı', 'Kısa ön değerlendirme; nihai klinik değerlendirme uzmana aittir']}
         ters
       >
         <PsikoRaporTelefon />

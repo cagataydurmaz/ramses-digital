@@ -79,7 +79,7 @@ export default function PsikoRaporTelefon() {
                   <ShieldCheck size={14} className="shrink-0 mt-px" /> Riskli madde işaretlenmedi
                 </p>
                 <p className="flex items-start gap-2 rounded-lg bg-amber-50 text-amber-900 text-[11.5px] px-3 py-2 animate-[belir_.5s_ease-out]">
-                  <Sparkles size={14} className="shrink-0 mt-px" /> Kısa ön değerlendirme hazır. Tanı koymaz, son söz uzmanındır.
+                  <Sparkles size={14} className="shrink-0 mt-px" /> Kısa ön değerlendirme hazır. Tanı koymaz; nihai değerlendirme uzmana aittir.
                 </p>
               </div>
             )}

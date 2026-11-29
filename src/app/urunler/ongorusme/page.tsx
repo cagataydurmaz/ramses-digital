@@ -41,7 +41,7 @@ const icerik = [
 
 const guven = [
   { icon: Lock, t: 'Ses kaydı saklanmaz', d: 'Ses yalnızca yazıya çevrilir, ardından silinir.' },
-  { icon: Scale, t: 'Hukuki görüş vermez', d: 'Bilgiyi düzenler; değerlendirme ve son söz avukatındır.' },
+  { icon: Scale, t: 'Hukuki görüş vermez', d: 'Bilgiyi düzenler; nihai hukuki değerlendirme avukata aittir.' },
   { icon: ShieldCheck, t: 'Yalnızca sizin müvekkiliniz', d: 'Herkese açık sayfa yoktur; bağlantıyı siz gönderirsiniz.' },
 ]
 
@@ -129,7 +129,7 @@ export default function OnGorusmeSayfasi() {
       </section>
 
       <KisaOzet>
-        ÖnGörüşme, müvekkilin derdini avukatın gönderdiği bağlantıdan sesli anlattığı ve avukata düzenli bir ön görüşme dosyası hazırlayan bir web uygulamasıdır. Hukuki görüş vermez; bilgiyi düzenler, son söz avukatındır.
+        ÖnGörüşme, müvekkilin derdini avukatın gönderdiği bağlantıdan sesli anlattığı ve avukata düzenli bir ön görüşme dosyası hazırlayan bir web uygulamasıdır. Hukuki görüş vermez; bilgiyi düzenler; nihai hukuki değerlendirme avukata aittir.
       </KisaOzet>
 
       {/* Nasıl çalışır */}
