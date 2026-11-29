@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Kota: optimize edilen görseller 31 gün önbellekte kalsın (Next 14 varsayılanı 60 sn → sık sunucu trafiği), en büyük genişlik 1920
+    minimumCacheTTL: 2678400,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       {
         protocol: 'https',
