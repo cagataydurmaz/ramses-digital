@@ -51,3 +51,4 @@ Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayr�
 - Üst alan (hero) düzeni: solda başlık, sağda sayfaya özel telefon animasyonu (`src/components/telefon/*`, `GoogleAramaAnimasyonu`).
 - Formlar ve asistan e-posta değil WhatsApp'a gönderir (`src/lib/whatsapp.ts`); e-posta (ramsesdijital@gmail.com) yalnızca iletişim, gizlilik ve çerez sayfalarında görünür.
 - 1 Aralık aylık raporundan sonra İç Anadolu + Karadeniz için veri bazlı karar.
+- Haftalık trend blog (29 Kasım 2026): her Pazartesi `ramses-haftalik-trend-blog` görevi `blog/<tarih>-<slug>` dalında taslak hazırlar; kullanıcı "blog yayına al" derse dalı main'e merge + push + IndexNow. Kayıt: `.paylasim/blog-gecmisi.md`.
