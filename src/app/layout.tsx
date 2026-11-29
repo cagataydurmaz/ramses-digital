@@ -14,6 +14,7 @@ const WhatsAppButton = dynamic(() => import('@/components/WhatsAppButton'), { ss
 const PhoneButton = dynamic(() => import('@/components/PhoneButton'), { ssr: false })
 const MobileContactBar = dynamic(() => import('@/components/MobileContactBar'), { ssr: false })
 const AsistanSohbet = dynamic(() => import('@/components/AsistanSohbet'), { ssr: false })
+const AkilliBalon = dynamic(() => import('@/components/AkilliBalon'), { ssr: false })
 
 const inter = Inter({
   // latin-ext: ş, ğ, İ, Ş, Ğ bu dosyada; önceden yüklenmezse 'optional' ayarında
@@ -98,6 +99,7 @@ export default function RootLayout({
         <PhoneButton />
         <MobileContactBar />
         <AsistanSohbet />
+        <AkilliBalon />
         <LeadTracker />
         {/* Google Analytics GA4 */}
         <Script

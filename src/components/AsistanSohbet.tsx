@@ -74,12 +74,8 @@ export default function AsistanSohbet() {
       if (sessionStorage.getItem('asistan-balon')) return
       sessionStorage.setItem('asistan-balon', '1')
     } catch {}
-    const a = setTimeout(() => setBalon(true), 2500)
-    const k = setTimeout(() => setBalon(false), 9000)
-    return () => {
-      clearTimeout(a)
-      clearTimeout(k)
-    }
+    // 29 Kasım 2026: eski 2,5 sn davet balonu kapatıldı; davetleri AkilliBalon yönetiyor (aynı anda tek balon).
+    return
   }, [])
 
   // Sayfadaki "Bu sitedeki asistanı deneyin" düğmesi

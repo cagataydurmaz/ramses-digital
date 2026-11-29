@@ -672,3 +672,8 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
   .btn-parlama, .btn-parlama::after, .btn-supur::after, .belir, .son-cta-isik::before { animation: none !important; }
   .btn-dolum::before { transition: none; }
 }
+
+/* Akıllı davet balonu (AkilliBalon.tsx): yalnızca transform/opacity */
+.akilli-balon { animation: balon-gir .35s ease-out; }
+@keyframes balon-gir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .akilli-balon { animation: none; } }
