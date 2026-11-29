@@ -677,3 +677,11 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
 .akilli-balon { animation: balon-gir .35s ease-out; }
 @keyframes balon-gir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .akilli-balon { animation: none; } }
+
+/* Canlı kart (29 Kasım 2026, kullanıcı onaylı): üzerine gelince 3 px yükselir, mavi kenar ve yumuşak gölge.
+   Yalnızca fareli cihazlarda; transform + gölge geçişi, sayfa hızını etkilemez. */
+.kart-canli { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .kart-canli:hover { transform: translateY(-3px); border-color: rgba(37,99,235,.35) !important; box-shadow: 0 16px 36px -16px rgba(37,99,235,.35); }
+}
+@media (prefers-reduced-motion: reduce) { .kart-canli { transition: none; } .kart-canli:hover { transform: none; } }

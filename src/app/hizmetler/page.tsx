@@ -351,7 +351,7 @@ export default function ServicesPage() {
             {faqs.map((item, i) => (
               <details
                 key={i}
-                className="group bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6 hover:border-white/[0.12] transition-colors"
+                className="group kart-canli bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6"
               >
                 <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
                   <h3 className="text-white font-semibold text-base">{item.q}</h3>
