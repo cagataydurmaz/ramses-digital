@@ -91,11 +91,26 @@ export default function Navbar() {
     setMenuOpen(false)
   }, [pathname])
 
+  // Sayfanın üstünde koyu bölüm (tema-koyu / tema-hero) yoksa (ör. blog yazıları) menü açık zeminde silik kalıyor:
+  // o sayfalarda menüyü baştan, kaydırılmış hâldeki lacivert zeminle göster.
+  const [heroYok, setHeroYok] = useState(false)
+  useEffect(() => {
+    const kontrol = () => {
+      // Menünün hemen altındaki alan koyu bir bölüm (tema-koyu) mü?
+      const altindakiler = document.elementsFromPoint(window.innerWidth / 2, 72)
+      const koyu = altindakiler.some((el) => !el.closest('header') && el.closest('main .tema-koyu'))
+      setHeroYok(!koyu)
+    }
+    kontrol()
+    const r = requestAnimationFrame(kontrol)
+    return () => cancelAnimationFrame(r)
+  }, [pathname])
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 ${
-          scrolled
+          scrolled || heroYok
             ? 'bg-[#0A0F1E] md:bg-[#0A0F1E]/95 md:backdrop-blur-xl border-b border-white/[0.06]'
             : 'bg-transparent'
         }`}
