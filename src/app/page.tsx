@@ -336,14 +336,14 @@ export default function HomePage() {
             >
               <a
                 href="#teklif-hesapla"
-                className="group inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-full font-medium transition-all hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5"
+                className="btn-parlama group inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-full font-medium transition-all hover:-translate-y-0.5"
               >
                 30 Saniyede Fiyat Teklifi Al
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </a>
               <Link
                 href="/portfolyo"
-                className="flex items-center gap-2 text-zinc-400 hover:text-white border border-white/10 hover:border-white/20 px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base transition-all hover:-translate-y-0.5"
+                className="btn-dolum flex items-center gap-2 text-zinc-400 hover:text-white border border-white/10 px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base transition-all hover:-translate-y-0.5"
               >
                 Projelerimizi İncele
               </Link>
