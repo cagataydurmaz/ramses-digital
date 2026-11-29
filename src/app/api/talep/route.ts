@@ -32,8 +32,11 @@ export async function POST(req: NextRequest) {
     const kaynak = String(govde?.kaynak || 'WhatsApp').slice(0, 60)
     const sayfa = String(govde?.sayfa || '/').slice(0, 200)
     if (metin.length < 10) return new Response(null, { status: 400 })
-    await whatsappBildir(`Yeni talep: ${kaynak}`, ['Ziyaretçi WhatsApp mesajını hazırladı (göndermemiş olabilir). Ayrıntı e-postada.', `Sayfa: ${sayfaYolu(sayfa)}`])
-    if (!resend || !ALICI) return new Response(null, { status: 204 })
+    // Telefon numarası doğrudan WhatsApp bildirimine yazılır; e-postaya bakmadan hemen aranabilsin.
+    const tel = (metin.match(/Telefon:\s*([+\d][\d\s()-]{8,})/) || [])[1]?.trim()
+    await whatsappBildir(`Yeni talep: ${kaynak}`, [tel ? `Telefon: ${tel} (hemen arayın)` : 'Ziyaretçi WhatsApp mesajını hazırladı (göndermemiş olabilir).', `Sayfa: ${sayfaYolu(sayfa)}`, 'Ayrıntı e-postada.'])
+    // Yalnızca canlı sitede e-posta gönder; yerel testler ve önizlemeler gerçek talep gibi gelmesin.
+    if (!resend || !ALICI || process.env.VERCEL_ENV !== 'production') return new Response(null, { status: 204 })
 
     const telefon = metin.match(/(?:\+?90|0)?\s*5\d{2}[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}/)?.[0]
     const ad = metin.match(/(?:Ad(?: Soyad)?):\s*([^\n]+)/)?.[1]?.trim()

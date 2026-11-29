@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Sparkles, X, Send, Loader2, MessageCircle } from 'lucide-react'
+import { Sparkles, X, Send, Loader2, MessageCircle, Phone, Calculator } from 'lucide-react'
 import { trackEvent, trackLead } from '@/lib/tracking'
 import { waLink, waMesaj, talepBildir } from '@/lib/whatsapp'
 
@@ -12,9 +12,9 @@ type Talep = { ad?: string; telefon?: string; isletme?: string; sehir?: string; 
 
 const KARSILAMA: Mesaj = {
   rol: 'asistan',
-  metin: 'Merhaba! Size nasıl yardımcı olabilirim? İşletmeniz ne iş yapıyor?',
+  metin: 'Merhaba! Sorunuzu kısaca yazın; dilerseniz WhatsApp’tan yazın ya da arayın: 0535 560 19 36',
 }
-const ONERILER = ['Web sitem yok, yaptırmak istiyorum', 'Google’da görünmüyorum', 'Google Ads hakkında bilgi', 'Fiyat almak istiyorum']
+const ONERILER = ['Beni arayın', 'Fiyat almak istiyorum', 'Google’da görünmüyorum', 'Web sitesi yaptırmak istiyorum']
 const AZAMI = 20
 const ANAHTAR = 'ramses-asistan'
 
@@ -29,6 +29,18 @@ function ayikla(metin: string): { gorunen: string; talep: Talep | null } {
   } catch {
     return { gorunen, talep: null }
   }
+}
+
+// Mesajdaki sayfa adresleri (/teklif-al), web adresleri ve telefon numarası tıklanabilir olsun.
+const BAG = /(https?:\/\/[^\s]+|\/[a-z0-9][a-z0-9\-/]*[a-z0-9]|0535 560 19 36|WhatsApp[’']tan yazın)/gi
+function baglantili(metin: string) {
+  return metin.split(BAG).map((p, i) => {
+    if (i % 2 === 0) return p
+    if (/^WhatsApp/i.test(p)) return <a key={i} href={waLink(waMesaj('Bilgi talebi', [], 'Asistanla konuştum, bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer" onClick={() => trackLead('whatsapp')} className="text-emerald-300 underline font-semibold">{p}</a>
+    if (p.startsWith('0535')) return <a key={i} href="tel:+905355601936" onClick={() => trackLead('telefon')} className="text-emerald-300 underline font-semibold">{p}</a>
+    const dis = p.startsWith('http')
+    return <a key={i} href={p} {...(dis ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="text-blue-300 underline font-semibold">{dis ? p : 'ramsesdigital.com' + p}</a>
+  })
 }
 
 function talepMetni(t: Talep) {
@@ -193,12 +205,22 @@ export default function AsistanSohbet() {
               <p className="text-white text-sm font-semibold leading-tight">Ramses Dijital Asistan</p>
               <p className="text-emerald-400 text-[11px]">Yapay zekâ asistanı · çevrimiçi</p>
             </div>
-            <a href={waLink(waMesaj('Bilgi talebi', [], 'Hizmetleriniz hakkında bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp'tan yazın" className="p-2 rounded-lg text-zinc-400 hover:text-emerald-400">
-              <MessageCircle size={18} />
-            </a>
             <button onClick={() => setAcik(false)} aria-label="Kapat" className="p-2 rounded-lg text-zinc-400 hover:text-white">
               <X size={18} />
             </button>
+          </div>
+
+          {/* Hızlı eylemler: yazışmadan arama / fiyat */}
+          <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-white/10 bg-[#0D1225]">
+            <a href={waLink(waMesaj('Bilgi talebi', [], 'Hizmetleriniz hakkında bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer" onClick={() => trackLead('whatsapp')} className="flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] font-semibold py-2.5">
+              <MessageCircle size={15} /> WhatsApp
+            </a>
+            <a href="tel:+905355601936" onClick={() => trackLead('telefon')} className="flex items-center justify-center gap-1.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-[13px] font-semibold py-2.5">
+              <Phone size={15} /> Hemen Ara
+            </a>
+            <a href="/teklif-al" onClick={() => trackEvent('asistan_fiyat_tiklandi')} className="flex items-center justify-center gap-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white text-[13px] font-semibold py-2.5">
+              <Calculator size={15} /> Fiyat Al
+            </a>
           </div>
 
           <div ref={liste} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
@@ -210,7 +232,7 @@ export default function AsistanSohbet() {
                       m.rol === 'kullanici' ? 'bg-blue-500 text-white rounded-br-md' : 'bg-white/[0.06] text-zinc-100 rounded-bl-md'
                     }`}
                   >
-                    {m.metin || (
+                    {(m.metin && m.rol === 'asistan' ? baglantili(m.metin) : m.metin) || (
                       <span className="flex gap-1 py-1">
                         {[0, 1, 2].map((d) => (
                           <span key={d} className="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-bounce" style={{ animationDelay: `${d * 0.15}s` }} />
@@ -234,7 +256,7 @@ export default function AsistanSohbet() {
 
             {talep && (
               <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.07] p-4">
-                <p className="text-white text-sm font-semibold mb-2">Ekibe iletilecek bilgiler</p>
+                <p className="text-white text-sm font-semibold mb-2">Talebiniz ekibimize iletildi, sizi arayacağız</p>
                 <ul className="text-zinc-300 text-xs space-y-1 mb-3">
                   {talep.ad && <li>Ad: {talep.ad}</li>}
                   {talep.telefon && <li>Telefon: {talep.telefon}</li>}
@@ -243,9 +265,9 @@ export default function AsistanSohbet() {
                   {talep.ihtiyac && <li>İhtiyaç: {talep.ihtiyac}</li>}
                 </ul>
                 <button onClick={whatsappaGonder} className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-semibold rounded-xl py-2.5">
-                  WhatsApp ile Gönder
+                  WhatsApp'tan da yaz
                 </button>
-                <p className="text-zinc-500 text-[11px] mt-2 text-center">WhatsApp açılır, mesajı göndermeniz yeterli.</p>
+                <p className="text-zinc-500 text-[11px] mt-2 text-center">Dilerseniz WhatsApp'tan da yazabilirsiniz.</p>
               </div>
             )}
 
@@ -285,7 +307,7 @@ export default function AsistanSohbet() {
               </button>
             </div>
             <p className="text-zinc-600 text-[10.5px] mt-2 leading-snug">
-              Sohbet kaydedilmez. Bilgileriniz yalnızca siz onaylayıp WhatsApp’ta gönderirseniz bize ulaşır. Asistan yapay zekâdır, hata yapabilir.
+              Sohbet kaydedilmez. Telefon numaranızı yazarsanız yalnızca sizi aramak için ekibimize iletilir. Asistan yapay zekâdır, hata yapabilir.
             </p>
           </form>
         </div>
