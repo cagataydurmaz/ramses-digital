@@ -30,7 +30,7 @@ Türkçe dijital pazarlama ajansı sitesi. Next.js 14 App Router + Tailwind + Ty
 | Ücretsiz araçlar | `src/lib/araclar.ts` | `src/components/araclar/*`, `/araclar/*` |
 | Blog | `posts.ts` + `postsKasim2026.ts` + `postsGundem2026.ts`; Google başlığı ≤60: `blogSeoBasliklari.ts`; yazıya göre animasyon/video/kısa cevap: `blogZenginlestirme.ts` | `/blog/[slug]` → `BlogIcerik` (`<div data-bilesen="ad|param"></div>` işaretleri, ekrana yaklaşınca yüklenir: `TembelGomulu`); yazı altı bağlantılar: `blogIcLinkler.ts` |
 
-Yeni il eklemek: `ilSeo.ts`'e kayıt + 2 satırlık `page.tsx`. Site haritası (`sitemap.ts`), footer (`Footer.tsx`), `/sehirler`, `llms.txt` (`src/app/llms.txt/route.ts` + `src/content/llms-temel.md`) ve blog bağlantıları listeyi otomatik alır.
+Yeni il eklemek: `ilSeo.ts`'e kayıt + 2 satırlık `page.tsx`. İl/ilçe SEO sayfalarının içeriği gerçekten değişince `ilSeo.ts` içindeki `IL_SEO_GUNCELLEME` tarihini (ya da tek kayıtta `guncelleme` alanını) güncelle: sayfadaki "Son güncelleme", şema `dateModified` ve site haritası `lastmod` buradan gelir; içerik değişmeden tarih oynatılmaz. Site haritası (`sitemap.ts`), footer (`Footer.tsx`), `/sehirler`, `llms.txt` (`src/app/llms.txt/route.ts` + `src/content/llms-temel.md`) ve blog bağlantıları listeyi otomatik alır.
 **Öncelik: zengin ilçeler/muhitler** (kullanıcı kararı, 24 Kasım 2026). Her ilde önce varlıklı ilçeler; ileride 81 ilin zengin ilçeleri. Veri yoksa önce tek özgün SEO sayfası.
 Benzerlik: aynı türdeki sayfalar arasında ana içerik benzerliği (site geneli bileşenler hariç, 5 kelimelik dizi) %40'ın altında kalmalı; şablon kopyası SSS/kart metni yazılmaz.
 Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayrı sayfa; aranmıyorsa tek sayfa. Toplu, kopya içerikli sayfa açılmaz.
@@ -51,4 +51,6 @@ Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayr�
 - Üst alan (hero) düzeni: solda başlık, sağda sayfaya özel telefon animasyonu (`src/components/telefon/*`, `GoogleAramaAnimasyonu`).
 - Formlar ve asistan e-posta değil WhatsApp'a gönderir (`src/lib/whatsapp.ts`); e-posta (ramsesdijital@gmail.com) yalnızca iletişim, gizlilik ve çerez sayfalarında görünür.
 - 1 Aralık aylık raporundan sonra İç Anadolu + Karadeniz için veri bazlı karar.
+- Zengin ilçe sayfalarında başlık kalıbı ve özgün içerik payı (30 Kasım 2026 denetimi): karar aylık il raporundaki "Zengin ilçe sayfaları" tablosuna göre verilecek; veri olmadan başlık/içerik değiştirilmez.
+- Instagram (@ramsesdijital) gönderileri 30 Kasım 2026'dan itibaren "dolu kaydırmalı": kurallar `~/ramses-video/gonderi/DOLU_KAYDIRMALI.md`.
 - Haftalık trend blog (29 Kasım 2026): her Pazartesi `ramses-haftalik-trend-blog` görevi `blog/<tarih>-<slug>` dalında taslak hazırlar; kullanıcı "blog yayına al" derse dalı main'e merge + push + IndexNow. Kayıt: `.paylasim/blog-gecmisi.md`.
