@@ -170,7 +170,7 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
         </>
       )}
 
-      <section className="pb-14 md:pb-16 px-6">
+      <section className="belir pb-14 md:pb-16 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{v.bulunma} Hangi Sektörler İçin SEO?</h2>
@@ -194,7 +194,7 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
         </div>
       </section>
 
-      <section className="py-10 md:py-14 px-6">
+      <section className="belir py-10 md:py-14 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Bölgelere Göre {v.ad} SEO</h2>
@@ -221,7 +221,7 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
       </section>
 
       {yakindan && (
-        <section className="pb-12 md:pb-14 px-6">
+        <section className="belir pb-12 md:pb-14 px-6">
           <div className="max-w-5xl mx-auto bg-[#0D1225] border border-white/[0.08] rounded-2xl p-6 md:p-10">
             <h2 className="text-xl md:text-3xl font-bold text-white mb-3 md:mb-4">{yakindan.baslik}</h2>
             <p className="text-zinc-300 text-[15px] md:text-base leading-relaxed mb-5 md:mb-8">{yakindan.paragraf}</p>
@@ -242,7 +242,7 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
 
       <KurucuKutusu yerel={!!v.yerel} />
 
-      <section className="pb-10 md:pb-12 px-6">
+      <section className="belir pb-10 md:pb-12 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{v.bulunma} Hangi Aramalarla Başlamalı?</h2>
@@ -297,7 +297,7 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 px-6">
+      <section className="belir py-12 md:py-16 px-6">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-white mb-10 text-center">Sık Sorulan Sorular</h2>
           <div className="space-y-4">
@@ -332,6 +332,7 @@ export default function IlSeoSayfasi({ v }: { v: IlSeoVeri }) {
       <RelatedPages pages={ilgili} />
 
       <section className="py-12 md:py-16 px-6 relative isolate before:absolute before:inset-x-0 before:-inset-y-16 before:-z-10 before:pointer-events-none before:bg-gradient-to-br before:from-blue-800/30 before:via-[#0c1330]/75 before:to-violet-800/30 before:[mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]">
+        <div className="son-cta-isik" aria-hidden="true" />
         <div className="max-w-3xl mx-auto text-center">
           <TrendingUp size={40} className="text-blue-400 mx-auto mb-6" />
           <h2 className="text-4xl font-bold text-white mb-4">{v.bulunma} Google&apos;da Öne Çıkın</h2>

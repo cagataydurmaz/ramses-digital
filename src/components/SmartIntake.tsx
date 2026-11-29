@@ -260,7 +260,7 @@ export default function SmartIntake({ lang = 'tr' }: { lang?: 'tr' | 'en' }) {
                   <button
                     type="submit"
                     disabled={loading || input.trim().length < 5}
-                    className="ml-auto flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-white/[0.04] disabled:text-zinc-600 text-white text-sm px-5 py-2.5 rounded-xl font-medium transition-colors"
+                    className="btn-supur ml-auto flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-white/[0.04] disabled:text-zinc-600 text-white text-sm px-5 py-2.5 rounded-xl font-medium transition-colors"
                   >
                     {loading ? (
                       <Loader2 size={14} className="animate-spin" />

@@ -646,13 +646,29 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
   .istatistik-serit .istatistik-ikon { display: none; }
 }
 
-/* Hero butonları — B: parlama süpürmesi + nabız (29 Kasım 2026, kullanıcı onaylı) */
-.btn-parlama { position: relative; overflow: hidden; isolation: isolate; animation: btn-nabiz 2.6s ease-in-out infinite; }
-.btn-parlama::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: btn-supurme 3.2s ease-in-out infinite; pointer-events: none; }
-@keyframes btn-supurme { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+/* Buton animasyonları (29 Kasım 2026, kullanıcı onaylı; yalnızca transform/opacity → GPU, sayfa hızını etkilemez) */
+.btn-parlama, .btn-supur { position: relative; overflow: hidden; isolation: isolate; }
+.btn-parlama { animation: btn-nabiz 2.6s ease-in-out infinite; }
+.btn-parlama::after, .btn-supur::after { content: ""; position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-150%) skewX(-20deg); animation: btn-supurme 3.2s ease-in-out infinite; pointer-events: none; will-change: transform; }
+.btn-supur::after { animation-duration: 4.5s; }
+.btn-supur-yavas::after { animation-duration: 7s; }
+.btn-supur:disabled::after { animation: none; opacity: 0; }
+@keyframes btn-supurme { 0%, 55% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(330%) skewX(-20deg); } }
 @keyframes btn-nabiz { 0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,.55); } 50% { box-shadow: 0 0 0 10px rgba(37,99,235,0); } }
 .btn-dolum { position: relative; overflow: hidden; isolation: isolate; }
 .btn-dolum::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(37,99,235,.25); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; z-index: -1; }
 .btn-dolum:hover::before, .btn-dolum:focus-visible::before { transform: scaleX(1); }
 .btn-dolum:hover { border-color: rgba(96,165,250,.6); }
-@media (prefers-reduced-motion: reduce) { .btn-parlama, .btn-parlama::after { animation: none; } .btn-dolum::before { transition: none; } }
+/* Kaydırınca beliren bölümler: yalnızca CSS (scroll-driven animation); desteklemeyen tarayıcıda içerik normal görünür */
+@supports (animation-timeline: view()) {
+  .belir { animation: belir-yukari linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+}
+@keyframes belir-yukari { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+/* Son çağrı bölümü: yavaş kayan mavi ışık (tek katman, transform) */
+.son-cta-isik { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.son-cta-isik::before { content: ""; position: absolute; left: 50%; top: 50%; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,.22), rgba(59,130,246,0) 65%); animation: son-cta-kay 14s ease-in-out infinite alternate; will-change: transform; }
+@keyframes son-cta-kay { 0% { transform: translate(-28%, -10%) scale(.9); } 100% { transform: translate(28%, 10%) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-parlama, .btn-parlama::after, .btn-supur::after, .belir, .son-cta-isik::before { animation: none !important; }
+  .btn-dolum::before { transition: none; }
+}

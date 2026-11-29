@@ -45,7 +45,7 @@ export default function MobileContactBar() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp ile iletişime geç"
-        className="flex-1 flex items-center justify-center gap-2 h-11 rounded-xl text-white text-sm font-semibold active:opacity-90"
+        className="btn-supur btn-supur-yavas flex-1 flex items-center justify-center gap-2 h-11 rounded-xl text-white text-sm font-semibold active:opacity-90"
         style={{ background: '#25D366' }}
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="18" height="18" aria-hidden="true">

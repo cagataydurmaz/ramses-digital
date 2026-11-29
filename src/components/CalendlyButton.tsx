@@ -47,7 +47,7 @@ export default function CalendlyButton({
     return (
       <button
         onClick={handleClick}
-        className={`group inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-full font-medium transition-all hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5 ${className}`}
+        className={`btn-supur group inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-full font-medium transition-all hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5 ${className}`}
       >
         {buttonContent}
       </button>
@@ -56,7 +56,7 @@ export default function CalendlyButton({
     return (
       <button
         onClick={handleClick}
-        className={`group inline-flex items-center gap-2 text-zinc-400 hover:text-white border border-white/10 hover:border-white/20 px-8 py-4 rounded-full text-base transition-all hover:-translate-y-0.5 ${className}`}
+        className={`btn-dolum group inline-flex items-center gap-2 text-zinc-400 hover:text-white border border-white/10 px-8 py-4 rounded-full text-base transition-all hover:-translate-y-0.5 ${className}`}
       >
         {buttonContent}
       </button>
@@ -65,7 +65,7 @@ export default function CalendlyButton({
     return (
       <button
         onClick={handleClick}
-        className={`group inline-flex items-center gap-2 border border-blue-500/40 hover:border-blue-500 text-blue-400 hover:text-blue-300 px-8 py-4 rounded-full font-medium transition-all ${className}`}
+        className={`btn-dolum group inline-flex items-center gap-2 border border-blue-500/40 hover:border-blue-500 text-blue-400 hover:text-blue-300 px-8 py-4 rounded-full font-medium transition-all ${className}`}
       >
         {buttonContent}
       </button>
