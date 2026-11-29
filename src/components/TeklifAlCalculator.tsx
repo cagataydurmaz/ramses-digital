@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '@/lib/tracking'
 import {
   ShoppingCart,
@@ -210,6 +210,42 @@ export default function TeklifAlCalculator() {
   const [result, setResult] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [isDone, setIsDone] = useState(false)
+
+  // Yarıda kalan teklif (30 Kasım 2026): seçimler tarayıcıda 7 gün saklanır; ziyaretçi dönünce kaldığı adımdan sürer.
+  // AkilliBalon bu kaydı görünce "Teklifiniz yarıda kaldı" balonunu gösterir. Teklif hesaplanınca kayıt silinir.
+  const yuklendi = useRef(false)
+  const sonKayit = useRef('')
+  useEffect(() => {
+    try {
+      const k = JSON.parse(localStorage.getItem('teklif-yarim') || 'null')
+      if (k?.ts && Date.now() - k.ts < 7 * 24 * 60 * 60 * 1000 && k.step >= 1 && k.step <= 4) {
+        setBusinessType(k.businessType || '')
+        setBusinessSize(k.businessSize || '')
+        setServices(Array.isArray(k.services) ? k.services : [])
+        setSeoBillingMode(k.seoBillingMode === 'tek' ? 'tek' : 'aylik')
+        setStep(k.step)
+        // Geri yüklenen kayıt yeniden yazılmasın: tarih yalnızca ziyaretçi bir şey değiştirince yenilenir.
+        sonKayit.current = JSON.stringify({ step: k.step, businessType: k.businessType || '', businessSize: k.businessSize || '', services: Array.isArray(k.services) ? k.services : [], seoBillingMode: k.seoBillingMode === 'tek' ? 'tek' : 'aylik' })
+      }
+    } catch {}
+    yuklendi.current = true
+  }, [])
+  useEffect(() => {
+    if (!yuklendi.current) return
+    try {
+      const bos = !businessType && !businessSize && services.length === 0
+      if (step >= 5 || (bos && sonKayit.current)) {
+        localStorage.removeItem('teklif-yarim')
+        sonKayit.current = ''
+        return
+      }
+      if (bos) return
+      const kayit = JSON.stringify({ step, businessType, businessSize, services, seoBillingMode })
+      if (kayit === sonKayit.current) return
+      sonKayit.current = kayit
+      localStorage.setItem('teklif-yarim', JSON.stringify({ ts: Date.now(), step, businessType, businessSize, services, seoBillingMode }))
+    } catch {}
+  }, [step, businessType, businessSize, services, seoBillingMode])
 
   const toggleService = (id: string) => {
     setServices((prev) =>
