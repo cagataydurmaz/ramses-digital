@@ -179,4 +179,8 @@ export const blogZenginlestirme: Record<string, Zengin> = {
     kisa: 'E-ticarette terk edilmiş sepet hatırlatması, sipariş durumu bildirimi, çoklu kanal stok eşitleme, müşteri etiketleme, fatura ve yorum talebi gibi tekrarlayan işler n8n ile otomatikleştirilebilir. Önce en çok zaman alan işle başlamak en hızlı faydayı sağlar.',
     bilesen: 'otomasyon',
   },
+  'google-kasim-2026-cekirdek-guncellemesi': {
+    kisa: 'Google’ın Kasım 2026 çekirdek güncellemesi 10 Kasım’da başladı ve 24 Kasım’da tamamlandı; belirli siteleri cezalandırmaz, sayfaları yeniden değerlendirir. Sıralamanız değiştiyse güncelleme bittikten en az bir hafta sonra Search Console’da önceki haftayla karşılaştırın, aceleyle sayfa silmeyin ve Aralık 2026 güncellemesinden önce durumu kaydedin.',
+    bilesen: 'rapor', video: 'seo-nedir',
+  },
 }

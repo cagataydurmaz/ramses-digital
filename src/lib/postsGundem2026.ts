@@ -469,4 +469,114 @@ export const gundem2026Postlari: Post[] = [
       <p>Takvimi yılın başında görmek, son dakika kampanyalarının yüksek maliyetinden kurtarır. Yıllık reklam ve içerik planınızı birlikte çıkarmak için <a href="/teklif-al">AI teklif hesaplayıcı</a> ile ihtiyacınızı belirleyebilir veya <a href="/hizmetler/meta-reklam">Instagram & Facebook reklamları</a> ve <a href="/hizmetler/google-ads">Google Ads</a> hizmetlerimizi inceleyebilirsiniz.</p>
     `,
   },
+
+  // ─── 6. GOOGLE KASIM 2026 ÇEKİRDEK GÜNCELLEMESİ (29 Kasım 2026) ─────────
+  {
+    slug: 'google-kasim-2026-cekirdek-guncellemesi',
+    coverImage: '/gorseller/blog/google-kasim-2026-guncellemesi.webp',
+    title: 'Google Kasım 2026 Çekirdek Güncellemesi (Core Update): Sıralamanız Düştüyse Ne Yapmalı?',
+    excerpt:
+      'Google’ın Kasım 2026 çekirdek güncellemesi 24 Kasım’da tamamlandı, Aralık 2026 güncellemesi de duyuruldu. Sıralama veya trafik değiştiyse ne zaman, neye bakmalısınız? Search Console ile adım adım kontrol ve yapılmaması gerekenler.',
+    category: 'SEO',
+    categoryColor: 'blue',
+    emoji: '📉',
+    coverGradient: 'from-blue-500/10 to-blue-900/5',
+    readTime: 7,
+    date: '2026-11-29',
+    author: YAZAR,
+    authorRole: ROL,
+    tags: ['Google Core Update', 'Çekirdek Güncelleme', 'SEO', 'Search Console', 'Sıralama Düşüşü'],
+    content: `
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-number">10 Kasım</span><span class="stat-label">Kasım 2026 çekirdek güncellemesi başladı</span></div>
+        <div class="stat-card"><span class="stat-number">24 Kasım</span><span class="stat-label">Google dağıtımın tamamlandığını duyurdu</span></div>
+        <div class="stat-card"><span class="stat-number emerald">Aralık 2026</span><span class="stat-label">Bir sonraki çekirdek güncelleme önceden duyuruldu</span></div>
+      </div>
+
+      <h2>Çekirdek Güncelleme (Core Update) Nedir?</h2>
+      <p>Google, arama sonuçlarını sıralayan sistemlerinde yılda birkaç kez geniş kapsamlı değişiklik yapar ve bunlara <strong>çekirdek güncelleme</strong> (İngilizcesiyle <em>core update</em>) der. Bu güncellemeler belirli bir siteyi veya sektörü hedef almaz; Google’ın “hangi sayfa bu aramaya daha iyi cevap veriyor?” sorusunu yeniden değerlendirmesidir. Bu yüzden bir sayfanın gerilemesi çoğu zaman bir ceza değil, başka sayfaların daha uygun bulunmasıdır.</p>
+      <p>Kasım 2026 güncellemesi için Google’ın açıklaması kısa: Güncelleme <strong>tüm dillerde ve tüm ülkelerde</strong> geçerli, dağıtımı yaklaşık iki hafta sürdü. Google bu güncelleme için yeni bir kural veya özel bir sıralama faktörü açıklamadı.</p>
+
+      <h2>Zaman Çizelgesi: Ne Oldu, Sırada Ne Var?</h2>
+      <table>
+        <thead><tr><th>Tarih</th><th>Gelişme</th><th>Sizin için anlamı</th></tr></thead>
+        <tbody>
+          <tr><td>3–9 Kasım</td><td>Güncelleme öncesi son hafta</td><td>Karşılaştırma için “önceki dönem” bu hafta</td></tr>
+          <tr><td>10 Kasım</td><td>Google güncellemeyi yayınlamaya başladı</td><td>Sıralamalarda dalgalanma bu tarihten sonra başlar</td></tr>
+          <tr><td>24 Kasım</td><td>Dağıtım tamamlandı</td><td>Etkiler artık yerine oturmaya başlıyor</td></tr>
+          <tr><td>24 Kasım</td><td>Aralık 2026 çekirdek güncellemesi önceden duyuruldu</td><td>Aralık’ta yeni bir dalgalanma beklenmeli</td></tr>
+          <tr><td>1 Aralık ve sonrası</td><td>Google’ın önerdiği bekleme süresi doldu</td><td>Search Console’da sağlıklı karşılaştırma yapılabilir</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Önemli ayrıntı:</strong> Aralık güncellemesi için kesin gün verilmedi. Aralık güncellemesi başlamadan önce Kasım’ın etkisini ölçüp not almazsanız, iki güncellemenin etkisi birbirine karışır ve hangi değişikliğin neden olduğunu ayırmak zorlaşır.</p>
+
+      <h2>Sıralamanız Değiştiyse: 5 Adımlı Kontrol</h2>
+      <ol>
+        <li><strong>Panik yapmadan bekleyin:</strong> Google, güncelleme bittikten sonra <strong>en az bir hafta</strong> beklemeyi öneriyor. Dağıtım sırasında sıralamalar gün gün değişebilir.</li>
+        <li><strong>Doğru dönemleri karşılaştırın:</strong> <a href="/blog/google-search-console-rehberi">Search Console</a> → Performans → Tarih → Karşılaştır. Güncelleme öncesi bir haftayı (3–9 Kasım) bittikten sonraki bir haftayla (ör. 1–7 Aralık) kıyaslayın.</li>
+        <li><strong>Düşüşün nerede olduğunu bulun:</strong> “Sayfalar” sekmesinde en çok tıklama kaybeden sayfaları, “Sorgular” sekmesinde gerileyen aramaları listeleyin. Düşüş tüm sitede mi, birkaç sayfada mı?</li>
+        <li><strong>Mevsimselliği ayırın:</strong> Efsane Cuma, yılsonu veya sektörünüzün sezonu trafiği zaten değiştirir. Geçen yılın aynı haftasıyla da karşılaştırın.</li>
+        <li><strong>Teknik bir sorun olmadığından emin olun:</strong> Dizin dışı kalan sayfa, yavaşlama veya bozuk yönlendirme gibi sorunlar güncellemeyle aynı döneme denk gelebilir. Bunlar güncellemeden bağımsız düzeltilmelidir.</li>
+      </ol>
+
+      <h2>Düşüşün Büyüklüğüne Göre Ne Yapmalı?</h2>
+      <table>
+        <thead><tr><th>Durum</th><th>Google’ın yaklaşımı</th><th>Bizim önerimiz</th></tr></thead>
+        <tbody>
+          <tr><td>Küçük kayma (ör. 2. sıradan 4. sıraya)</td><td>Köklü değişiklik gerekmez</td><td>İyi çalışan sayfalara dokunmayın, sadece izleyin</td></tr>
+          <tr><td>Birkaç sayfada belirgin düşüş</td><td>Sayfaları kullanıcı gözüyle yeniden değerlendirin</td><td>Öne geçen sayfaları inceleyin: hangi soruya daha iyi cevap veriyorlar?</td></tr>
+          <tr><td>Sitenin genelinde kalıcı düşüş</td><td>Sitenin bütününü “faydalı içerik” sorularıyla değerlendirin</td><td>İçerik envanteri çıkarın; zayıf, tekrar eden ve şablon sayfaları ele alın</td></tr>
+          <tr><td>Değişiklik yok veya yükseliş</td><td>—</td><td>Neyin işe yaradığını not edin, aynı yaklaşımla devam edin</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Hangi Sayfalar Daha Riskli?</h2>
+      <p>Google, Kasım güncellemesi için özel bir hedef açıklamadı. Ancak Google’ın yıllardır yayımladığı yönergeler ve spam politikaları, çekirdek güncellemelerde genellikle hangi içeriklerin zorlandığını gösteriyor:</p>
+      <ul>
+        <li><strong>Şablonla çoğaltılmış sayfalar:</strong> Sadece şehir veya ilçe adı değişen, geri kalanı aynı olan sayfalar. Bu konuyu <a href="/blog/ilce-bazli-seo-sablon-sayfa-mi-gercek-icerik-mi">ilçe bazlı SEO yazımızda</a> ayrıntılı anlattık.</li>
+        <li><strong>Toplu üretilmiş yapay zekâ içerikleri:</strong> Google yapay zekâ kullanımını tek başına sorun saymıyor; sorun, kullanıcıya yeni bir şey katmayan içeriğin çok sayıda üretilmesi. Google bunu spam politikalarında “ölçeklendirilmiş içerik kötüye kullanımı” olarak tanımlıyor.</li>
+        <li><strong>Kimin yazdığı belli olmayan içerikler:</strong> Özellikle sağlık, hukuk ve finans gibi konularda uzmanlık ve deneyim göstermeyen sayfalar. Ayrıntı için <a href="/blog/eeat-yazar-kimligi-icerik-kim-yazdi">E-E-A-T yazımıza</a> bakabilirsiniz.</li>
+        <li><strong>Eskimiş bilgi:</strong> Tarihi geçmiş kampanyalar, eski yönetmelikler, güncel olmayan iletişim bilgileri.</li>
+      </ul>
+
+      <h2>Yapılmaması Gereken 5 Şey</h2>
+      <table>
+        <thead><tr><th>Yanlış hamle</th><th>Neden zarar verir?</th></tr></thead>
+        <tbody>
+          <tr><td>Güncelleme sürerken her gün sayfa değiştirmek</td><td>Etkiyi ölçmeyi imkânsız kılar, sorunu büyütebilir</td></tr>
+          <tr><td>Toplu sayfa silmek</td><td>Google içerik silmeyi “son çare” olarak görüyor; çalışan sayfaları da kaybedebilirsiniz</td></tr>
+          <tr><td>Bağlantı satın almak</td><td>Spam politikalarına aykırı; ek bir sorun yaratır</td></tr>
+          <tr><td>Sadece başlık ve meta açıklamayı değiştirmek</td><td>Çekirdek güncellemeler içeriğin genel değerine bakar; yüzeysel değişiklik yetmez</td></tr>
+          <tr><td>“Hızlı toparlanma” vaat eden hizmete güvenmek</td><td>Google, toparlanmanın birkaç günden birkaç aya, hatta bir sonraki güncellemeye kadar sürebileceğini söylüyor</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Aralık 2026 Güncellemesine Nasıl Hazırlanılır?</h2>
+      <p>Google’ın duyurusuna göre Aralık güncellemesi iki konuya odaklanıyor: sistemlerin <strong>uzun ve karmaşık soruları</strong> daha iyi anlaması ve kişiselleştirmeyi açık tutan kullanıcılar için <strong>kişiselleştirilmiş sonuçların</strong> iyileştirilmesi. İşletmeler için pratik karşılığı şu:</p>
+      <ul>
+        <li><strong>Müşterinin gerçek sorularını cevaplayın:</strong> “İzmit’te hafta sonu açık veteriner var mı?” gibi uzun sorulara sayfanızda açık cevap verin. WhatsApp’ta en sık gelen soruları SSS bölümüne taşıyın.</li>
+        <li><strong>Her hizmeti kendi sayfasında anlatın:</strong> Karmaşık soru, net bir sayfayla eşleşir; her şeyi tek sayfaya sıkıştırmak bu eşleşmeyi zorlaştırır.</li>
+        <li><strong>Bugünkü durumu kaydedin:</strong> Aralık başında Search Console’dan sayfa ve sorgu verisini dışa aktarın. Aralık güncellemesi sonrasında karşılaştırma için hazır olur.</li>
+      </ul>
+      <p>Uzun soruların öne çıkması, Google’ın yapay zekâ destekli arama görünümleriyle de bağlantılı. Bu konuyu <a href="/blog/google-ai-modu-seo-rehberi">Google AI Modu yazımızda</a> ele aldık.</p>
+
+      <h2>Sık Sorulan Sorular</h2>
+      <h3>Kasım 2026 güncellemesinden etkilendiğimi nasıl anlarım?</h3>
+      <p>Search Console’da 10 Kasım öncesi bir haftayı, 24 Kasım’dan en az bir hafta sonraki bir haftayla karşılaştırın. Düşüş bu tarihlerle örtüşüyorsa ve teknik bir sorun ya da mevsimsel bir neden yoksa, güncellemenin etkisi olması muhtemeldir.</p>
+      <h3>Sıralamam düştü, ceza mı aldım?</h3>
+      <p>Çoğu durumda hayır. Çekirdek güncellemeler ceza değildir; Google sayfaları yeniden değerlendirir. Gerçek bir yaptırım varsa Search Console’daki “Güvenlik ve Manuel İşlemler” bölümünde bildirim görürsünüz.</p>
+      <h3>Toparlanmak ne kadar sürer?</h3>
+      <p>Kesin bir süre yok. Google, içerik iyileştirmelerinin etkisinin birkaç gün ile birkaç ay arasında görülebileceğini, bazen bir sonraki çekirdek güncellemeyi beklemek gerekebileceğini belirtiyor.</p>
+      <h3>Aralık güncellemesi ne zaman başlayacak?</h3>
+      <p>Google yalnızca “Aralık 2026’da” yayınlanacağını duyurdu, kesin gün vermedi. Başladığında Google Arama Durumu Panosu’nda duyurulur.</p>
+      <h3>Yapay zekâ ile yazılmış içerikler zarar görür mü?</h3>
+      <p>İçeriğin nasıl üretildiği değil, ne kadar faydalı olduğu belirleyici. Kontrol edilmiş, özgün bilgi ve deneyim katan içerik sorun değildir; aynı kalıpta, toplu ve kontrolsüz üretilmiş içerik risklidir.</p>
+
+      <h3>Kaynaklar</h3>
+      <p><strong>Kaynak:</strong> <a href="https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc" target="_blank" rel="noopener noreferrer">Google Arama Durumu Panosu: Kasım 2026 çekirdek güncellemesi</a> · <a href="https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X" target="_blank" rel="noopener noreferrer">Google Arama Durumu Panosu: Aralık 2026 çekirdek güncellemesi duyurusu</a> · <a href="https://developers.google.com/search/docs/appearance/core-updates" target="_blank" rel="noopener noreferrer">Google Search Central: Çekirdek güncellemeler hakkında</a> · <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central: Spam politikaları</a></p>
+
+      <h3>Sonuç</h3>
+      <p>Çekirdek güncellemeler bir alarm değil, bir kontrol noktasıdır. Ölçün, düşüşün nerede olduğunu bulun ve kalıcı iyileştirmeye odaklanın. Sitenizin bugünkü durumunu görmek için <a href="/seo-analiz">ücretsiz SEO analizi</a> ile başlayabilir, ihtiyacınıza göre bir plan için <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/seo">SEO hizmetimizi</a> inceleyebilirsiniz. Search Console verinize birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20g%C3%BCncellemesi%20sonras%C4%B1%20sitem%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
+    `,
+  },
 ]
