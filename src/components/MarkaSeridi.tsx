@@ -49,15 +49,10 @@ export default function MarkaSeridi() {
   return (
     <section aria-label="Birlikte çalıştığımız markalar" className="pt-4 pb-2">
       <p className="text-center text-zinc-500 text-xs font-medium tracking-[0.2em] uppercase mb-4 px-6">Birlikte çalıştığımız markalar</p>
-      <KayanSerit sure={projects.length * 4} ariaLabel="Birlikte çalıştığımız markalar">
+      <KayanSerit sure={projects.length * 4} ariaLabel="Birlikte çalıştığımız markalar" kopyala>
         <div className="flex shrink-0 items-center">
           {projects.map((p) => (
             <Marka key={p.slug} slug={p.slug} name={p.name} />
-          ))}
-        </div>
-        <div className="flex shrink-0 items-center" aria-hidden="true">
-          {projects.map((p) => (
-            <Marka key={`dup-${p.slug}`} slug={p.slug} name={p.name} gizli />
           ))}
         </div>
       </KayanSerit>

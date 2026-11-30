@@ -74,15 +74,10 @@ export default function FeaturedWork() {
         </h2>
       </div>
 
-      <KayanSerit sure={projects.length * 7} ariaLabel="Canlı projeler">
+      <KayanSerit sure={projects.length * 7} ariaLabel="Canlı projeler" kopyala>
         <div className="flex shrink-0">
           {projects.map((p) => (
             <Kart key={p.slug} p={p} />
-          ))}
-        </div>
-        <div className="flex shrink-0" aria-hidden="true">
-          {projects.map((p) => (
-            <Kart key={`dup-${p.slug}`} p={p} gizli />
           ))}
         </div>
       </KayanSerit>

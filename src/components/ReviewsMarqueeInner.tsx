@@ -15,7 +15,31 @@ function GoogleGIcon({ size = 18 }: { size?: number }) {
   )
 }
 
-// İçerik iki kez verilir; KayanSerit kendiliğinden kaydırır, dokunarak da
+// Lucide "Star" ile aynı çizim; 5 yıldız tek SVG'de (kart başına 5 ayrı SVG yerine), sayfa küçük kalır.
+const YILDIZ = 'M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'
+function Yildizlar({ adet, boyut }: { adet: number; boyut: number }) {
+  const ara = (2 * 24) / boyut // 2px boşluk (gap-0.5), viewBox biriminde
+  const adim = 24 + ara
+  return (
+    <svg
+      width={adet * boyut + (adet - 1) * 2}
+      height={boyut}
+      viewBox={`0 0 ${adet * 24 + (adet - 1) * ara} 24`}
+      className="text-yellow-400 fill-yellow-400"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {Array.from({ length: adet }).map((_, j) => (
+        <path key={j} d={YILDIZ} transform={j ? `translate(${(j * adim).toFixed(2)})` : undefined} />
+      ))}
+    </svg>
+  )
+}
+
+// İkinci kopyayı KayanSerit tarayıcıda üretir (kopyala); şerit kendiliğinden kayar, dokunarak da
 // kaydırılabilir, bırakınca otomatik kayma devam eder.
 function ReviewCards({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -26,11 +50,7 @@ function ReviewCards({ hidden = false }: { hidden?: boolean }) {
           className="shrink-0 w-[280px] sm:w-[300px] mr-4 bg-[#0D1225] border border-white/[0.06] rounded-xl px-4 py-4 text-center"
         >
           <div className="flex items-center justify-center gap-1.5 mb-2.5">
-            <div className="flex gap-0.5">
-              {Array.from({ length: r.rating }).map((_, j) => (
-                <Star key={j} size={11} className="text-yellow-400 fill-yellow-400" />
-              ))}
-            </div>
+            <Yildizlar adet={r.rating} boyut={11} />
             {r.source === 'google' && <GoogleGIcon size={13} />}
           </div>
           <blockquote className="text-zinc-300 text-[12.5px] leading-relaxed mb-3">
@@ -72,9 +92,8 @@ export default function ReviewsMarqueeInner({ title = 'Müşterilerimiz Ne Diyor
         </div>
       </div>
 
-      <KayanSerit sure={60} ariaLabel="Müşteri yorumları">
+      <KayanSerit sure={60} ariaLabel="Müşteri yorumları" kopyala>
         <ReviewCards />
-        <ReviewCards hidden />
       </KayanSerit>
 
       <div className="relative max-w-7xl mx-auto px-6">

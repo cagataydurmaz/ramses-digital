@@ -269,13 +269,13 @@ export default function Footer() {
             {sehirGruplari.map(([sehir, sayfalar]) => (
               <div key={sehir} className="sm:flex sm:gap-4">
                 <p className="text-zinc-300 text-xs font-semibold sm:w-28 shrink-0 mb-1.5 sm:mb-0">{sehir}</p>
-                <div className="flex flex-wrap gap-x-4 sm:gap-y-1.5">
+                {/* Bağlantı stili tek yerde (üst öğede): ~200 bağlantıda sınıf tekrarı olmasın, sayfa küçük kalsın */}
+                <div className="flex flex-wrap gap-x-4 sm:gap-y-1.5 [&>a]:inline-flex [&>a]:items-center [&>a]:text-zinc-500 [&>a:hover]:text-white [&>a]:text-xs [&>a]:transition-colors">
                   {sayfalar.map((sayfa) => (
                     <Link
                       key={sayfa.href}
                       href={sayfa.href}
                       prefetch={false}
-                      className="inline-flex items-center text-zinc-500 hover:text-white text-xs transition-colors"
                     >
                       {sayfa.sehir && <span className="sr-only">{sayfa.sehir} </span>}
                       {sayfa.hizmet}

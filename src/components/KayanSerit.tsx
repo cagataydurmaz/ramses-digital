@@ -16,19 +16,37 @@ export default function KayanSerit({
   children,
   sure,
   ariaLabel,
+  kopyala = false,
 }: {
   children: ReactNode
+  /** true: döngü için gereken ikinci kopya sunucuda basılmaz, tarayıcıda ilk
+   *  çocuğun klonuyla üretilir (HTML/RSC boyutu yarıya iner, görünüm aynı). */
+  kopyala?: boolean
   /** Bir tam turun saniye cinsinden süresi (otomatik hız buna göre). */
   sure: number
   ariaLabel: string
 }) {
   const kapRef = useRef<HTMLDivElement>(null)
   const izRef = useRef<HTMLDivElement>(null)
+  const kopyaRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const kap = kapRef.current
     const iz = izRef.current
     if (!kap || !iz) return
+
+    // İkinci kopyayı tarayıcıda üret: odaklanamaz, ekran okuyucuya görünmez
+    const kopya = kopyaRef.current
+    const ilk = iz.firstElementChild
+    if (kopya && !kopya.firstChild && ilk && ilk !== kopya) {
+      const k = ilk.cloneNode(true) as HTMLElement
+      k.removeAttribute('id')
+      k.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'))
+      k.querySelectorAll('a, button, [tabindex]').forEach((e) => e.setAttribute('tabindex', '-1'))
+      k.querySelectorAll('img').forEach((e) => e.setAttribute('alt', ''))
+      kopya.setAttribute('inert', '')
+      kopya.appendChild(k)
+    }
 
     const hareketAzalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const BEKLEME = 1200 // elle hareket bittikten sonra otomatiğin başlama gecikmesi (ms)
@@ -198,6 +216,7 @@ export default function KayanSerit({
     <div ref={kapRef} className="kayan-serit" tabIndex={0} role="region" aria-label={ariaLabel}>
       <div ref={izRef} className="kayan-serit-iz flex w-max">
         {children}
+        {kopyala && <div ref={kopyaRef} aria-hidden="true" className="contents" />}
       </div>
     </div>
   )

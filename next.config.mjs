@@ -3,7 +3,9 @@ const nextConfig = {
   images: {
     // Kota: optimize edilen görseller 31 gün önbellekte kalsın (Next 14 varsayılanı 60 sn → sık sunucu trafiği), en büyük genişlik 1920
     minimumCacheTTL: 2678400,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // Daha az genişlik = her <img> srcset'i yarı boyda (sayfa HTML'i küçülür) ve daha az görsel dönüştürme
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [96, 256, 384],
     remotePatterns: [
       {
         protocol: 'https',
