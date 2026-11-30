@@ -51,7 +51,7 @@ const process = [
 const faqs = [
   { q: 'SEO sonuçları ne kadar sürede görülür?', a: 'Yerel SEO için 2-4 haftada Google Business Profile ve Local Pack sonuçları görünmeye başlar. Web sitesi sıralamaları için 3-6 ay gerçekçi bir bekleme süresidir. Rekabetçi anahtar kelimelerde tam etki 6-12 ayda ortaya çıkar.' },
   { q: 'SEO paketleriniz ne kadar?', a: 'İşletme büyüklüğüne ve kapsama göre değişir. Her paket: teknik denetim, anahtar kelime stratejisi, aylık içerik üretimi, backlink çalışması ve detaylı raporlama içerir. Ücretsiz danışmanlık seansında işletmenize özel teklif sunarız.' },
-  { q: 'Sözleşme süresi ne kadar?', a: 'Minimum 6 ay öneriyoruz. SEO uzun vadeli bir yatırımdır; 1-2 aylık çalışmalar gerçek sonuç vermez. 12 aylık sözleşmelerde %15 indirim sağlıyoruz.' },
+  { q: 'Sözleşme süresi ne kadar?', a: 'Taahhüt yok, istediğiniz ay bırakabilirsiniz. SEO uzun vadeli bir yatırımdır; 1-2 aylık çalışma kalıcı sonuç vermez, bu yüzden aylık çalışmaya ara verseniz de sitenize 3 ayda bir bakım öneriyoruz. 12 aylık anlaşmayı seçenlere %15 indirim sağlıyoruz.' },
   { q: 'Hangi sektörlerde uzmanlığınız var?', a: 'E-ticaret, B2B SaaS, fintech, sanayi/üretim, sağlık hizmetleri ve profesyonel hizmetlerde derin tecrübemiz var.' },
   { q: 'Backlink satın alıyor musunuz?', a: 'Hayır. Sadece organik ve kaliteli backlink stratejileri uyguluyoruz: misafir yazılar, dijital PR, sektörel rehberler, kırık bağlantı inşası ve değer odaklı outreach. Satın alınmış backlinkler Google manuel cezası getirir.' },
   { q: 'Raporlama nasıl yapılıyor?', a: 'Aylık detaylı performans raporu (PDF) + canlı Looker Studio rapor panosu erişimi. Organik trafik, sıralamalar, dönüşümler, backlink kazanımları ve teknik SEO sağlığı şeffaf şekilde takip edilir.' },

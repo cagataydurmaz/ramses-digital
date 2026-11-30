@@ -26,7 +26,7 @@ const v: GebzeHizmetVeri = {
     { q: 'Kartepe’de Google Ads için ne kadar bütçe gerekir?', a: 'İşletmeye ve sezona göre değişir. Küçük bir test bütçesiyle başlayıp talep başı maliyeti görünce artırmak en güvenli yoldur. Tahmini yönetim ücretini AI teklif hesaplayıcıda görebilirsiniz.' },
     { q: 'AdWords ile Google Ads aynı şey mi?', a: 'Evet. Google’ın reklam platformunun eski adı AdWords’tü; 2018’den beri Google Ads olarak geçiyor.' },
     { q: 'Reklam durunca ne olur?', a: 'Reklamdan gelen görünürlük de durur. Bu yüzden uzun vadede harita profili ve SEO ile birlikte yürütmeyi öneriyoruz.' },
-    { q: 'Taahhüt var mı?', a: 'Algoritmanın öğrenmesi için en az 3 ay öneriyoruz; 6 ay ve üzeri taahhütte yönetim ücretine %10 indirim uyguluyoruz.' },
+    { q: 'Taahhüt var mı?', a: 'Hayır, taahhüt şartı yok. Algoritmanın öğrenmesi için en az 3 ay çalışmayı öneriyoruz; isteyene 6 ay ve üzeri anlaşmada yönetim ücretine %10 indirim uyguluyoruz.' },
   ],
   ilgili: [
     { label: 'Kartepe Dijital Pazarlama', href: '/kartepe-dijital-pazarlama' },

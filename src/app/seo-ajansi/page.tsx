@@ -37,7 +37,7 @@ const faqs = [
   { q: 'SEO paketleriniz ne kadar?', a: 'Sektör, rekabet düzeyi ve hedef şehir sayısına göre kapsam ve fiyat değişir. Ücretsiz danışmanlıkta işletmenize özel teklif sunuyoruz.' },
   { q: 'Hangi sektörlerde deneyiminiz var?', a: 'Sağlık, hukuk, e-ticaret, B2B sanayi, güzellik & estetik, eğitim ve profesyonel hizmetler dahil geniş bir yelpazede çalışıyoruz. Portföyümüzde farklı şehirlerden ve sektörlerden canlı, doğrulanabilir projeler var.' },
   { q: 'GEO ve AEO neden ulusal SEO için de önemli?', a: 'Yapay zekâ araçları ve arama özetleri, kullanıcının bulunduğu şehirden bağımsız olarak net, güvenilir ve iyi yapılandırılmış kaynaklardan yararlanır. GEO ve AEO çalışmaları içeriğinizi bu kaynaklar arasında yer alma olasılığını artıracak şekilde hazırlamayı hedefler; Google\'ın resmî açıklamasına göre bunun için özel bir dosya ya da işaretleme gerekmez ve sonuç garanti edilemez.' },
-  { q: 'Sözleşme süresi ne kadar?', a: 'Minimum 3 ay, ideal olarak 6 ay öneriyoruz — SEO birikimli çalışır, 1-2 aylık taahhütlerde anlamlı sonuç almak zordur. 12 aylık sözleşmelerde indirim sağlıyoruz.' },
+  { q: 'Sözleşme süresi ne kadar?', a: 'Taahhüt şartı yok. SEO birikimli çalıştığı için 1-2 ayda anlamlı sonuç almak zordur; çalışmaya ara verirseniz 3 ayda bir bakım yapılmasını öneriyoruz. İsteğe bağlı 12 aylık anlaşmada indirim uyguluyoruz.' },
 ]
 
 const jsonLd = {

@@ -67,7 +67,7 @@ const faqs = [
   { q: 'İzmit\'teki rakiplerim çok güçlü, SEO işe yarar mı?', a: 'Güçlü rakiplerin çoğu aslında yerel SEO\'yu doğru yapmıyor — GBP eksik dolu, site yavaş, içerik yüzeysel. Rakip analizi yapıp açıklarını buluyoruz. Ayrıca rakiplerin olmadığı uzun kuyruklu anahtar kelimelerde hızlı kazanımlar mümkün.' },
   { q: 'SEO çalışmanızı nasıl raporluyorsunuz?', a: 'Aylık detaylı rapor (PDF) + canlı Looker Studio rapor panosu erişimi. Organik trafik, anahtar kelime sıralamaları, backlink kazanımları, teknik SEO sağlığı ve dönüşümler şeffaf şekilde paylaşılır. Gizli bir şey yok.' },
   { q: 'GEO (yapay zeka optimizasyonu) nedir, neden önemli?', a: 'GEO, ChatGPT veya Gemini\'ye "İzmit\'te SEO ajansı önerir misin?" denildiğinde sizi kaynak göstermesi olasılığını artıran içerik çalışmasıdır. Citation-worthy içerik, entity-based yazı ve otoriter backlink profili gerektirir. 2025\'te aramaların önemli bir kısmı AI motorlarına kayıyor.' },
-  { q: 'Sözleşme süresi ve iptal koşulları nedir?', a: 'Minimum 3 ay, ideal 6 ay öneriyoruz — SEO kısa vadede değil birikimiyle çalışır. 12 aylık sözleşmelerde %15 indirim sunuyoruz. İptal için 30 gün önceden bildirim yeterli; ceza yok.' },
+  { q: 'Sözleşme süresi ve iptal koşulları nedir?', a: 'Taahhüt yok; çalışmayı istediğiniz ay bırakabilirsiniz, ceza yok. SEO birikimle çalıştığı için aylık çalışmayı bıraksanız bile 3 ayda bir bakım (teknik kontrol ve güncelleme) öneriyoruz. İsteğe bağlı 12 aylık anlaşmada %15 indirim uyguluyoruz.' },
   ...sehirSeo['izmit'].ekSss,
 ]
 

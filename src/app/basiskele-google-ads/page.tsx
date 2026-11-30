@@ -26,7 +26,7 @@ const v: GebzeHizmetVeri = {
     { q: 'Başiskele’de Google Ads için ne kadar bütçe gerekir?', a: 'Sektöre göre değişir. Küçük bir test bütçesiyle başlayıp talep başı maliyeti gördükten sonra karar vermek en güvenli yoldur. Tahmini yönetim ücretini AI teklif hesaplayıcıda görebilirsiniz.' },
     { q: 'AdWords ile Google Ads aynı şey mi?', a: 'Evet. Google’ın reklam platformunun eski adı AdWords’tü; bugün Google Ads olarak geçiyor.' },
     { q: 'Avukat veya eczane için reklam verilebilir mi?', a: 'Reklam kısıtı olan mesleklerde Google Ads önermiyoruz; bunun yerine SEO ve bilgilendirici içerikle görünürlük sağlıyoruz.' },
-    { q: 'Taahhüt var mı?', a: 'En az 3 ay öneriyoruz; 6 ay ve üzeri taahhütte yönetim ücretine %10 indirim uyguluyoruz.' },
+    { q: 'Taahhüt var mı?', a: 'Taahhüt şartı yok; en az 3 ay çalışmayı öneriyoruz. İsteğe bağlı 6 ay ve üzeri anlaşmada yönetim ücretine %10 indirim uyguluyoruz.' },
   ],
   ilgili: [
     { label: 'Başiskele Dijital Pazarlama', href: '/basiskele-dijital-pazarlama' },

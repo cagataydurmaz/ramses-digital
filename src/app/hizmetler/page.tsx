@@ -501,7 +501,7 @@ const faqs = [
   },
   {
     q: 'Sözleşme süresi ne kadar?',
-    a: 'Minimum 3 ay, ortalama 6-12 ay arasında çalışıyoruz. SEO\'da kısa süreli (1-2 ay) sözleşmeler önerilmez çünkü sonuç almak için zaman gerekir. Google Ads\'de aylık esnek modelimiz de mevcuttur.',
+    a: 'Taahhüt yok; hizmetler aylık sürer ve istediğiniz ay bırakabilirsiniz. SEO\'da sonuç zaman aldığı için 1-2 aylık çalışma önerilmez; aylık çalışmayı bıraksanız bile 3 ayda bir bakım öneriyoruz. Google Ads de aylık esnek ilerler.',
   },
   {
     q: 'Kocaeli dışından çalışıyor musunuz?',

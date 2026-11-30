@@ -55,7 +55,7 @@ const faqs = [
   { q: 'Reklam kampanyamın sonuçlarını ne zaman görmeye başlarım?', a: 'Google Ads genellikle ilk 1-2 hafta içinde trafik ve talep getirmeye başlar. İlk 4-6 hafta veri toplama ve optimizasyon dönemidir; bu süreçte kampanya sürekli iyileştirilir. Turizm sektöründe sezon öncesi başlamak kritik önem taşır.' },
   { q: 'İzmir\'de fiziksel ofisiniz var mı?', a: 'Hayır. Kocaeli kökenliyizdir ve İzmir\'e tamamen uzaktan hizmet veriyoruz. Toplantılar Google Meet/Zoom üzerinden yapılır, raporlar dijital olarak paylaşılır. Bunu saklamıyoruz çünkü uzaktan çalışma modelimiz Türkiye genelinde gerçek sonuçlar üretiyor.' },
   { q: 'Canlı referanslarınızı nereden görebilirim?', a: 'İzmir\'de henüz canlı bir referansımız bulunmuyor ancak Türkiye genelinde farklı sektörlerden gerçek, aktif müşterilerimiz var. Portföy sayfamızdan tüm projelerimizi ve canlı sitelerimizi inceleyebilirsiniz.' },
-  { q: 'Reklam yönetimi için minimum sözleşme süresi var mı?', a: 'Google Ads için anlamlı verinin toplanması ve optimizasyonun oturması adına minimum 3 ay öneriyoruz. Sezonluk kampanyalar için daha kısa süreli anlaşmalar da değerlendirilebilir — ihtiyacınıza göre esnek çözüm sunuyoruz.' },
+  { q: 'Reklam yönetimi için minimum sözleşme süresi var mı?', a: 'Minimum süre şartı yok. Google Ads için anlamlı verinin toplanması ve optimizasyonun oturması adına en az 3 ay çalışmayı öneriyoruz; sezonluk kampanyalarda daha kısa çalışmak da mümkün.' },
   { q: 'Reklam hesabı bize mi ait olacak, ajansa mı?', a: 'Size ait olacak. Hesabı kendi adınıza açıyoruz, biz sadece yönetici erişimiyle çalışıyoruz — ihracat ve turizm sektöründe sezonluk ajans değişikliklerinde veri kaybı yaşamamanız için bu önemli.' },
   ...cityServiceFaqs('izmir', 'reklam'),
 ]
