@@ -4,6 +4,7 @@ import RaporOrnegi from '@/components/RaporOrnegi'
 import KurumsalSeoBolumu from '@/components/KurumsalSeoBolumu'
 import ProjeGalerisi from '@/components/ProjeGalerisi'
 import KisaOzet from '@/components/KisaOzet'
+import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import Link from 'next/link'
 import CitySeoSections from '@/components/CitySeoSections'
 import { sehirSeo } from '@/lib/sehirSeo'
@@ -44,6 +45,16 @@ const results = [
   { metric: '2-4 Hafta', label: 'Yerel harita sonuçları için' },
   { metric: 'Aylık', label: 'Şeffaf raporlama' },
   { metric: 'Organik', label: 'Reklam bütçesi gerektirmez' },
+]
+
+// "İzmit SEO fiyatları" aramaları için (kullanıcı onaylı, 30 Kasım 2026): rakam yok, fiyatı belirleyen etkenler + hesaplayıcı.
+const fiyatEtkenleri = [
+  { icon: MapPin, title: 'Hedef bölge', desc: 'Yalnızca İzmit merkez mi, yoksa Kartepe, Başiskele, Derince ve Gölcük de mi? Her ilçeye ayrı ve özgün bir sayfa hazırlanır; bölge arttıkça iş de artar.' },
+  { icon: Award, title: 'Sektördeki rekabet', desc: 'İzmit’te diş kliniği, hukuk ve emlak gibi alanlarda ilk sayfa kalabalıktır; daha çok içerik ve yorum çalışması gerekir. Rakibi az olan alanda sonuç daha az emekle gelir.' },
+  { icon: Zap, title: 'Sitenizin bugünkü hali', desc: 'Hızlı ve düzenli bir siteyle başlamak ile yavaş ya da eski bir siteyi önce toparlamak aynı iş değildir.' },
+  { icon: Search, title: 'Google İşletme Profili', desc: 'Profiliniz doğrulanmış ve eksiksiz mi? Hiç yoksa kurulum ve doğrulama da çalışmaya eklenir.' },
+  { icon: FileText, title: 'Aylık içerik ihtiyacı', desc: 'Her ay kaç yeni hizmet sayfası ya da yazı gerektiği, aylık bedeli en çok etkileyen kalemdir.' },
+  { icon: BarChart3, title: 'Aylık mı, tek seferlik mi', desc: 'Yalnızca başlangıç kurulumu isteyenler için tek seferlik paket var; sıralamanın sürekli takibi ise aylık hizmettir.' },
 ]
 
 const faqs = [
@@ -128,6 +139,8 @@ export default function IzmitSeoPage() {
       <KisaOzet>
         İzmit merkezde müşteriler çoğunlukla Google Haritalar’dan ve “yakınımdaki” aramalarından gelir; işletme profili, hizmet sayfaları ve gerçek yorumlar burada belirleyicidir. Kocaeli kökenli bir ekip olarak yerel SEO çalışmasını sade ve ölçülebilir biçimde yürütüyoruz.
       </KisaOzet>
+
+      <FiyatHesaplaKarti href="#fiyat" />
 
       {/* Results */}
       <section className="pb-10 md:pb-12 px-6">
@@ -225,6 +238,31 @@ export default function IzmitSeoPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="fiyat" className="scroll-mt-24 py-12 md:py-16 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">İzmit&apos;te SEO Fiyatını Neler Belirler?</h2>
+            <p className="text-zinc-400 max-w-2xl mx-auto">
+              Sabit bir rakam yazmıyoruz, çünkü iki İzmit işletmesinin ihtiyacı aynı değil. Fiyatı şu altı etken belirler:
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {fiyatEtkenleri.map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="kart-kompakt bg-[#0D1225] border border-white/[0.06] rounded-xl p-5">
+                <div className="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center mb-3">
+                  <Icon size={18} className="text-blue-400" />
+                </div>
+                <h3 className="text-white font-semibold mb-2">{title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-zinc-400 text-sm text-center mt-8 max-w-2xl mx-auto">
+            Aşağıdaki hesaplayıcıyla tahmini fiyat aralığını hemen görebilirsiniz; kesin fiyat ücretsiz site analizinden sonra netleşir. İsterseniz İzmit&apos;te yüz yüze de görüşebiliriz.
+          </p>
         </div>
       </section>
 

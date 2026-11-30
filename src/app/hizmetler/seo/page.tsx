@@ -6,6 +6,7 @@ import { HaritaTelefonBolumu, SeoVideoBolumu } from '@/components/telefon/Telefo
 import SeoBuyumeGrafigi from '@/components/grafik/SeoBuyumeGrafigi'
 import KapakGorseli from '@/components/KapakGorseli'
 import KisaOzet from '@/components/KisaOzet'
+import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import Link from 'next/link'
 import CityLinksGrid from '@/components/CityLinksGrid'
 import CalendlyButton from '@/components/CalendlyButton'
@@ -105,6 +106,8 @@ export default function SeoHizmetPage() {
       <KisaOzet>
         SEO, işletmenizin Google’da ücretli reklam olmadan bulunmasını sağlayan teknik, içerik ve yerel çalışmaların bütünüdür; buna yapay zekâ aramaları için GEO/AEO da dahildir. Google’a göre etkisini görmek genellikle 4 ay ile 1 yıl arasında sürer ve sıralama garanti edilemez.
       </KisaOzet>
+
+      <FiyatHesaplaKarti />
 
 
 

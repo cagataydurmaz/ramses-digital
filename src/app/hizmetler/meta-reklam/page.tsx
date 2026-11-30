@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import KurucuKutusu from '@/components/KurucuKutusu'
 import KisaOzet from '@/components/KisaOzet'
+import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import CalendlyButton from '@/components/CalendlyButton'
 import MetaReklamTelefon from '@/components/telefon/MetaReklamTelefon'
 import { MessageCircle, FileText, MousePointerClick, Repeat, Clapperboard, ShoppingBag, Search, Users, CheckCircle2, XCircle, ArrowRight } from 'lucide-react'
@@ -96,6 +97,8 @@ export default function MetaReklamPage() {
       <KisaOzet>
         Instagram ve Facebook reklamları, sizi henüz aramayan ama hizmet bölgenizde yaşayan ve ilgisi uyan kişilere görünmenizi sağlar. Hesap ve ölçüm kurulumunu, reklam içeriğini, testleri ve aylık raporu biz yürütüyoruz; reklam bütçesi doğrudan Meta’ya ödenir, yönetim ücretimiz ayrıdır.
       </KisaOzet>
+
+      <FiyatHesaplaKarti />
 
       <section className="py-16 md:py-20 px-6">
         <div className="max-w-7xl mx-auto">

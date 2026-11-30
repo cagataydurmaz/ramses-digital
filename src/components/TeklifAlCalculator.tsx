@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { trackEvent } from '@/lib/tracking'
+import { trackEvent, trackLead } from '@/lib/tracking'
 import {
   ShoppingCart,
   MapPin,
@@ -760,7 +760,7 @@ export default function TeklifAlCalculator() {
                           href={whatsappHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={() => window.fbq?.('track', 'Lead', { content_name: 'AI Teklif Al — WhatsApp' })}
+                          onClick={() => { trackLead('whatsapp_hesaplayici'); window.fbq?.('track', 'Lead', { content_name: 'AI Teklif Al — WhatsApp' }) }}
                           className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-6 py-3.5 rounded-full text-sm font-semibold transition-colors"
                         >
                           <MessageCircle size={16} /> WhatsApp&apos;tan Gönder

@@ -14,6 +14,7 @@ export type LeadYontem =
   | 'telefon'
   | 'whatsapp_form'
   | 'whatsapp_ai'
+  | 'whatsapp_hesaplayici' // AI teklif hesaplayıcıdan WhatsApp'a gönderim (30 Kasım 2026'dan beri)
   | 'iletisim_formu'
   | 'geri_arama'
 

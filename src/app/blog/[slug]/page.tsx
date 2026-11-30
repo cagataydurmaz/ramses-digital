@@ -9,6 +9,8 @@ import { blogSeoBasliklari } from '@/lib/blogSeoBasliklari'
 import CalendlyButton from '@/components/CalendlyButton'
 import { KURUCU } from '@/components/KurucuKutusu'
 import BlogIcerik, { hazirla } from '@/components/blog/BlogIcerik'
+import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
+import TeklifAlCalculator from '@/components/TeklifAlCalculator'
 import BlogYanMenu from '@/components/blog/BlogYanMenu'
 import { blogZenginlestirme, ZENGIN_TARIH } from '@/lib/blogZenginlestirme'
 
@@ -184,6 +186,7 @@ export default function BlogPostPage({ params }: Props) {
   const faqs = extractFaqs(post.content)
   const icLinkler = blogIcLinkler(post, posts)
   const { basliklar } = hazirla(post.slug, post.content)
+  const fiyatYazisi = post.slug.includes('fiyat')
   const waLink = `https://wa.me/905355601936?text=${encodeURIComponent(`Merhaba Ramses Dijital,\n\n*Blog yazısından geliyorum*\n"${post.title}" yazınızı okudum; bu konuda destek almak istiyorum.`)}`
 
   return (
@@ -256,10 +259,23 @@ export default function BlogPostPage({ params }: Props) {
           </div>
         </header>
 
+        {/* Fiyat yazılarında: başta hesaplayıcı kartı, yazı sonunda hesaplayıcının kendisi (30 Kasım 2026) */}
+        {fiyatYazisi && <FiyatHesaplaKarti href="#fiyat-hesapla" bolum={false} />}
+
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-10">
         <div className="min-w-0">
         {/* Article Content */}
         <BlogIcerik slug={post.slug} html={post.content} />
+
+        {fiyatYazisi && (
+          <section id="fiyat-hesapla" className="scroll-mt-24 mb-8 sm:mb-12">
+            <div className="text-center mb-6">
+              <p className="text-blue-500 text-sm font-medium tracking-wider uppercase mb-2">AI Destekli Teklif Hesaplayıcı</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">İşletmenize Özel Fiyatı Hesaplayın</h2>
+            </div>
+            <TeklifAlCalculator />
+          </section>
+        )}
 
         {/* Yazar kutusu (E-E-A-T: içeriğin arkasındaki gerçek kişi) */}
         <aside aria-label="Yazar hakkında" className="mb-8 sm:mb-12 flex flex-col sm:flex-row items-center sm:items-start gap-5 bg-[#0D1225] border border-white/[0.08] rounded-2xl p-6">

@@ -5,6 +5,7 @@ import SiteKaydirmaTelefon from '@/components/telefon/SiteKaydirmaTelefon'
 import { WhatsAppTelefonBolumu, ChatbotTelefonBolumu, WebSitesiVideoBolumu } from '@/components/telefon/TelefonBolumleri'
 import KapakGorseli from '@/components/KapakGorseli'
 import KisaOzet from '@/components/KisaOzet'
+import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import WebSurecAdimlari from '@/components/WebSurecAdimlari'
 import SiteOlusumAnimasyonu from '@/components/SiteOlusumAnimasyonu'
 import Link from 'next/link'
@@ -98,6 +99,8 @@ export default function WebTasarimHizmetPage() {
       <KisaOzet>
         Hızlı açılan, mobilde rahat kullanılan ve ziyaretçiyi aramaya ya da mesaja yönlendiren web siteleri tasarlıyoruz. Siteler SEO uyumlu altyapıyla kurulur; böylece sonradan Google görünürlüğü için baştan yapılması gerekmez.
       </KisaOzet>
+
+      <FiyatHesaplaKarti />
 
       <section className="py-16 md:py-24 px-6">
         <div className="max-w-6xl mx-auto">
