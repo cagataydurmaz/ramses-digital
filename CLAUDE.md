@@ -53,4 +53,5 @@ Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayr�
 - 1 Aralık aylık raporundan sonra İç Anadolu + Karadeniz için veri bazlı karar.
 - Zengin ilçe sayfalarında başlık kalıbı ve özgün içerik payı (30 Kasım 2026 denetimi): karar aylık il raporundaki "Zengin ilçe sayfaları" tablosuna göre verilecek; veri olmadan başlık/içerik değiştirilmez.
 - Instagram (@ramsesdijital) gönderileri 30 Kasım 2026'dan itibaren "dolu kaydırmalı": kurallar `~/ramses-video/gonderi/DOLU_KAYDIRMALI.md`.
+- YouTube kanalı @RamsesDijital (30 Kasım 2026): her gün Reels ile aynı video 19:00 Shorts; Salı-Cuma yatay eğitim + Shorts (görev `ramses-youtube-yatay`). Video kalıbı `~/ramses-video/src/ShortsYeni.tsx` (dikey) ve `YatayEgitim.tsx` (yatay); takvim `~/ramses-video/youtube-takvimi.md`. Site alt bilgisinde YouTube bağlantısı var.
 - Haftalık trend blog (29 Kasım 2026): her Pazartesi `ramses-haftalik-trend-blog` görevi `blog/<tarih>-<slug>` dalında taslak hazırlar; kullanıcı "blog yayına al" derse dalı main'e merge + push + IndexNow. Kayıt: `.paylasim/blog-gecmisi.md`.
