@@ -375,7 +375,7 @@ export default function HomePage() {
             {/* Section label */}
             <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
               <div className="h-px flex-1 bg-gradient-to-r from-transparent to-blue-500/20 max-w-[80px]" />
-              <div className="flex items-center gap-2.5 bg-blue-500/10 border border-blue-500/25 rounded-full px-5 py-2 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+              <div className="flex items-center gap-2.5 bg-[#0F2143]/90 border border-blue-500/30 rounded-full px-5 py-2 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-400" />
