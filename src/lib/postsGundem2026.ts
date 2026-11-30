@@ -579,4 +579,115 @@ export const gundem2026Postlari: Post[] = [
       <p>Çekirdek güncellemeler bir alarm değil, bir kontrol noktasıdır. Ölçün, düşüşün nerede olduğunu bulun ve kalıcı iyileştirmeye odaklanın. Sitenizin bugünkü durumunu görmek için <a href="/seo-analiz">ücretsiz SEO analizi</a> ile başlayabilir, ihtiyacınıza göre bir plan için <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/seo">SEO hizmetimizi</a> inceleyebilirsiniz. Search Console verinize birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20g%C3%BCncellemesi%20sonras%C4%B1%20sitem%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
     `,
   },
+
+  // ─── 7. GOOGLE ADS KASIM 2026 YENİLİKLERİ (30 Kasım 2026) ───────────────
+  {
+    slug: 'google-ads-kasim-2026-yenilikleri',
+    coverImage: '/gorseller/blog/google-ads-kasim-2026-yenilikleri.webp',
+    title: 'Google Ads Kasım 2026 Yenilikleri: İşletmeler İçin 5 Değişiklik ve Aralık Kontrol Listesi',
+    excerpt:
+      'Google Ads’te Kasım 2026’da gelen geçersiz trafik kartı, AI Max tıklamalarını ayıran yeni izleme parametresi, A/B test önerileri, markalı arama ölçümü ve AI Modu reklamlarının yeni ülkelere açılması. Hangisi sizi ilgilendiriyor, hesabınızda neye bakmalısınız?',
+    category: 'Google Ads',
+    categoryColor: 'orange',
+    emoji: '📢',
+    coverGradient: 'from-orange-500/10 to-orange-900/5',
+    readTime: 7,
+    date: '2026-11-30',
+    author: YAZAR,
+    authorRole: ROL,
+    tags: ['Google Ads', 'Google Ads Yenilikleri', 'AI Max', 'Geçersiz Trafik', 'Reklam Ölçümü'],
+    content: `
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-number">12 Kasım</span><span class="stat-label">Geçersiz trafik genel bakış kartı duyuruldu</span></div>
+        <div class="stat-card"><span class="stat-number">19 Kasım</span><span class="stat-label">Google, A/B testleri için 3 kuralını paylaştı</span></div>
+        <div class="stat-card"><span class="stat-number emerald">Henüz yok</span><span class="stat-label">AI Modu’ndaki reklamlar Türkiye’de henüz açılmadı</span></div>
+      </div>
+
+      <h2>Kasım 2026’da Google Ads’te Ne Değişti? (Özet Tablo)</h2>
+      <p>Kasım ayı, Efsane Cuma ve yılsonu kampanyalarının yoğunlaştığı dönem. Google da bu ay reklamverenlere yönelik birkaç önemli ölçüm ve şeffaflık yeniliği duyurdu. Aşağıdaki tabloda hepsini tek bakışta görebilirsiniz; ayrıntılar alt başlıklarda.</p>
+      <table>
+        <thead><tr><th>Yenilik</th><th>Ne işe yarar?</th><th>Kimler bakmalı?</th><th>Hesapta nerede?</th></tr></thead>
+        <tbody>
+          <tr><td>Geçersiz trafik genel bakış kartı</td><td>Faturalanmadan engellenen ve sonradan iade edilen geçersiz tıklamaları gösterir</td><td>Arama reklamı veren herkes</td><td>Kampanyalar → Genel Bakış</td></tr>
+          <tr><td>{search_term_matchtype} izleme parametresi</td><td>Tıklamanın anahtar kelimenizden mi, AI Max genişletmesinden mi geldiğini ayırır</td><td>AI Max kullanan hesaplar</td><td>İzleme şablonu (ValueTrack)</td></tr>
+          <tr><td>A/B test önerileri</td><td>Deneylerin nasıl kurulup ne kadar süre bekleneceğini netleştirir</td><td>Teklif veya kampanya yapısını değiştirmek isteyenler</td><td>Deneyler sekmesi</td></tr>
+          <tr><td>Markalı arama ölçümü (beta)</td><td>Video reklamı görenlerin sonradan markanızı aramasını raporlar</td><td>YouTube ve Demand Gen reklamı verenler</td><td>Dönüşümler / raporlar</td></tr>
+          <tr><td>AI Modu’nda reklamlar yeni ülkelerde</td><td>Yapay zekâ cevaplarında “Sponsorlu” reklam gösterimi genişliyor</td><td>Herkes (şimdilik bilgi amaçlı)</td><td>Türkiye’de henüz yok</td></tr>
+        </tbody>
+      </table>
+
+      <h2>1. Geçersiz Trafik Kartı: Bütçeniz Nereye Gidiyor?</h2>
+      <p>Geçersiz trafik; bot tıklamaları, aynı kişinin tekrar tekrar tıklaması veya rakiplerin bilinçli tıklamaları gibi gerçek müşteri ilgisi taşımayan tıklamalardır. Google bu tıklamaları zaten faturalamadan önce ayıklıyor, sonradan fark edilenler için de hesaba kredi tanımlıyordu. Yeni olan şu: Google’ın 12 Kasım duyurusuna göre artık <strong>hem engellenen tutarı hem de sonradan verilen krediyi tek kartta</strong> görebiliyorsunuz.</p>
+      <h3>Ne yapmalısınız?</h3>
+      <ol>
+        <li><strong>Kartı açın:</strong> Kampanyalar sekmesinde Genel Bakış sayfasında geçersiz trafik kartını bulun; günlere ve kampanyalara göre kırılımına bakın.</li>
+        <li><strong>Faturanızı kontrol edin:</strong> Sonradan verilen krediler faturalandırma bölümünde, ilgili ayın düzeltmeleri altında “Geçersiz Etkinlik” olarak görünür.</li>
+        <li><strong>Şüpheniz varsa inceleme isteyin:</strong> Google’ın yardım sayfasına göre son 60 günlük trafik için geçersiz trafik incelemesi talep edilebilir.</li>
+      </ol>
+      <p><strong>Önemli ayrıntı:</strong> Google geçersiz trafik için para iadesi değil, hesaba kredi verir. Kartta görünen tutar, Google’ın tespit ettiği kısımdır; tespit edilemeyen her şeyi göstermez. Bu yüzden form ve WhatsApp taleplerinizin kalitesini kendi tarafınızda da izlemek önemlidir.</p>
+
+      <h2>2. AI Max: Tıklama Nereden Geldi, Artık Ayırabiliyorsunuz</h2>
+      <p>AI Max, arama kampanyalarında anahtar kelimelerinizin ötesindeki ilgili aramalara da reklam göstermeyi sağlayan bir ayar. Bugüne kadar en sık gelen soru şuydu: “Bu talep, benim seçtiğim kelimeden mi geldi, Google’ın genişletmesinden mi?” Google’ın ValueTrack yardım sayfasına eklenen <strong>{search_term_matchtype}</strong> parametresi bu ayrımı tıklama adresine taşıyor.</p>
+      <table>
+        <thead><tr><th>Parametre</th><th>Neyi gösterir?</th></tr></thead>
+        <tbody>
+          <tr><td>{matchtype}</td><td>Tetiklenen anahtar kelimenizin eşleme türü (geniş, sıralı, tam)</td></tr>
+          <tr><td>{search_term_matchtype}</td><td>Kullanıcının yaptığı aramanın reklamınıza nasıl ulaştığı (anahtar kelimeyle mi, AI Max genişletmesiyle mi)</td></tr>
+        </tbody>
+      </table>
+      <p>Bu parametreyi izleme şablonunuza eklediğinizde, web sitenize veya CRM’inize gelen her talebin kaynağını ayırabilirsiniz. Böylece AI Max’in getirdiği taleplerin gerçekten işinize yarayıp yaramadığını kendi verinizle görürsünüz. AI Max’in genel ayarlarını <a href="/blog/google-ads-tam-rehberi-2024">Google Ads rehberimizde</a> anlattık.</p>
+
+      <h2>3. A/B Testleri: Google’ın 3 Kuralı</h2>
+      <p>Google, 19 Kasım’da yayımladığı içerikte AI Max, bütçe değişiklikleri ve akıllı teklif stratejilerini denerken izlenecek üç kuralı paylaştı. Bunları küçük ve orta ölçekli hesaplar için şöyle yorumluyoruz:</p>
+      <table>
+        <thead><tr><th>Google’ın kuralı</th><th>İşletmeniz için anlamı</th></tr></thead>
+        <tbody>
+          <tr><td>Hazır şablonla kurun</td><td>Deneyler sekmesindeki şablonlar trafiği 50/50 böler ve tek bir değişkeni test eder; elle kurulumdaki hataları azaltır</td></tr>
+          <tr><td>İş sonucuna bakın</td><td>Tıklama yerine nitelikli talebi (telefon, WhatsApp, form) ölçün; dönüşüm gecikmesi için 4–6 hafta bekleyin</td></tr>
+          <tr><td>Güveni kararın büyüklüğüne göre seçin</td><td>Küçük ayarlar için %80 güven aralığı yeterli; kampanya yapısını baştan değiştiren kararlar için %95 arayın</td></tr>
+        </tbody>
+      </table>
+      <p>Pratik not: Bütçesi küçük hesaplarda 4–6 haftada yeterli veri birikmeyebilir. Bu durumda aynı anda tek bir şey test edin ve yılsonu gibi talebin olağandışı değiştiği haftaları değerlendirmeye katmayın.</p>
+
+      <h2>4. Video Reklamlar İçin Markalı Arama Ölçümü</h2>
+      <p>YouTube veya Demand Gen reklamı veren işletmeler için en zor soru, reklamı izleyen ama hemen tıklamayan kişinin sonradan ne yaptığıdır. Google’ın beta aşamasındaki <strong>markalı arama ölçümü</strong>, reklamı görenlerin daha sonra Google veya YouTube’da markanızı arayıp aramadığını raporlar.</p>
+      <ul>
+        <li><strong>Yalnızca rapor:</strong> Teklif stratejisinde hedef olarak kullanılamaz.</li>
+        <li><strong>Geçmiş veri yok:</strong> Ölçüm, etkinleştirildiği andan sonraki gösterimleri kapsar.</li>
+        <li><strong>Marka eşlemesi gerekir:</strong> Doğru sayım için hangi aramaların “markanız” sayılacağı tanımlanır.</li>
+      </ul>
+
+      <h2>5. AI Modu’nda Reklamlar: Türkiye Ne Zaman?</h2>
+      <p>Google, 28 Ekim’de AI Modu’ndaki reklamları 10 yeni ülkeye açtığını ve 2026’nın son çeyreğinde Brezilya, Meksika ve Birleşik Krallık’a genişleyeceğini duyurdu. <strong>Türkiye bu listede yok</strong>; yani şu an Türkiye’de AI Modu cevaplarında reklam gösterilmiyor. Bu dönemde AI Modu’nda görünmenin yolu organik: net cevap veren sayfalar ve eksiksiz bir İşletme Profili. Ayrıntılar için <a href="/blog/google-ai-modu-seo-rehberi">Google AI Modu yazımıza</a> bakabilirsiniz.</p>
+
+      <h2>Aralık İçin 6 Maddelik Google Ads Kontrol Listesi</h2>
+      <ol>
+        <li><strong>Kasım indirimi reklamlarını kapatın:</strong> Biten kampanyaların metinleri ve tarih içeren uzantıları yayında kalmasın.</li>
+        <li><strong>Geçersiz trafik kartına bakın:</strong> Yoğun kampanya haftalarında olağandışı bir artış var mı?</li>
+        <li><strong>Arama terimleri raporunu temizleyin:</strong> Kasım’da gelen alakasız aramaları negatif kelimelere ekleyin.</li>
+        <li><strong>AI Max kullanıyorsanız izlemeyi kurun:</strong> {search_term_matchtype} parametresini izleme şablonuna ekleyin.</li>
+        <li><strong>Dönüşümleri doğrulayın:</strong> Telefon, WhatsApp ve form talepleri ayrı ayrı ölçülüyor mu?</li>
+        <li><strong>Yılsonu ve Ocak planını yapın:</strong> Sezonunuza göre bütçe dağılımını gözden geçirin; özel günler için <a href="/blog/dijital-pazarlama-takvimi-2027">2027 pazarlama takvimimizi</a> kullanabilirsiniz.</li>
+      </ol>
+      <p><strong>Not:</strong> Avukatlık, eczane gibi reklam yasağı veya kısıtlaması olan mesleklerde Google Ads önermiyoruz; bu işletmeler için doğru yol SEO ve Google İşletme Profili’dir.</p>
+
+      <h2>Sık Sorulan Sorular</h2>
+      <h3>Geçersiz trafik kartını göremiyorum, neden?</h3>
+      <p>Google yeni özellikleri hesaplara kademeli olarak açar. Kart Kampanyalar → Genel Bakış sayfasında yoksa birkaç gün sonra tekrar bakın; o zamana kadar faturalandırma bölümündeki “Geçersiz Etkinlik” düzeltmelerini kontrol edebilirsiniz.</p>
+      <h3>Geçersiz tıklamaların parası geri ödeniyor mu?</h3>
+      <p>Nakit iade yapılmaz. Faturalanmadan önce yakalanan tıklamalar hiç faturalanmaz, sonradan tespit edilenler için hesaba kredi tanımlanır.</p>
+      <h3>AI Max’i kapatmalı mıyım?</h3>
+      <p>Tek başına bu yenilik bir kapatma sebebi değil. Önce yeni parametreyle AI Max’in getirdiği talepleri ayırın, birkaç hafta veri toplayın ve kararı bu veriye göre verin; mümkünse bir A/B deneyiyle karşılaştırın.</p>
+      <h3>A/B testi ne kadar sürmeli?</h3>
+      <p>Google 4–6 hafta öneriyor. Dönüşümün geç geldiği sektörlerde (ör. ev, araç, B2B hizmet) bu süreyi kısaltmamak daha sağlıklı olur.</p>
+      <h3>Türkiye’de AI Modu’nda reklam verebilir miyim?</h3>
+      <p>Şu an hayır. Google’ın 28 Ekim 2026 duyurusundaki ülke listesinde Türkiye yer almıyor. Açıldığında Google Ads hesabınızda ayrıca duyurulur.</p>
+
+      <h3>Kaynaklar</h3>
+      <p><strong>Kaynak:</strong> <a href="https://blog.google/products/ads-commerce/invalid-traffic-overview-google-ads/" target="_blank" rel="noopener noreferrer">Google: Geçersiz trafik genel bakış kartı (12 Kasım 2026)</a> · <a href="https://support.google.com/google-ads/answer/11182074" target="_blank" rel="noopener noreferrer">Google Ads Yardım: Geçersiz trafik hakkında</a> · <a href="https://support.google.com/google-ads/answer/6305348" target="_blank" rel="noopener noreferrer">Google Ads Yardım: ValueTrack parametreleri</a> · <a href="https://blog.google/products/ads-commerce/ads-decoded-ab-testing/" target="_blank" rel="noopener noreferrer">Google: Google Ads’te A/B testleri (19 Kasım 2026)</a> · <a href="https://support.google.com/google-ads/answer/16212033" target="_blank" rel="noopener noreferrer">Google Ads Yardım: Markalı aramaları ölçme (beta)</a> · <a href="https://blog.google/products/ads-commerce/ads-in-ai-mode-global/" target="_blank" rel="noopener noreferrer">Google: AI Modu’nda reklamlar yeni ülkelerde (28 Ekim 2026)</a></p>
+
+      <h3>Sonuç</h3>
+      <p>Kasım yeniliklerinin ortak noktası şeffaflık: Bütçenin nereye gittiğini ve talebin nereden geldiğini daha net görmek artık mümkün. Bu verileri okuyup karara dönüştürmek ise düzenli takip ister. Reklam hesabınız için ihtiyacınıza göre bir plan görmek isterseniz <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/google-ads">Google Ads hizmetimizi</a> inceleyebilirsiniz. Hesabınıza birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20Ads%20hesab%C4%B1m%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
+    `,
+  },
 ]

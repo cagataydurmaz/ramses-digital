@@ -183,4 +183,8 @@ export const blogZenginlestirme: Record<string, Zengin> = {
     kisa: 'Google’ın Kasım 2026 çekirdek güncellemesi 10 Kasım’da başladı ve 24 Kasım’da tamamlandı; belirli siteleri cezalandırmaz, sayfaları yeniden değerlendirir. Sıralamanız değiştiyse güncelleme bittikten en az bir hafta sonra Search Console’da önceki haftayla karşılaştırın, aceleyle sayfa silmeyin ve Aralık 2026 güncellemesinden önce durumu kaydedin.',
     bilesen: 'rapor', video: 'seo-nedir',
   },
+  'google-ads-kasim-2026-yenilikleri': {
+    kisa: 'Google Ads’te Kasım 2026’nın en önemli yenilikleri geçersiz trafik kartı, AI Max tıklamalarını ayıran {search_term_matchtype} parametresi, A/B test önerileri ve video reklamlar için markalı arama ölçümüdür. AI Modu’ndaki reklamlar ise Türkiye’de henüz açılmadı; Aralık’ta önce geçersiz trafik kartına ve arama terimleri raporuna bakın.',
+    bilesen: 'ads-butce', video: 'google-ads',
+  },
 }
