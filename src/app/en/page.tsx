@@ -1,3 +1,4 @@
+import HeroHizmetSeridi from '@/components/HeroHizmetSeridi'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -155,6 +156,9 @@ export default function EnglishHomePage() {
               View Our Work
             </Link>
           </div>
+
+          {/* Telefonda kayan hizmet şeridi (masaüstünde kartlar arka plan videosunda) */}
+          <HeroHizmetSeridi />
 
           {/* ── AI Smart Intake ── */}
           <div className="mt-8 sm:mt-14 w-full">

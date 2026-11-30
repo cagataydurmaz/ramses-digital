@@ -1,5 +1,6 @@
 'use client'
 
+import HeroHizmetSeridi from '@/components/HeroHizmetSeridi'
 import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -366,6 +367,9 @@ export default function HomePage() {
               <span>· Google Yorumu</span>
             </a>
           </div>
+
+          {/* Telefonda kayan hizmet şeridi (masaüstünde kartlar arka plan videosunda) */}
+          <HeroHizmetSeridi />
 
           {/* ── AI Smart Intake ── */}
           <div
