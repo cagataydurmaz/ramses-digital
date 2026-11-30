@@ -306,9 +306,9 @@ export default function HomePage() {
               gelince başlık/alt yazı okunur kalsın (mobil, tablet, masaüstü). */}
           <div className="relative">
             <div aria-hidden="true" className="hero-yazi-hale absolute -inset-x-6 -inset-y-12 sm:-inset-x-20 lg:-inset-x-32 -z-10 pointer-events-none" />
-            <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-6 sm:mb-10">
+            <div className="inline-flex items-center gap-2 bg-[#0F2143]/90 border border-blue-500/30 rounded-full px-4 py-1.5 mb-6 sm:mb-10">
               <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
-              <span className="text-blue-400 text-xs font-medium tracking-wider uppercase">
+              <span className="text-blue-300 text-xs font-semibold tracking-wider uppercase">
                 Performans Odaklı Dijital Pazarlama
               </span>
             </div>
@@ -324,7 +324,7 @@ export default function HomePage() {
             </h1>
 
             <p
-              className="text-base sm:text-xl md:text-2xl text-zinc-400 max-w-2xl mx-auto mb-8 sm:mb-10 font-light"
+              className="text-base sm:text-xl md:text-2xl text-zinc-200 max-w-2xl mx-auto mb-8 sm:mb-10 font-light"
               style={{ animationDelay: '0.1s' }}
             >
               Sessiz kalan marka, kaybolan markadır.
@@ -343,7 +343,7 @@ export default function HomePage() {
               </a>
               <Link
                 href="/portfolyo"
-                className="btn-dolum flex items-center gap-2 text-zinc-400 hover:text-white border border-white/10 px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base transition-all hover:-translate-y-0.5"
+                className="btn-dolum flex items-center gap-2 text-zinc-100 hover:text-white bg-[#0F2143]/70 border border-white/30 px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base transition-all hover:-translate-y-0.5"
               >
                 Projelerimizi İncele
               </Link>
@@ -354,7 +354,7 @@ export default function HomePage() {
               href={GOOGLE_YORUMLAR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
+              className="mt-5 inline-flex items-center gap-2 text-sm text-zinc-200 hover:text-white transition-colors"
               aria-label={`Google yorumlarında ${GOOGLE_PUAN}/5 puan — yorumları gör`}
             >
               <span className="flex gap-0.5" aria-hidden="true">
@@ -390,8 +390,8 @@ export default function HomePage() {
 
         {/* Scroll indicator — masaüstünde göster */}
         <div className="hidden sm:flex flex-col items-center gap-2 mt-10 opacity-60">
-          <span className="text-zinc-600 text-xs tracking-widest uppercase">Keşfet</span>
-          <ChevronDown size={18} className="text-zinc-600 animate-bounce" />
+          <span className="text-zinc-300 text-xs tracking-widest uppercase">Keşfet</span>
+          <ChevronDown size={18} className="text-zinc-300 animate-bounce" />
         </div>
       </section>
 

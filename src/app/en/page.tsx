@@ -129,9 +129,9 @@ export default function EnglishHomePage() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#13284F]/20 via-transparent to-[#13284F] pointer-events-none" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-6 sm:mb-10">
+          <div className="inline-flex items-center gap-2 bg-[#0F2143]/90 border border-blue-500/30 rounded-full px-4 py-1.5 mb-6 sm:mb-10">
             <span className="w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
-            <span className="text-blue-400 text-xs font-medium tracking-wider uppercase">
+            <span className="text-blue-300 text-xs font-semibold tracking-wider uppercase">
               Performance-Driven Digital Marketing
             </span>
           </div>
@@ -141,7 +141,7 @@ export default function EnglishHomePage() {
             <span className="gradient-text">Digitally</span>
           </h1>
 
-          <p className="text-base sm:text-xl md:text-2xl text-zinc-400 max-w-2xl mx-auto mb-8 sm:mb-10 font-light">
+          <p className="text-base sm:text-xl md:text-2xl text-zinc-200 max-w-2xl mx-auto mb-8 sm:mb-10 font-light">
             A silent brand is a lost brand.
           </p>
 
@@ -150,7 +150,7 @@ export default function EnglishHomePage() {
             <Link
               href="/portfolyo"
               prefetch={false}
-              className="flex items-center gap-2 text-zinc-400 hover:text-white border border-white/10 hover:border-white/20 px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base transition-all hover:-translate-y-0.5"
+              className="flex items-center gap-2 text-zinc-100 hover:text-white bg-[#0F2143]/70 border border-white/30 hover:border-white/50 px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm sm:text-base transition-all hover:-translate-y-0.5"
             >
               View Our Work
             </Link>

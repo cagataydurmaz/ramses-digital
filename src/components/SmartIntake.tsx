@@ -227,7 +227,7 @@ export default function SmartIntake({ lang = 'tr' }: { lang?: 'tr' | 'en' }) {
                     ))}
                   </div>
                 </div>
-                <p className="px-4 pb-2.5 text-zinc-500 text-xs sm:text-sm">
+                <p className="px-4 pb-2.5 text-zinc-300 text-xs sm:text-sm">
                   {t.intro}
                 </p>
 
@@ -253,7 +253,7 @@ export default function SmartIntake({ lang = 'tr' }: { lang?: 'tr' | 'en' }) {
 
                 {/* Bottom bar */}
                 <div className="flex items-center justify-between px-4 py-3">
-                  <span className="text-zinc-500 text-xs hidden sm:block">
+                  <span className="text-zinc-400 text-xs hidden sm:block">
                     <kbd className="bg-white/[0.05] border border-white/[0.10] rounded px-1.5 py-0.5 text-xs font-mono mr-1 text-zinc-400">Enter</kbd>
                     {t.enterHint}
                   </span>
@@ -278,12 +278,12 @@ export default function SmartIntake({ lang = 'tr' }: { lang?: 'tr' | 'en' }) {
             {/* Example chips */}
             {!loading && (
               <div className="hidden sm:flex flex-wrap gap-2 mt-3 justify-center">
-                <span className="text-zinc-600 text-xs self-center mr-1">{t.exampleLabel}</span>
+                <span className="text-zinc-300 text-xs self-center mr-1">{t.exampleLabel}</span>
                 {EXAMPLES.slice(0, 3).map((ex) => (
                   <button
                     key={ex}
                     onClick={() => handleExample(ex)}
-                    className="text-xs text-zinc-500 hover:text-zinc-300 bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/[0.10] rounded-full px-3.5 py-1.5 transition-all"
+                    className="text-xs text-zinc-200 hover:text-white bg-[#0F2143]/80 hover:bg-[#13284F] border border-white/15 hover:border-white/30 rounded-full px-3.5 py-1.5 transition-all"
                   >
                     {ex}
                   </button>
