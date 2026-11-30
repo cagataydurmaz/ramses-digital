@@ -141,6 +141,21 @@ body {
 .hero-yazi-hale {
   background: radial-gradient(closest-side, rgba(8,13,24,.78), rgba(8,13,24,.55) 55%, rgba(8,13,24,0) 100%);
 }
+/* Başlığın arkasında yavaş nefes alan ışık (yalnızca opacity/transform): yazıyla yarışmadan canlılık katar */
+.hero-yazi-hale::after {
+  content: ""; position: absolute; left: 50%; top: 34%; width: 760px; height: 380px; margin: -190px 0 0 -380px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(59,130,246,.46), rgba(59,130,246,.14) 55%, rgba(59,130,246,0) 100%);
+  animation: hero-nefes 7s ease-in-out infinite;
+}
+@keyframes hero-nefes { 0%, 100% { opacity: .3; transform: scale(.84); } 50% { opacity: 1; transform: scale(1.12); } }
+/* Başlıktaki vurgulu kelimede birkaç saniyede bir geçen ışık süpürmesi (renk geçişi alttaki katmanda sürer) */
+.hero-isik-supur {
+  background-image: linear-gradient(100deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 58%), linear-gradient(90deg, #3B82F6 0%, #A78BFA 30%, #60A5FA 60%, #93C5FD 100%);
+  background-size: 260% 100%, 200% auto;
+  background-repeat: no-repeat, repeat;
+  animation: hero-supur 6s ease-in-out infinite;
+}
+@keyframes hero-supur { 0%, 50% { background-position: 160% 0, 0% 50%; } 78%, 100% { background-position: -60% 0, 100% 50%; } }
 
 .kayan-serit {
   overflow: hidden;

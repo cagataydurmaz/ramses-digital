@@ -138,7 +138,7 @@ export default function EnglishHomePage() {
 
           <h1 className="text-[2rem] xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight mb-6 sm:mb-8">
             Grow Your Brand{' '}
-            <span className="gradient-text">Digitally</span>
+            <span className="gradient-text hero-isik-supur">Digitally</span>
           </h1>
 
           <p className="text-base sm:text-xl md:text-2xl text-zinc-200 max-w-2xl mx-auto mb-8 sm:mb-10 font-light">

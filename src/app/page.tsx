@@ -318,7 +318,7 @@ export default function HomePage() {
               style={{ animationDelay: '0.05s' }}
             >
               Markanızı{' '}
-              <span className="gradient-text">Dijitalde</span>
+              <span className="gradient-text hero-isik-supur">Dijitalde</span>
               <br />
               Büyütün
             </h1>
