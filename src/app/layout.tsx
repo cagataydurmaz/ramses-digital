@@ -113,8 +113,10 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            // Yalnızca canlı sitede ölç; yerel testler ve önizlemeler raporları şişirmesin.
-            if (/(^|\.)ramsesdigital\.com$/.test(location.hostname)) {
+            // Kendi cihazını ölçümden çıkar: ?ic=1 ile açılan cihaz kalıcı olarak hariç (telefon dahil), ?ic=0 geri alır.
+            var icCihaz=false;try{var icP=new URLSearchParams(location.search).get('ic');if(icP==='1'){localStorage.setItem('ramses_ic','1')}else if(icP==='0'){localStorage.removeItem('ramses_ic')}if(icP!==null){var icU=new URL(location.href);icU.searchParams.delete('ic');history.replaceState(null,'',icU.pathname+icU.search+icU.hash)}icCihaz=localStorage.getItem('ramses_ic')==='1'}catch(e){}
+            // Yalnızca canlı sitede ölç; yerel testler, önizlemeler ve kendi cihazlarımız raporları şişirmesin.
+            if (!icCihaz && /(^|\.)ramsesdigital\.com$/.test(location.hostname)) {
               gtag('config', 'G-JQWD80KVTJ');
               gtag('config', 'AW-18459249890');
             }
