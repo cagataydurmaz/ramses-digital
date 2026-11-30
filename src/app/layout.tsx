@@ -183,6 +183,7 @@ export default function RootLayout({
                 sameAs: [
                   'https://www.instagram.com/ramsesdijital/',
                   'https://www.linkedin.com/company/ramses-digital-agency/',
+                  'https://www.youtube.com/@RamsesDijital',
                   'https://maps.app.goo.gl/xKzk4Q5VCeK4ePbz6',
                 ],
               },
