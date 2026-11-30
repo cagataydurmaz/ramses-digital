@@ -5,7 +5,7 @@ export type BusinessSize = 'kucuk' | 'orta' | 'buyuk'
 export interface PriceRange {
   min: number
   max: number
-  unit: 'aylık' | 'tek seferlik'
+  unit: 'aylık' | 'tek seferlik' | '3 ayda bir'
   note?: string
 }
 
@@ -65,6 +65,23 @@ export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
   // Bu fiyat TEK site içindir. Çoklu ilçe/şehir sayfası (pSEO) gibi geniş kapsamlı
   // talepler işletme büyüklüğünden bağımsızdır (küçük bir işletme de 39 ilçe için
   // sayfa isteyebilir) — bu yüzden aralığa dahil edilmiyor, ayrı özel teklif gerektiriyor.
+  // Taahhütsüz aylık SEO'nun ilk ay kurulum bedeli (kullanıcı onaylı, 30 Kasım 2026: "taahhüt yok" ama
+  // en yoğun emek olan ilk ay karşılıksız kalmasın). Aylık SEO seçilince hesaplayıcı otomatik ekler;
+  // web sitesiyle birlikte alınırsa eklenmez (teknik SEO altyapısı tasarıma dahil). 6 ay+ anlaşmada alınmaz.
+  // Tutar = SEO Başlangıç Paketi (aynı iş: denetim + kurulum + ilk düzeltmeler).
+  'SEO Kurulum': {
+    kucuk: { min: 7000, max: 12000, unit: 'tek seferlik', note: 'tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz' },
+    orta: { min: 20000, max: 35000, unit: 'tek seferlik', note: 'tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz' },
+    buyuk: { min: 35000, max: 55000, unit: 'tek seferlik', note: 'tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz' },
+  },
+  // İsteğe bağlı bakım: 3 ayda bir teknik kontrol + güncelleme + kısa rapor (kullanıcı onaylı, 30 Kasım 2026;
+  // küçük 7.500 müşteri tekliflerindeki rakam). Aylık SEO'yu bırakana ve web sitesi müşterisine önerilir.
+  // Toplamlara eklenmez; hesaplayıcı ayrı satırda gösterir.
+  'SEO Bakım': {
+    kucuk: { min: 7500, max: 7500, unit: '3 ayda bir', note: 'isteğe bağlı — teknik kontrol, güncelleme ve kısa rapor' },
+    orta: { min: 12500, max: 12500, unit: '3 ayda bir', note: 'isteğe bağlı — teknik kontrol, güncelleme ve kısa rapor' },
+    buyuk: { min: 20000, max: 20000, unit: '3 ayda bir', note: 'isteğe bağlı — teknik kontrol, güncelleme ve kısa rapor' },
+  },
   'SEO Başlangıç Paketi': {
     kucuk: { min: 7000, max: 12000, unit: 'tek seferlik', note: 'devam eden aylık takip dahil değil, tek site için — çoklu ilçe/pSEO talepleri kapsam dışı, özel teklif gerektirir' },
     orta: { min: 20000, max: 35000, unit: 'tek seferlik', note: 'devam eden aylık takip dahil değil, tek site için — çoklu ilçe/pSEO talepleri kapsam dışı, özel teklif gerektirir' },
@@ -101,6 +118,7 @@ export function estimateQuote(services: string[], size: BusinessSize): QuoteEsti
       unpriced.push(service)
       continue
     }
+    if (range.unit === '3 ayda bir') continue
     if (range.unit === 'aylık') {
       monthlyMin += range.min
       monthlyMax += range.max
@@ -139,6 +157,12 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
   const aylikSeo = services.includes('SEO')
   const web = services.includes('Web Tasarım')
   const tekSeferlik = web || services.includes('SEO Başlangıç Paketi')
+  if (services.includes('SEO Kurulum')) {
+    liste.push({
+      baslik: '6 ay veya daha uzun anlaşmada SEO kurulumu ücretsiz',
+      detay: 'Taahhüt yok; taahhütsüz başlarsanız ilk ay bir kerelik kurulum bedeli alınır. 6 ay veya daha uzun anlaşmada kurulum bedeli alınmaz.',
+    })
+  }
   if (aylikSeo) {
     liste.push({
       baslik: '12 ay taahhütle SEO’da %15 indirim',
@@ -177,6 +201,10 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
     liste.push({
       baslik: 'İlk yıl barındırma ücretsiz',
       detay: 'İlk yıl barındırma (hosting) bizden; ayrıca 30 gün ücretsiz destek ve siteyi kendiniz güncelleyebilmeniz için 1 saatlik eğitim videosu.',
+    })
+    liste.push({
+      baslik: 'İlk bakım hediye',
+      detay: 'Site yayına girdikten sonraki ilk 3 aylık bakım (teknik kontrol, güncelleme ve kısa rapor) bizden; sonraki bakımlar isteğe bağlıdır.',
     })
     liste.push({
       baslik: 'Eski siteden ücretsiz taşıma',

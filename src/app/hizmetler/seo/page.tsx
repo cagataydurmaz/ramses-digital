@@ -98,7 +98,7 @@ export default function SeoHizmetPage() {
         </div>
       </section>
 
-      <KampanyaSeridi hizmetler={['SEO', 'Web Tasarım']} basliklar={['12 ay taahhütle SEO', 'Web sitesi + aylık SEO', 'İşletme Profili', 'Referans']} />
+      <KampanyaSeridi hizmetler={['SEO', 'SEO Kurulum', 'Web Tasarım']} basliklar={['SEO kurulumu', '12 ay taahhütle SEO', 'Web sitesi + aylık SEO', 'İşletme Profili']} />
       <SeoVideoBolumu ters />
       <SeoBuyumeGrafigi />
       <HaritaTelefonBolumu />

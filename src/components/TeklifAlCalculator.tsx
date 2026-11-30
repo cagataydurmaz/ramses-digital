@@ -60,6 +60,7 @@ const serviceOptions = [
 const serviceLabels: Record<string, string> = {
 ...Object.fromEntries(serviceOptions.map((s) => [s.id, s.label])),
   'SEO Başlangıç Paketi': 'SEO Başlangıç Paketi (Tek Seferlik)',
+  'SEO Kurulum': 'SEO Kurulum (Tek Seferlik)',
   'Google Ads Kurulum': 'Google Ads Kurulum (Tek Seferlik)',
   'Meta Ads Kurulum': 'Instagram & Facebook Reklam Kurulumu (Tek Seferlik)',
 }
@@ -70,6 +71,7 @@ const serviceLabels: Record<string, string> = {
 const serviceIncludes: Record<string, string[]> = {
   'SEO': ['Teknik SEO denetimi', 'Anahtar kelime stratejisi', 'Aylık içerik üretimi', 'Backlink çalışması', 'Aylık rapor'],
   'SEO Başlangıç Paketi': ['Teknik SEO denetimi', 'Anahtar kelime stratejisi', 'On-page kurulum', 'Schema markup kurulumu'],
+  'SEO Kurulum': ['Teknik SEO denetimi ve ilk düzeltmeler', 'Anahtar kelime ve rakip analizi', 'Search Console ve Analytics kurulumu'],
   'Google Ads': ['Haftalık optimizasyon', 'Negatif kelime ve teklif yönetimi', 'Aylık performans raporu'],
   'Google Ads Kurulum': ['Hesap yapısı kurulumu', 'Dönüşüm izleme (conversion tracking)', 'İlk kampanya kurulumu'],
   'Meta Ads': ['Kitle ve bütçe yönetimi', 'Reklam görselleri ve metinleri', 'Test ve optimizasyon', 'Aylık performans raporu'],
@@ -264,8 +266,13 @@ export default function TeklifAlCalculator() {
   // üzerine, Google Ads seçiliyse aylık yönetimin YANINA otomatik olarak tek
   // seferlik kurulum bedeli de eklenir (estimateQuote ve "Bu Ücrete Dahil
   // Olanlar" bunu kullanır; kullanıcıya ayrı bir seçenek olarak sunulmaz).
+  // Aylık SEO'ya da taahhütsüz başlangıç için tek seferlik 'SEO Kurulum' eklenir (30 Kasım 2026);
+  // web sitesiyle birlikteyse eklenmez (teknik SEO altyapısı tasarıma dahil).
   const effectiveServices = displayServices.flatMap((s) =>
-    s === 'Google Ads' ? ['Google Ads', 'Google Ads Kurulum'] : s === 'Meta Ads' ? ['Meta Ads', 'Meta Ads Kurulum'] : [s]
+    s === 'Google Ads' ? ['Google Ads', 'Google Ads Kurulum']
+      : s === 'Meta Ads' ? ['Meta Ads', 'Meta Ads Kurulum']
+      : s === 'SEO' && !displayServices.includes('Web Tasarım') ? ['SEO', 'SEO Kurulum']
+      : [s]
   )
 
   const handleSubmit = async () => {
@@ -673,6 +680,12 @@ export default function TeklifAlCalculator() {
                             </div>
                           )}
                         </div>
+                        {/* İsteğe bağlı 3 ayda bir bakım — toplamlara eklenmez (30 Kasım 2026) */}
+                        {displayServices.some((s) => s === 'SEO' || s === 'SEO Başlangıç Paketi' || s === 'Web Tasarım') && (
+                          <p className="text-zinc-400 text-xs mt-4 leading-relaxed">
+                            <span className="text-white font-semibold">İsteğe bağlı bakım (3 ayda bir):</span> {fmt(pricing['SEO Bakım'][businessSize].min)}₺ / bakım — teknik kontrol, güncelleme ve kısa rapor. Aylık çalışmayı bıraksanız da sitenizin geride kalmaması için önerilir.
+                          </p>
+                        )}
                         {est.unpriced.length > 0 && (
                           <p className="text-zinc-500 text-xs mt-4">
                             {est.unpriced.join(', ')} kapsamı projeye göre değiştiği için görüşmede netleştirilir.
@@ -725,6 +738,9 @@ export default function TeklifAlCalculator() {
                                       <AlertTriangle size={12} className="text-amber-400 mt-0.5 shrink-0" />
                                       <p className="text-amber-300 text-xs font-medium leading-relaxed"><strong className="text-amber-200">Bu fiyat tek bir site içindir</strong> — her ilçe/şehir için ayrı sayfa (pSEO) gibi geniş kapsamlı talepler fiyatı artırır, ayrı teklif gerekir.</p>
                                     </div>
+                                  )}
+                                  {s === 'SEO Kurulum' && (
+                                    <p className="text-amber-400/80 text-xs mb-1.5">Tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz.</p>
                                   )}
                                   {(s === 'Google Ads Kurulum' || s === 'Meta Ads Kurulum') && (
                                     <p className="text-amber-400/80 text-xs mb-1.5">Tek seferlik — ilk ay için ayrıca yönetim ücreti alınmaz, yönetim ücreti 2. aydan başlar.</p>

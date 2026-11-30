@@ -91,7 +91,7 @@ export default function WebTasarimHizmetPage() {
         </div>
       </section>
 
-      <KampanyaSeridi hizmetler={['Web Tasarım', 'SEO']} basliklar={['barındırma', 'taşıma', 'Web sitesi + aylık SEO', 'Peşin']} />
+      <KampanyaSeridi hizmetler={['Web Tasarım', 'SEO']} basliklar={['barındırma', 'İlk bakım', 'taşıma', 'Web sitesi + aylık SEO']} />
       <WhatsAppTelefonBolumu ters />
       <ChatbotTelefonBolumu />
       <WebSitesiVideoBolumu ters />
