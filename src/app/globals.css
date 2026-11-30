@@ -678,6 +678,13 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
   .btn-dolum::before { transition: none; }
 }
 
+/* Asistan düğmesinin etiketi: masaüstünde hep görünür; telefonda sayfa açılınca birkaç saniye görünüp kaybolur (yalnızca opacity/transform) */
+/* Sınıf adında "chat" geçmeli: mobilde animasyonları kapatan genel kural yalnızca chat/whatsapp sınıflarını hariç tutar. */
+.asistan-chat-etiket { animation: asistan-chat-etiket-mobil 7s ease-out 1.2s both; }
+@keyframes asistan-chat-etiket-mobil { 0% { opacity: 0; transform: translate(6px, -50%); } 8%, 85% { opacity: 1; transform: translate(0, -50%); } 100% { opacity: 0; transform: translate(6px, -50%); } }
+@media (min-width: 768px) { .asistan-chat-etiket { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) { .asistan-chat-etiket { animation: none; opacity: 0; } }
+
 /* Akıllı davet balonu (AkilliBalon.tsx): yalnızca transform/opacity */
 .akilli-balon { animation: balon-gir .35s ease-out; }
 @keyframes balon-gir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }

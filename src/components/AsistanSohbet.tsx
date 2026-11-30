@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Sparkles, X, Send, Loader2, MessageCircle, Phone, Calculator } from 'lucide-react'
 import { trackEvent, trackLead } from '@/lib/tracking'
 import { waLink, waMesaj, talepBildir } from '@/lib/whatsapp'
@@ -159,6 +160,8 @@ export default function AsistanSohbet() {
   }
 
 
+  const en = usePathname() === '/en'
+
   function ac() {
     setAcik(true)
     setBalon(false)
@@ -187,6 +190,7 @@ export default function AsistanSohbet() {
         >
           <Sparkles size={24} />
           <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0A0F1E]" />
+          {!balon && <span aria-hidden className="asistan-chat-etiket pointer-events-none absolute right-full mr-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-white border border-slate-200 text-[#0f1b2d] text-xs font-semibold px-3 py-1.5 shadow-lg">{en ? 'Ask the assistant' : 'Asistana sor'}</span>}
         </button>
       )}
 

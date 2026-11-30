@@ -1,18 +1,26 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Phone } from 'lucide-react'
 
 const TEL_HREF = 'tel:+905355601936'
 const WA_HREF = `https://wa.me/905355601936?text=${encodeURIComponent(
   'Merhaba Ramses Dijital,\n\n*Bilgi talebi*\nHizmetleriniz hakkında bilgi almak istiyorum.'
 )}`
+const WA_HREF_EN = `https://wa.me/905355601936?text=${encodeURIComponent('Hello Ramses Digital,\n\nI would like to get information about your services.')}`
 
 // Sadece mobilde: sayfanın altında yan yana "Ara" ve "WhatsApp" butonları.
 // Tıklamalar LeadTracker tarafından (tel: ve wa.me bağlantıları) otomatik ölçülür.
 // Form alanına yazılırken (klavye açıkken) gizlenir, yazının üstünde kalmaz.
 export default function MobileContactBar() {
   const [gizli, setGizli] = useState(false)
+  const en = usePathname() === '/en'
+
+  // İngilizce ana sayfada (/en) sayfa dili doğru bildirilsin; kök düzen lang="tr" ile gelir.
+  useEffect(() => {
+    document.documentElement.lang = en ? 'en' : 'tr'
+  }, [en])
 
   useEffect(() => {
     const alan = (t: EventTarget | null) =>
@@ -34,17 +42,17 @@ export default function MobileContactBar() {
     >
       <a
         href={TEL_HREF}
-        aria-label="Hemen ara"
+        aria-label={en ? 'Call now' : 'Hemen ara'}
         className="flex-1 flex items-center justify-center gap-2 h-11 rounded-xl bg-blue-500 active:bg-blue-600 text-white text-sm font-semibold"
       >
         <Phone size={17} className="fill-white" />
-        Ara
+        {en ? 'Call' : 'Ara'}
       </a>
       <a
-        href={WA_HREF}
+        href={en ? WA_HREF_EN : WA_HREF}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp ile iletişime geç"
+        aria-label={en ? 'Message us on WhatsApp' : 'WhatsApp ile iletişime geç'}
         className="btn-supur btn-supur-yavas flex-1 flex items-center justify-center gap-2 h-11 rounded-xl text-white text-sm font-semibold active:opacity-90"
         style={{ background: '#25D366' }}
       >

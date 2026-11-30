@@ -26,7 +26,8 @@ const KAPALI_ANAHTAR = 'balon-kapali-ts'
 const OTURUM_ANAHTAR = 'balon-gosterildi'
 const ZIYARET_ANAHTAR = 'ziyaret-sayisi'
 const YEDI_GUN = 7 * 24 * 60 * 60 * 1000
-const HARIC = /^\/(teklif-al|iletisim|gizlilik|cerez|kvkk|araclar\/)/
+// /en: balon metinleri Türkçe olduğu için İngilizce ana sayfada gösterilmez
+const HARIC = /^\/(teklif-al|iletisim|gizlilik|cerez|kvkk|araclar\/|en$)/
 const BLOG_YAZISI = /^\/blog\/[^/]+/
 export const TEKLIF_YARIM_ANAHTAR = 'teklif-yarim'
 
@@ -283,7 +284,7 @@ export default function AkilliBalon() {
       onMouseEnter={() => (etkilesim.current = true)}
       onFocus={() => (etkilesim.current = true)}
       onTouchStart={() => (etkilesim.current = true)}
-      className="akilli-balon fixed z-40 left-3 right-3 bottom-[calc(140px+env(safe-area-inset-bottom))] md:left-auto md:right-6 md:bottom-[164px] md:w-[340px] bg-white text-[#0f1b2d] rounded-2xl p-4 pr-9 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.45)] border border-slate-200"
+      className="akilli-balon fixed z-40 left-3 right-3 bottom-[calc(140px+env(safe-area-inset-bottom))] md:left-auto md:right-6 md:bottom-[232px] md:w-[340px] bg-white text-[#0f1b2d] rounded-2xl p-4 pr-9 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.45)] border border-slate-200"
     >
       <button type="button" onClick={() => kapat()} aria-label="Kapat" className="absolute top-2 right-2 p-1.5 text-slate-400 hover:text-slate-600">
         <X size={16} />
