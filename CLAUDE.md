@@ -51,6 +51,7 @@ Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayr�
 - Üst alan (hero) düzeni: solda başlık, sağda sayfaya özel telefon animasyonu (`src/components/telefon/*`, `GoogleAramaAnimasyonu`).
 - Formlar ve asistan e-posta değil WhatsApp'a gönderir (`src/lib/whatsapp.ts`); e-posta (ramsesdijital@gmail.com) yalnızca iletişim, gizlilik ve çerez sayfalarında görünür.
 - 1 Aralık aylık raporundan sonra İç Anadolu + Karadeniz için veri bazlı karar.
+- "Kocaeli web tasarım" aramasında /kocaeli-web-tasarim ile /hizmetler/web-tasarim-kocaeli yarışıyor (1 Aralık 2026): 2–3 hafta dokunulmaz; 1 Ocak aylık il raporundaki karşılaştırmaya göre karar, değişiklik kullanıcı onayıyla.
 - Zengin ilçe sayfalarında başlık kalıbı ve özgün içerik payı (30 Kasım 2026 denetimi): karar aylık il raporundaki "Zengin ilçe sayfaları" tablosuna göre verilecek; veri olmadan başlık/içerik değiştirilmez.
 - Instagram (@ramsesdijital) gönderileri 30 Kasım 2026'dan itibaren "dolu kaydırmalı": kurallar `~/ramses-video/gonderi/DOLU_KAYDIRMALI.md`.
 - YouTube kanalı @RamsesDijital (30 Kasım 2026): her gün Reels ile aynı video 19:00 Shorts; Salı-Cuma yatay eğitim + Shorts (görev `ramses-youtube-yatay`). Video kalıbı `~/ramses-video/src/ShortsYeni.tsx` (dikey) ve `YatayEgitim.tsx` (yatay); takvim `~/ramses-video/youtube-takvimi.md`. Site alt bilgisinde YouTube bağlantısı var.
