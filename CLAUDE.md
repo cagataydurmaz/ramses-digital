@@ -36,7 +36,7 @@ Benzerlik: aynı türdeki sayfalar arasında ana içerik benzerliği (site genel
 Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayrı sayfa; aranmıyorsa tek sayfa. Toplu, kopya içerikli sayfa açılmaz.
 
 ## Ortak bileşenler
-`KisaOzet` (sayfa başı özet), `GooglePuanSatiri` (5.0 rozeti), `SehirTeklifBolumu`, `RelatedPages`, `ReviewsMarquee`, `SeoChecklist`, `CalendlyButton` (WhatsApp'a yönlendirir), `MobileContactBar` (mobil alt Ara/WhatsApp çubuğu), `KayanSerit` (sürüklenebilir şerit).
+`KisaOzet` (sayfa başı özet), `GooglePuanSatiri` (5.0 rozeti), `SehirTeklifBolumu`, `RelatedPages`, `ReviewsMarquee`, `SeoChecklist`, `KisaVideoSeridi` (YouTube kanalındaki Shorts'lar; ana sayfa, sektör, blog; liste `src/lib/youtube.ts` RSS ile kendiliğinden gelir, oynatma sitede `VideoOynatici`, sayfa `/videolar`), `CalendlyButton` (WhatsApp'a yönlendirir), `MobileContactBar` (mobil alt Ara/WhatsApp çubuğu), `KayanSerit` (sürüklenebilir şerit).
 
 ## Ölçüm
 - GA4/Ads etiketi yalnızca ramsesdigital.com'da çalışır (layout.tsx hostname kontrolü); yerel testler raporu şişirmez.
