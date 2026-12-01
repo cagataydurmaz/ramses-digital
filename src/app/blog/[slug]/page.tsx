@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Metadata } from 'next'
 import { posts } from '@/lib/posts'
 import { blogIcLinkler } from '@/lib/blogIcLinkler'
+import KisaVideoSeridi from '@/components/video/KisaVideoSeridi'
 import { blogSeoBasliklari } from '@/lib/blogSeoBasliklari'
 import CalendlyButton from '@/components/CalendlyButton'
 import { KURUCU } from '@/components/KurucuKutusu'
@@ -299,6 +300,9 @@ export default function BlogPostPage({ params }: Props) {
             </span>
           ))}
         </div>
+
+        {/* Kısa videolar (YouTube kanalından, sitede oynar) */}
+        <div className="-mx-6 mb-4"><KisaVideoSeridi ust="Kısa videolar" baslik="30 saniyede dijital pazarlama" adet={8} /></div>
 
         {/* İlgili hizmet ve şehir sayfaları (konuya göre otomatik, bkz. lib/blogIcLinkler) */}
         <section className="mb-8 sm:mb-12">

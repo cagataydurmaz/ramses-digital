@@ -7,6 +7,7 @@ import { Briefcase, ArrowRight, ShieldCheck, BookOpen, ExternalLink, TrendingUp 
 import SehirTeklifBolumu from '@/components/SehirTeklifBolumu'
 import CalendlyButton from '@/components/CalendlyButton'
 import ReviewsMarquee from '@/components/ReviewsMarquee'
+import KisaVideoSeridi from '@/components/video/KisaVideoSeridi'
 import RelatedPages from '@/components/RelatedPages'
 import KisaOzet from '@/components/KisaOzet'
 import { projects } from '@/lib/portfolio'
@@ -35,6 +36,14 @@ export function sektorMetadata(v: SektorVeri): Metadata {
     alternates: { canonical: url },
     openGraph: { title, description: v.aciklama, url, images: [`${SITE}/og-image.png`] },
   }
+}
+
+// Sektör sayfası → video konu etiketi (lib/youtube.ts KONULAR)
+const SEKTOR_KONU: Record<string, string | undefined> = {
+  'guzellik-merkezleri': 'guzellik',
+  'dis-hekimleri-klinikler': 'dis',
+  'agiz-dis-sagligi-merkezleri': 'dis',
+  'emlak-ofisleri': 'emlak',
 }
 
 export default function SektorSayfasi({ v }: { v: SektorVeri }) {
@@ -217,6 +226,9 @@ export default function SektorSayfasi({ v }: { v: SektorVeri }) {
       </section>
 
       <ChatGptVideoBolumu />
+      {/* Bu sektörün kısa videoları (YouTube kanalından; konu eşleşmezse en yeniler) */}
+      <KisaVideoSeridi ust={`${v.ad} için kısa videolar`} baslik="30 saniyede uygulanabilir ipuçları" konu={SEKTOR_KONU[v.slug] ?? 'genel'} adet={8} />
+
       <ReviewsMarquee />
 
       <KurucuKutusu yerel />

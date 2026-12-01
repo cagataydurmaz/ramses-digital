@@ -26,6 +26,7 @@ const quickLinks = [
   { href: '/teklif-al', label: 'AI Teklif Al' },
   { href: '/seo-analiz', label: 'Ücretsiz SEO Analizi' },
   { href: '/araclar', label: 'Ücretsiz Araçlar' },
+  { href: '/videolar', label: 'Videolar' },
   { href: '/sektorler', label: 'Sektörler' },
 ]
 

@@ -15,6 +15,12 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'image.thum.io',
       },
+      {
+        // YouTube Shorts dikey kareleri (kısa video şeridi, /videolar)
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
+        pathname: '/vi/**',
+      },
     ],
   },
   async redirects() {

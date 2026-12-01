@@ -6,6 +6,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import CalendlyButton from '@/components/CalendlyButton'
 import ReviewsMarquee from '@/components/ReviewsMarquee'
+import KisaVideoSeridi from '@/components/video/KisaVideoSeridi'
 import FeaturedWork from '@/components/FeaturedWork'
 import AnaSayfaSss from '@/components/AnaSayfaSss'
 import AnaSayfaSektorAraclar from '@/components/AnaSayfaSektorAraclar'
@@ -585,6 +586,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── KISA VİDEOLAR (YouTube kanalından, sitede oynar) ─────────────── */}
+      <KisaVideoSeridi />
 
       {/* ── CANLI GOOGLE ÖNİZLEMESİ (etkileşimli) ──────────────────────────── */}
       <section aria-labelledby="google-onizleme" className="py-12 sm:py-16 px-6">
