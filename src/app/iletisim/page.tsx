@@ -4,7 +4,7 @@ import { useState } from 'react'
 import KurucuKutusu from '@/components/KurucuKutusu'
 import { trackLead } from '@/lib/tracking'
 import { Phone, MessageCircle, Clock, Send, CheckCircle2, Loader2, MapPin, Mail } from 'lucide-react'
-import { waMesaj, waLink, whatsappAc } from '@/lib/whatsapp'
+import { waMesaj, waLink, whatsappAc, WA_GENEL } from '@/lib/whatsapp'
 
 const services = [
   'SEO & İçerik Optimizasyonu',
@@ -54,7 +54,7 @@ export default function ContactPage() {
     // Form e-posta yerine doğrudan WhatsApp mesajı olarak gelir.
     trackLead('iletisim_formu')
     whatsappAc(
-        waMesaj('İletişim formu', [
+        waMesaj('iletişim formunuzdan yazıyorum:', [
           `Ad Soyad: ${form.name}`,
           form.phone && `Telefon: ${form.phone}`,
           form.email && `E-posta: ${form.email}`,
@@ -207,7 +207,7 @@ export default function ContactPage() {
               </div>
 
               <a
-                href={waLink('Merhaba Ramses Dijital,\n\n*Bilgi talebi*\nHizmetleriniz hakkında bilgi almak istiyorum.')}
+                href={waLink(WA_GENEL)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/20 hover:border-[#25D366]/40 rounded-2xl p-5 transition-all"

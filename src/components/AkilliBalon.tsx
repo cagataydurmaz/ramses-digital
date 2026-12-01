@@ -232,7 +232,7 @@ export default function AkilliBalon() {
   const whatsappAnaliz = () => {
     kapat('tikla')
     trackLead('whatsapp')
-    whatsappAc(waMesaj('Ücretsiz site analizi', [], 'Sitemin adresini paylaşıyorum, inceleyebilir misiniz?'), 'Ayrılmadan önce balonu')
+    whatsappAc(waMesaj('ücretsiz site analizi istiyorum. Sitemin adresi:'), 'Ayrılmadan önce balonu')
   }
   const fiyatAl = () => {
     kapat('tikla')
@@ -243,7 +243,7 @@ export default function AkilliBalon() {
   const fiyatWhatsapp = () => {
     kapat('tikla')
     trackLead('whatsapp')
-    whatsappAc(waMesaj('Fiyat bilgisi', [konu && `Konu: ${konu}`], 'Bana uygun fiyatı öğrenebilir miyim?'), 'Fiyat balonu')
+    whatsappAc(waMesaj('fiyat bilgisi almak istiyorum.', [konu && `Konu: ${konu}`]), 'Fiyat balonu')
   }
   const arayin = (e: React.FormEvent) => {
     e.preventDefault()
@@ -256,7 +256,7 @@ export default function AkilliBalon() {
     trackLead('geri_arama')
     const mesaiDisinda = tur === 'mesai'
     whatsappAc(
-      waMesaj('Geri arama talebi', [`Telefon: ${telefon}`, mesaiDisinda && 'Mesai dışında bırakıldı'], mesaiDisinda ? 'İlk iş saatinde beni arayabilir misiniz?' : 'Uygun olduğunuzda beni arayabilir misiniz?'),
+      waMesaj(mesaiDisinda ? 'ilk iş saatinde beni arayabilir misiniz?' : 'uygun olduğunuzda beni arayabilir misiniz?', [`Telefon: ${telefon}`]),
       mesaiDisinda ? 'Mesai dışı balonu' : 'Sizi arayalım balonu',
     )
   }

@@ -10,7 +10,7 @@ import PsikoRaporTelefon from '@/components/telefon/PsikoRaporTelefon'
 
 const URL = 'https://ramsesdigital.com/urunler/psikorapor'
 const DEMO = 'https://psikorapor.vercel.app/giris'
-const WA = 'https://wa.me/905355601936?text=' + encodeURIComponent('Merhaba, PsikoRapor hakkında bilgi almak istiyorum.')
+const WA = 'https://wa.me/905355601936?text=' + encodeURIComponent('Merhaba, “PsikoRapor” hakkında bilgi almak istiyorum.')
 
 export const metadata: Metadata = {
   title: 'PsikoRapor: Psikologlar İçin Test Puanlama ve Rapor | Ramses',

@@ -40,7 +40,7 @@ const STRINGS = {
     whatsappCta: 'WhatsApp\'tan Devam Et',
     detailsCta: 'Detaylı Bilgi Al',
     whatsappMessage: (message: string, input: string) =>
-      waMesaj('Yapay zekâ asistanı', [`İhtiyacım: ${input}`, message && `Asistanın önerisi: ${message}`], 'Benimle iletişime geçebilir misiniz?'),
+      waMesaj('asistanınız üzerinden yazıyorum:', [`İhtiyacım: ${input}`, message && `Asistanın önerisi: ${message}`]),
   },
   en: {
     badge: 'AI Assistant',

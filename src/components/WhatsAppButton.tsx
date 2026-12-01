@@ -1,14 +1,13 @@
 'use client'
 
+import { WA_GENEL, WA_GENEL_EN } from '@/lib/whatsapp'
 import { motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 
-const WHATSAPP_HREF = `https://wa.me/905355601936?text=${encodeURIComponent(
-  'Merhaba Ramses Dijital,\n\n*Bilgi talebi*\nHizmetleriniz hakkında bilgi almak istiyorum.'
-)}`
+const WHATSAPP_HREF = `https://wa.me/905355601936?text=${encodeURIComponent(WA_GENEL)}`
 
 
-const WHATSAPP_HREF_EN = `https://wa.me/905355601936?text=${encodeURIComponent('Hello Ramses Digital,\n\nI would like to get information about your services.')}`
+const WHATSAPP_HREF_EN = `https://wa.me/905355601936?text=${encodeURIComponent(WA_GENEL_EN)}`
 
 export default function WhatsAppButton() {
   const en = usePathname() === '/en'

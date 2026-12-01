@@ -36,7 +36,7 @@ export default function WhatsAppLeadForm() {
     setTouched(true)
     if (!isValid) return
 
-    const metin = waMesaj('Hizmet talebi', [
+    const metin = waMesaj('hizmetleriniz için yazıyorum:', [
       `Ad: ${name}`,
       company && `Firma: ${company}`,
       `Telefon: ${phone}`,

@@ -16,7 +16,7 @@ export default function SiziArayalimFormu() {
     e.preventDefault()
     if (tuzak) return
     trackLead('geri_arama')
-    whatsappAc(waMesaj('Geri arama talebi', [`Ad: ${ad}`, `Telefon: ${telefon}`], 'Uygun olduğunuzda beni arayabilir misiniz?'), 'Sizi arayalım formu')
+    whatsappAc(waMesaj('uygun olduğunuzda beni arayabilir misiniz?', [`Ad: ${ad}`, `Telefon: ${telefon}`]), 'Sizi arayalım formu')
     setDurum('tamam')
   }
 

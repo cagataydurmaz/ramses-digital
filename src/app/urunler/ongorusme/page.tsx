@@ -8,7 +8,7 @@ import OnGorusmeTelefon from '@/components/telefon/OnGorusmeTelefon'
 
 const URL = 'https://ramsesdigital.com/urunler/ongorusme'
 const DEMO = 'https://ongorusme.vercel.app'
-const WA = 'https://wa.me/905355601936?text=' + encodeURIComponent('Merhaba, ÖnGörüşme hakkında bilgi almak istiyorum.')
+const WA = 'https://wa.me/905355601936?text=' + encodeURIComponent('Merhaba, “ÖnGörüşme” hakkında bilgi almak istiyorum.')
 
 export const metadata: Metadata = {
   title: 'ÖnGörüşme: Avukatlar İçin Sesli Ön Görüşme | Ramses',

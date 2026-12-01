@@ -1,6 +1,11 @@
-// Tüm WhatsApp mesajları tek biçimde: ziyaretçinin ağzından doğal bir selam (hangi sayfadan yazdığı dahil),
-// *kalın* konu başlığı ve maddeler. Böylece gelen mesajda ne istendiği ve nereden gelindiği ilk bakışta görülür.
+// Tüm WhatsApp mesajları sade (1 Aralık 2026, kullanıcı onayı): tek doğal cümle, hangi sayfadan yazıldığı dahil.
+// Ziyaretçinin doldurduğu bilgiler varsa altında "• Ad: …" maddeleri (yedek e-posta bildirimi ve /api/talep bunları okur).
+// Kalın başlık (*…*) kullanılmaz: mesaj form çıktısı gibi değil, insanın yazdığı gibi görünsün.
 export const WHATSAPP_NO = '905355601936'
+
+// Sunucuda hazırlanan genel bağlantıların metni; LeadTracker tıklamada bunu bulunulan sayfayı anan cümleye çevirir.
+export const WA_GENEL = 'Merhaba, bilgi almak istiyorum.'
+export const WA_GENEL_EN = 'Hello, I would like to get information about your services.'
 
 // Sayfa başlığından kısa ad: "Beşiktaş SEO Ajansı – Ücretsiz Site Analizi | Ramses Dijital" → "Beşiktaş SEO Ajansı"
 function sayfaAdi() {
@@ -8,24 +13,22 @@ function sayfaAdi() {
   return document.title.split(' | ')[0].split(' – ')[0].split(' — ')[0].trim()
 }
 
+// "Merhaba," / "Merhaba, “Beşiktaş SEO Ajansı” sayfanızı gördüm," / "Merhaba, “…” yazınızı okudum,"
 export function waSelam() {
-  if (typeof window === 'undefined') return 'Merhaba Ramses Dijital,'
+  if (typeof window === 'undefined') return 'Merhaba,'
   const yol = window.location.pathname
   const ad = sayfaAdi()
-  if (!ad || yol === '/' || ad.startsWith('Ramses')) return 'Merhaba Ramses Dijital,'
-  if (yol.startsWith('/blog/')) return `Merhaba, sitenizdeki “${ad}” yazısını okudum.`
-  return `Merhaba, sitenizdeki “${ad}” sayfasından yazıyorum.`
+  if (!ad || yol === '/' || yol === '/iletisim' || ad.startsWith('Ramses')) return 'Merhaba,'
+  if (yol.startsWith('/blog/')) return `Merhaba, “${ad}” yazınızı okudum,`
+  return `Merhaba, “${ad}” sayfanızı gördüm,`
 }
 
-export function waMesaj(konu: string, maddeler: (string | null | false | undefined)[] = [], kapanis?: string) {
-  const satirlar = [
-    waSelam(),
-    '',
-    `*${konu}*`,
-    ...maddeler.filter(Boolean).map((m) => `• ${m}`),
-    kapanis ? `\n${kapanis}` : null,
-  ].filter((s) => s !== null)
-  return satirlar.join('\n')
+// cumle küçük harfle başlar: waMesaj('bilgi almak istiyorum.') → "Merhaba, “…” sayfanızı gördüm, bilgi almak istiyorum."
+export function waMesaj(cumle: string, maddeler: (string | null | false | undefined)[] = []) {
+  const dolu = maddeler.filter(Boolean)
+  // Madde yoksa sondaki ':' nokta olur (ör. boş formda "…görünmek istiyorum.")
+  const ilk = `${waSelam()} ${dolu.length ? cumle : cumle.replace(/:$/, '.')}`
+  return [ilk, ...dolu.map((m) => `• ${m}`)].join('\n')
 }
 
 export function waLink(metin: string) {

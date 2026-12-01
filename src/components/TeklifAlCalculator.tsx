@@ -329,25 +329,19 @@ export default function TeklifAlCalculator() {
   const whatsappHref = (() => {
     const businessTypeLabel = businessTypes.find((bt) => bt.id === businessType)?.label ?? businessType
     const sizeLabel = businessSize ? businessSizeLabels[businessSize] : ''
-    let priceText = ''
+    const fiyat: string[] = []
     if (businessSize) {
       const est = estimateQuote(effectiveServices, businessSize)
-      if (est.monthlyMax > 0) priceText += ` (~${est.monthlyMin.toLocaleString('tr-TR')}-${est.monthlyMax.toLocaleString('tr-TR')}₺/ay)`
-      if (est.oneTimeMax > 0) priceText += ` (~${est.oneTimeMin.toLocaleString('tr-TR')}-${est.oneTimeMax.toLocaleString('tr-TR')}₺ tek seferlik)`
+      if (est.monthlyMax > 0) fiyat.push(`aylık ~${est.monthlyMin.toLocaleString('tr-TR')}–${est.monthlyMax.toLocaleString('tr-TR')}₺`)
+      if (est.oneTimeMax > 0) fiyat.push(`tek seferlik ~${est.oneTimeMin.toLocaleString('tr-TR')}–${est.oneTimeMax.toLocaleString('tr-TR')}₺`)
     }
     return waLink(
-      waMesaj(
-        'AI teklif hesaplayıcı',
-        [
-          `İşletme: ${businessTypeLabel}`,
-          sizeLabel && `Büyüklük: ${sizeLabel}`,
-          `Hizmetler: ${displayServices.join(', ')}`,
-          websiteUrl && `Web sitem: ${websiteUrl}`,
-          priceText && `Hesaplayıcının tahmini: ${priceText.trim()}`,
-          businessSize && `Kampanyalar: ${kampanyalar(effectiveServices, businessSize).map((k) => k.baslik).join(' · ')}`,
-        ],
-        'Teklifi detaylı konuşmak istiyorum.',
-      ),
+      waMesaj('teklif hesaplayıcınızı kullandım, detayları konuşmak istiyorum:', [
+        `İşletme: ${businessTypeLabel}${sizeLabel ? ` (${sizeLabel})` : ''}`,
+        `Hizmetler: ${displayServices.join(', ')}`,
+        websiteUrl && `Web sitem: ${websiteUrl}`,
+        fiyat.length > 0 && `Tahmin: ${fiyat.join(', ')}`,
+      ]),
     )
   })()
 

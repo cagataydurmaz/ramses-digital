@@ -51,11 +51,11 @@ export default function GoogleOnizleme({ varsayilanYer = 'İzmit' }: { varsayila
   const girdi =
     'w-full bg-[#080D18] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-blue-500 transition-colors'
 
-  const mesaj = waMesaj('Google’da görünmek istiyorum', [
+  const mesaj = waMesaj('önizlemedeki gibi Google’da görünmek istiyorum:', [
     doldu && `İşletme: ${ad.trim()}`,
     is.trim() && `Sektör: ${is.trim()}`,
     yer.trim() && `Şehir/ilçe: ${yer.trim()}`,
-  ], 'Önizlemedeki gibi görünmek için ne yapmamız gerektiğini konuşabilir miyiz?')
+  ])
 
   return (
     <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-8 items-start">

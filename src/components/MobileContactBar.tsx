@@ -1,14 +1,13 @@
 'use client'
 
+import { WA_GENEL, WA_GENEL_EN } from '@/lib/whatsapp'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone } from 'lucide-react'
 
 const TEL_HREF = 'tel:+905355601936'
-const WA_HREF = `https://wa.me/905355601936?text=${encodeURIComponent(
-  'Merhaba Ramses Dijital,\n\n*Bilgi talebi*\nHizmetleriniz hakkında bilgi almak istiyorum.'
-)}`
-const WA_HREF_EN = `https://wa.me/905355601936?text=${encodeURIComponent('Hello Ramses Digital,\n\nI would like to get information about your services.')}`
+const WA_HREF = `https://wa.me/905355601936?text=${encodeURIComponent(WA_GENEL)}`
+const WA_HREF_EN = `https://wa.me/905355601936?text=${encodeURIComponent(WA_GENEL_EN)}`
 
 // Sadece mobilde: sayfanın altında yan yana "Ara" ve "WhatsApp" butonları.
 // Tıklamalar LeadTracker tarafından (tel: ve wa.me bağlantıları) otomatik ölçülür.

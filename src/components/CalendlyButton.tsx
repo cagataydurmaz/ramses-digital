@@ -5,7 +5,6 @@ import { trackLead } from '@/lib/tracking'
 import { waMesaj, waLink } from '@/lib/whatsapp'
 
 const WHATSAPP_NUMBER = '905355601936'
-const WHATSAPP_MESSAGE = 'Ücretsiz ön görüşme'
 
 declare global {
   interface Window {
@@ -26,12 +25,13 @@ export default function CalendlyButton({
   variant = 'primary',
   className = '',
   showIcon = true,
-  message = WHATSAPP_MESSAGE,
+  message,
 }: CalendlyButtonProps) {
   const handleClick = () => {
     window.fbq?.('track', 'Contact', { content_name: label })
     trackLead('whatsapp')
-    window.open(waLink(waMesaj(message, [], 'Uygun bir zamanda görüşmek istiyorum.')), '_blank')
+    // message verilirse (ör. İngilizce sayfa) olduğu gibi gider; yoksa sade Türkçe cümle.
+    window.open(waLink(message || waMesaj('ücretsiz ön görüşme yapmak istiyorum.')), '_blank')
   }
 
   const buttonContent = (

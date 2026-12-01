@@ -37,7 +37,7 @@ const BAG = /(https?:\/\/[^\s]+|\/[a-z0-9][a-z0-9\-/]*[a-z0-9]|0535 560 19 36|Wh
 function baglantili(metin: string) {
   return metin.split(BAG).map((p, i) => {
     if (i % 2 === 0) return p
-    if (/^WhatsApp/i.test(p)) return <a key={i} href={waLink(waMesaj('Bilgi talebi', [], 'Asistanla konuştum, bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer" onClick={() => trackLead('whatsapp')} className="text-emerald-300 underline font-semibold">{p}</a>
+    if (/^WhatsApp/i.test(p)) return <a key={i} href={waLink(waMesaj('asistanınızla konuştum, bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer" onClick={() => trackLead('whatsapp')} className="text-emerald-300 underline font-semibold">{p}</a>
     if (p.startsWith('0535')) return <a key={i} href="tel:+905355601936" onClick={() => trackLead('telefon')} className="text-emerald-300 underline font-semibold">{p}</a>
     const dis = p.startsWith('http')
     return <a key={i} href={p} {...(dis ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="text-blue-300 underline font-semibold">{dis ? p : 'ramsesdigital.com' + p}</a>
@@ -45,7 +45,7 @@ function baglantili(metin: string) {
 }
 
 function talepMetni(t: Talep) {
-  return waMesaj('Yapay zekâ asistanı', [
+  return waMesaj('asistanınız üzerinden yazıyorum:', [
     t.ad && `Ad: ${t.ad}`,
     t.telefon && `Telefon: ${t.telefon}`,
     t.isletme && `İşletme: ${t.isletme}`,
@@ -216,7 +216,7 @@ export default function AsistanSohbet() {
 
           {/* Hızlı eylemler: yazışmadan arama / fiyat */}
           <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-white/10 bg-[#0D1225]">
-            <a href={waLink(waMesaj('Bilgi talebi', [], 'Hizmetleriniz hakkında bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer" onClick={() => trackLead('whatsapp')} className="flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] font-semibold py-2.5">
+            <a href={waLink(waMesaj('bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer" onClick={() => trackLead('whatsapp')} className="flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-[13px] font-semibold py-2.5">
               <MessageCircle size={15} /> WhatsApp
             </a>
             <a href="tel:+905355601936" onClick={() => trackLead('telefon')} className="flex items-center justify-center gap-1.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-[13px] font-semibold py-2.5">
@@ -278,7 +278,7 @@ export default function AsistanSohbet() {
             {kullaniciSayisi >= AZAMI && (
               <p className="text-center text-zinc-400 text-xs">
                 Sohbet sınırına ulaşıldı. Devam etmek için{' '}
-                <a className="text-emerald-400 underline" href={waLink(waMesaj('Bilgi talebi'))} target="_blank" rel="noopener noreferrer">WhatsApp’tan yazın</a>.
+                <a className="text-emerald-400 underline" href={waLink(waMesaj('bilgi almak istiyorum.'))} target="_blank" rel="noopener noreferrer">WhatsApp’tan yazın</a>.
               </p>
             )}
           </div>
