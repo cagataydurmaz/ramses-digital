@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import type { KanalVideo } from '@/lib/youtube'
-import KisaVideoKarti from './KisaVideoKarti'
+import type { KisaVideo } from '@/lib/youtube'
+import KisaVideoKarti, { igAdresi } from './KisaVideoKarti'
 import VideoOynatici from './VideoOynatici'
 
 const SEKTOR_KONULARI = ['guzellik', 'dis', 'sac-ekimi', 'emlak']
@@ -22,7 +22,7 @@ export default function KisaVideoSeridi({
 }: { ust?: string; baslik?: string; aciklama?: string; konu?: string; adet?: number; enAz?: number }) {
   const kutu = useRef<HTMLElement>(null)
   const serit = useRef<HTMLDivElement>(null)
-  const [liste, setListe] = useState<KanalVideo[] | null>(null)
+  const [liste, setListe] = useState<KisaVideo[] | null>(null)
   const [acik, setAcik] = useState<number | null>(null)
 
   useEffect(() => {
@@ -31,10 +31,9 @@ export default function KisaVideoSeridi({
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
-      fetch('/api/kisa-videolar').then((r) => r.json()).then((hepsi: KanalVideo[]) => {
-        const shorts = hepsi.filter((v) => v.shorts)
+      fetch('/api/kisa-videolar').then((r) => r.json()).then((shorts: KisaVideo[]) => {
         // konu="genel": sektöre özel olmayan videolar (ör. avukat sayfasında güzellik videosu çıkmasın)
-        const sektorel = (v: KanalVideo) => v.konular.some((k) => SEKTOR_KONULARI.includes(k))
+        const sektorel = (v: KisaVideo) => v.konular.some((k) => SEKTOR_KONULARI.includes(k))
         const ilgili = konu && konu !== 'genel' ? shorts.filter((v) => v.konular.includes(konu)) : []
         const digerleri = shorts.filter((v) => !ilgili.includes(v) && (!konu || !sektorel(v)))
         setListe([...ilgili, ...digerleri].slice(0, adet))
@@ -45,6 +44,8 @@ export default function KisaVideoSeridi({
   }, [konu, adet])
 
   if (liste && liste.length < enAz) return null
+  // Sitede oynayabilenler (YouTube'da açık olanlar); oynatıcıda aşağı/yukarı bunlar arasında gezilir
+  const oynayan = (liste ?? []).filter((v) => v.yt).map((v) => ({ id: v.yt!, baslik: v.baslik, shorts: true }))
   const kaydir = (yon: 1 | -1) => serit.current?.scrollBy({ left: yon * 460, behavior: 'smooth' })
 
   return (
@@ -63,14 +64,14 @@ export default function KisaVideoSeridi({
         </div>
         <div ref={serit} className="kv-serit flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 pb-2">
           {liste
-            ? liste.map((v, i) => <KisaVideoKarti key={v.id} v={v} ac={() => setAcik(i)} />)
+            ? liste.map((v) => <KisaVideoKarti key={v.anahtar} v={v} ac={() => (v.yt ? setAcik(oynayan.findIndex((o) => o.id === v.yt)) : window.open(igAdresi(v), '_blank', 'noopener'))} />)
             : Array.from({ length: 5 }).map((_, i) => <span key={i} className="shrink-0 w-[44vw] sm:w-[210px] aspect-[9/16] rounded-2xl bg-white/5 animate-pulse" />)}
         </div>
         <div className="mt-5 flex justify-center sm:justify-start">
           <Link href="/videolar" className="inline-flex items-center gap-2 text-blue-500 font-semibold hover:gap-3 transition-all">Tüm videolar <ArrowRight className="w-4 h-4" /></Link>
         </div>
       </div>
-      {acik !== null && liste && <VideoOynatici liste={liste} sira={acik} kapat={() => setAcik(null)} degistir={setAcik} />}
+      {acik !== null && acik >= 0 && <VideoOynatici liste={oynayan} sira={acik} kapat={() => setAcik(null)} degistir={setAcik} />}
     </section>
   )
 }

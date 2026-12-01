@@ -3,7 +3,20 @@
 // oynatma YouTube'dan (çerezsiz alan adı) yapılır, kareler i.ytimg.com'dan gelir. Kullanıcı kararı 1 Aralık 2026.
 export const YT_KANAL_ID = 'UC7z5VGf4UfRq3cnKveJgSLA'
 export const YT_KANAL_URL = 'https://www.youtube.com/@RamsesDijital'
-export const YENILEME_SN = 21600
+export const YENILEME_SN = 3600
+
+// Sitedeki kısa video kartı (lib/reels.ts): kancalı kapak + oynatma bilgisi
+export type KisaVideo = {
+  anahtar: string
+  baslik: string
+  kapak: string
+  yt?: string // YouTube'da herkese açıksa: sitede oynar
+  ig?: string // Instagram Reels kısa kodu
+  konular: string[]
+  tarih: string
+}
+// Oynatıcıya giden en küçük bilgi
+export type Oynatilan = { id: string; baslik: string; shorts: boolean }
 
 export type KanalVideo = {
   id: string

@@ -3,18 +3,17 @@
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import { Play } from 'lucide-react'
-import { KONU_ADLARI, yatayKapak, type KanalVideo } from '@/lib/youtube'
-import KisaVideoKarti from './KisaVideoKarti'
+import { KONU_ADLARI, yatayKapak, type KanalVideo, type KisaVideo, type Oynatilan } from '@/lib/youtube'
+import KisaVideoKarti, { igAdresi } from './KisaVideoKarti'
 import VideoOynatici from './VideoOynatici'
 
 // /videolar: konuya göre süzülen kısa videolar (dikey ızgara) + yatay eğitim videoları. Oynatma sitede, açılan pencerede.
-export default function VideoGalerisi({ videolar }: { videolar: KanalVideo[] }) {
+export default function VideoGalerisi({ shorts, yatay }: { shorts: KisaVideo[]; yatay: KanalVideo[] }) {
   const [konu, setKonu] = useState<string | null>(null)
-  const [acik, setAcik] = useState<{ liste: KanalVideo[]; sira: number } | null>(null)
-  const shorts = videolar.filter((v) => v.shorts)
-  const yatay = videolar.filter((v) => !v.shorts)
+  const [acik, setAcik] = useState<{ liste: Oynatilan[]; sira: number } | null>(null)
   const konular = useMemo(() => Object.keys(KONU_ADLARI).filter((k) => shorts.some((v) => v.konular.includes(k))), [shorts])
   const gorunen = konu ? shorts.filter((v) => v.konular.includes(konu)) : shorts
+  const oynayan: Oynatilan[] = gorunen.filter((v) => v.yt).map((v) => ({ id: v.yt!, baslik: v.baslik, shorts: true }))
   const cip = (aktif: boolean) => `px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${aktif ? 'bg-blue-600 border-blue-600 text-white' : 'border-white/15 text-zinc-300 hover:border-blue-500'}`
 
   return (
@@ -31,7 +30,7 @@ export default function VideoGalerisi({ videolar }: { videolar: KanalVideo[] }) 
               </div>
             )}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {gorunen.map((v, i) => <KisaVideoKarti key={v.id} v={v} genislik="w-full" ac={() => setAcik({ liste: gorunen, sira: i })} />)}
+              {gorunen.map((v) => <KisaVideoKarti key={v.anahtar} v={v} genislik="w-full" ac={() => (v.yt ? setAcik({ liste: oynayan, sira: oynayan.findIndex((o) => o.id === v.yt) }) : window.open(igAdresi(v), '_blank', 'noopener'))} />)}
             </div>
           </div>
         </section>

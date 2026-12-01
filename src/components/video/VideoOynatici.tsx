@@ -5,11 +5,11 @@ import { createPortal } from 'react-dom'
 import { ChevronDown, ChevronUp, X } from 'lucide-react'
 import { trackEvent } from '@/lib/tracking'
 import { waLink, waMesaj } from '@/lib/whatsapp'
-import type { KanalVideo } from '@/lib/youtube'
+import type { Oynatilan } from '@/lib/youtube'
 
 // Sitede açılan dikey oynatıcı (Reels gibi): ok tuşları, kaydırma ve yukarı/aşağı düğmeleriyle sıradaki video.
 // YouTube'un çerez bırakmayan alanından (youtube-nocookie.com) ve yalnızca açılınca yüklenir.
-export default function VideoOynatici({ liste, sira, kapat, degistir }: { liste: KanalVideo[]; sira: number; kapat: () => void; degistir: (n: number) => void }) {
+export default function VideoOynatici({ liste, sira, kapat, degistir }: { liste: Oynatilan[]; sira: number; kapat: () => void; degistir: (n: number) => void }) {
   const v = liste[sira]
   const dokunY = useRef<number | null>(null)
   const git = useCallback((yon: 1 | -1) => {

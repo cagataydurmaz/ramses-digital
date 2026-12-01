@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import { PlayCircle } from 'lucide-react'
 import CalendlyButton from '@/components/CalendlyButton'
 import VideoGalerisi from '@/components/video/VideoGalerisi'
-import { kanalVideolari, shortsKaresi, yatayKapak, YT_KANAL_URL } from '@/lib/youtube'
+import { kanalVideolari, yatayKapak, YT_KANAL_URL } from '@/lib/youtube'
+import { kisaVideolar } from '@/lib/reels'
 
 // Liste YouTube kanalından gelir; 6 saatte bir yenilenir (yeni video kendiliğinden eklenir).
-export const revalidate = 21600
+export const revalidate = 3600
 
 const URL = 'https://ramsesdigital.com/videolar'
 export const metadata: Metadata = {
@@ -16,7 +17,13 @@ export const metadata: Metadata = {
 }
 
 export default async function VideolarPage() {
-  const videolar = await kanalVideolari()
+  const [shorts, kanal] = await Promise.all([kisaVideolar(), kanalVideolari()])
+  const yatay = kanal.filter((v) => !v.shorts)
+  const site = 'https://ramsesdigital.com'
+  const videoNesneleri = [
+    ...shorts.filter((v) => v.yt).map((v) => ({ id: v.yt!, ad: v.baslik, tarih: v.tarih, kapak: site + v.kapak, url: `https://www.youtube.com/shorts/${v.yt}` })),
+    ...yatay.map((v) => ({ id: v.id, ad: v.baslik, tarih: v.tarih, kapak: yatayKapak(v.id), url: `https://www.youtube.com/watch?v=${v.id}` })),
+  ]
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -25,12 +32,9 @@ export default async function VideolarPage() {
         { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://ramsesdigital.com' },
         { '@type': 'ListItem', position: 2, name: 'Videolar', item: URL },
       ] },
-      { '@type': 'ItemList', itemListElement: videolar.map((v, i) => ({
+      { '@type': 'ItemList', itemListElement: videoNesneleri.map((v, i) => ({
         '@type': 'ListItem', position: i + 1,
-        item: { '@type': 'VideoObject', name: v.baslik, description: v.baslik, uploadDate: v.tarih,
-          thumbnailUrl: v.shorts ? shortsKaresi(v.id, 2) : yatayKapak(v.id),
-          embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
-          url: v.shorts ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}` },
+        item: { '@type': 'VideoObject', name: v.ad, description: v.ad, uploadDate: v.tarih, thumbnailUrl: v.kapak, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, url: v.url },
       })) },
     ],
   }
@@ -55,7 +59,7 @@ export default async function VideolarPage() {
           </div>
         </div>
       </section>
-      {videolar.length > 0 ? <VideoGalerisi videolar={videolar} /> : (
+      {shorts.length + yatay.length > 0 ? <VideoGalerisi shorts={shorts} yatay={yatay} /> : (
         <section className="py-16 px-6"><p className="max-w-xl mx-auto text-center text-zinc-400">Videolar şu an yüklenemedi. YouTube kanalımızdan izleyebilirsiniz.</p></section>
       )}
     </>
