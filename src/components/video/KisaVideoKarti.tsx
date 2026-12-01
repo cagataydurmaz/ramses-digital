@@ -10,7 +10,7 @@ export const igAdresi = (v: KisaVideo) => (v.ig ? `https://www.instagram.com/ree
 
 // Dikey video kartı: Instagram'daki kancalı kapak. Kart aktifken (fare üstünde / telefonda ekranın ortasında)
 // video YouTube'da varsa içinden kareler yumuşakça belirir (yalnızca opacity). YouTube'da yoksa karta basınca Instagram açılır.
-export default function KisaVideoKarti({ v, ac, genislik = 'w-[44vw] sm:w-[210px]' }: { v: KisaVideo; ac: () => void; genislik?: string }) {
+export default function KisaVideoKarti({ v, ac, genislik = 'w-[44vw] sm:w-[210px]', tabIndex }: { v: KisaVideo; ac: () => void; genislik?: string; tabIndex?: number }) {
   const kutu = useRef<HTMLButtonElement>(null)
   const [aktif, setAktif] = useState(false)
 
@@ -23,7 +23,7 @@ export default function KisaVideoKarti({ v, ac, genislik = 'w-[44vw] sm:w-[210px
   }, [v.yt])
 
   return (
-    <button ref={kutu} type="button" onClick={ac} onMouseEnter={() => setAktif(true)} onMouseLeave={() => setAktif(false)}
+    <button ref={kutu} type="button" tabIndex={tabIndex} onClick={ac} onMouseEnter={() => setAktif(true)} onMouseLeave={() => setAktif(false)}
       className={`group shrink-0 snap-start text-left ${genislik}`} aria-label={`${v.yt ? 'Videoyu izle' : 'Instagram’da izle'}: ${v.baslik}`}>
       <span className="relative block aspect-[9/16] rounded-2xl overflow-hidden bg-[#13284F] ring-1 ring-black/5 shadow-[0_10px_30px_-12px_rgba(15,27,45,.45)] transition-transform duration-300 group-hover:-translate-y-1">
         <Image src={v.kapak} alt="" fill sizes="(max-width: 640px) 45vw, 210px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />

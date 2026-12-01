@@ -6,5 +6,5 @@ export const revalidate = 3600
 
 export async function GET() {
   const videolar = await kisaVideolar()
-  return Response.json(videolar, { headers: { 'Cache-Control': `public, s-maxage=${YENILEME_SN}, stale-while-revalidate=86400` } })
+  return Response.json(videolar, { headers: { 'Cache-Control': `public, max-age=0, s-maxage=${YENILEME_SN}, stale-while-revalidate=86400` } })
 }
