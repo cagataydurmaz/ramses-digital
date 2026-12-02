@@ -16,6 +16,16 @@ export type Reel = {
 
 export const REELS: Reel[] = [
   { slug: 'yilbasi-ozel-saatler', baslik: 'Yılbaşında kapalıysanız Google bunu biliyor mu?', yayin: '2026-12-28T19:00:00+03:00', eslesme: 'yılbaşında kapalıysanız', konular: ['harita'] },
+  { slug: 'ads-konum', baslik: 'Reklamınız başka şehirdekilere de mi gösteriliyor?', yayin: '2026-12-24T19:00:00+03:00', eslesme: 'başka şehirdekilere', konular: ['google-ads'] },
+  { slug: 'dis-implant-oneri', baslik: 'Hastanız implant için Google’a ne soruyor?', yayin: '2026-12-23T21:00:00+03:00', eslesme: 'implant için', konular: ['dis', 'seo'] },
+  { slug: 'isletme-kategori', baslik: 'Google sizi hangi işletme sanıyor?', yayin: '2026-12-23T19:00:00+03:00', eslesme: 'hangi işletme sanıyor', konular: ['harita'] },
+  { slug: 'guzellik-uc-inanis', baslik: 'Salonların inandığı bu 3 cümle doğru mu?', yayin: '2026-12-21T21:00:00+03:00', eslesme: 'salonların inandığı', konular: ['guzellik', 'harita'] },
+  { slug: 'guvenli-degil', baslik: 'Sitenizde “Güvenli değil” mi yazıyor?', yayin: '2026-12-21T19:00:00+03:00', eslesme: 'güvenli değil', konular: ['web'] },
+  { slug: 'profil-performans', baslik: 'Geçen ay Google’dan kaç kişi sizi aradı?', yayin: '2026-12-20T19:00:00+03:00', eslesme: 'kaç kişi sizi aradı', konular: ['harita'] },
+  { slug: 'emlak-alici', baslik: 'İlanınıza bakan alıcı ne görüyor?', yayin: '2026-12-18T21:00:00+03:00', eslesme: 'ilanınıza bakan', konular: ['emlak', 'web'] },
+  { slug: 'ads-gunluk-butce', baslik: 'Google Ads günlük bütçenizin 2 katını harcayabilir mi?', yayin: '2026-12-18T19:00:00+03:00', eslesme: 'günlük bütçenizin', konular: ['google-ads'] },
+  { slug: 'whatsapp-uzakta', baslik: 'Mesai dışında yazan müşteri cevapsız mı kalıyor?', yayin: '2026-12-17T19:00:00+03:00', eslesme: 'mesai dışında', konular: ['sosyal'] },
+  { slug: 'yorum-bildir', baslik: 'Haksız yorumu sildirebilir misiniz?', yayin: '2026-12-16T19:00:00+03:00', eslesme: 'haksız yorumu', konular: ['harita'] },
   { slug: 'dis-5test', baslik: 'Kliniğinizin Google profili bu 5 testi geçiyor mu?', yayin: '2026-12-16T21:00:00+03:00', eslesme: 'kliniğinizin google profili', konular: ['dis', 'harita'] },
   { slug: 'guzellik-lazer-oneri', baslik: 'Müşteriniz lazer epilasyon için Google’a ne yazıyor?', yayin: '2026-12-14T21:00:00+03:00', eslesme: 'lazer epilasyon için', konular: ['guzellik', 'seo'] },
   { slug: 'yerel-siralama', baslik: 'Para verip Haritalar’da üste çıkabilir misiniz?', yayin: '2026-12-14T19:00:00+03:00', eslesme: 'üste çıkabilir', konular: ['harita', 'seo'] },
