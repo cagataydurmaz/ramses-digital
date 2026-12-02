@@ -14,6 +14,22 @@ export interface CustomerReview {
 
 export const reviews: CustomerReview[] = [
   {
+    name: 'donhakano',
+    subtitle: '',
+    rating: 5,
+    text: 'İşlerini gerçekten severek ve özenle yapan bir ekip. İletişimleri güçlü, ilgileri oldukça güzel ve çözüm odaklı yaklaşımları takdire değer. Memnun kaldığım bir deneyim oldu. Ramses Dijital ekibine teşekkür eder, başarılarının devamını dilerim.',
+    source: 'google',
+    date: '2026-12-02',
+  },
+  {
+    name: 'Batuhan Özbalaban',
+    subtitle: '',
+    rating: 5,
+    text: 'İlgisi, çözüm odaklı çalışması ve işini yakınen takip etmesiyle oldukça profesyonel bir çalışma ile karşılaştım. Özellikle son medya tarafında işimizi oldukça hızlandırdı. Kendilerine burdan da teşekkürlerimi iletmek isterim.',
+    source: 'google',
+    date: '2026-12-02',
+  },
+  {
     name: 'Salih Y.',
     subtitle: '',
     rating: 5,
