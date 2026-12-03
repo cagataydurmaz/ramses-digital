@@ -187,4 +187,8 @@ export const blogZenginlestirme: Record<string, Zengin> = {
     kisa: 'Google Ads’te Kasım 2026’nın en önemli yenilikleri geçersiz trafik kartı, AI Max tıklamalarını ayıran {search_term_matchtype} parametresi, A/B test önerileri ve video reklamlar için markalı arama ölçümüdür. AI Modu’ndaki reklamlar ise Türkiye’de henüz açılmadı; Aralık’ta önce geçersiz trafik kartına ve arama terimleri raporuna bakın.',
     bilesen: 'ads-butce', video: 'google-ads',
   },
+  'google-extended-yapay-zeka-kontrol': {
+    kisa: 'Google-Extended, içeriğinizin Google’ın ticari yapay zekâ ürünlerinin eğitiminde kullanılmasını robots.txt ile yöneten bir ayardır ve Google’a göre Arama sıralamanızı etkilemez. AI Özetleri ve AI Modu’nda görünmek ise Search Console’daki ayrı bir kontrole bağlıdır; müşteri bulmak isteyen işletmeler için genellikle hiçbirini kapatmak gerekmez.',
+    bilesen: 'rapor', video: 'seo-nedir',
+  },
 }

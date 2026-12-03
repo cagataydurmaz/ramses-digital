@@ -690,4 +690,102 @@ export const gundem2026Postlari: Post[] = [
       <p>Kasım yeniliklerinin ortak noktası şeffaflık: Bütçenin nereye gittiğini ve talebin nereden geldiğini daha net görmek artık mümkün. Bu verileri okuyup karara dönüştürmek ise düzenli takip ister. Reklam hesabınız için ihtiyacınıza göre bir plan görmek isterseniz <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/google-ads">Google Ads hizmetimizi</a> inceleyebilirsiniz. Hesabınıza birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20Ads%20hesab%C4%B1m%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
     `,
   },
+  {
+    slug: 'google-extended-yapay-zeka-kontrol',
+    coverImage: '/gorseller/blog/google-extended-yapay-zeka-kontrol.webp',
+    title: 'Google-Extended Nedir? Yapay Zekâ Eğitimi ve AI Cevapları İçin Site Sahibinin 4 Kontrolü',
+    excerpt:
+      'Google 24 Kasım 2026’da yapay zekâ kontrol belgelerini güncelledi ve AI cevaplarında bağlantıların nasıl seçildiğini anlattı. Google-Extended, nosnippet ve Search Console ayarı ne işe yarar, siteniz için hangisi doğru?',
+    category: 'SEO',
+    categoryColor: 'blue',
+    emoji: '🔐',
+    coverGradient: 'from-blue-500/10 to-blue-900/5',
+    readTime: 6,
+    date: '2026-12-03',
+    author: YAZAR,
+    authorRole: ROL,
+    tags: ['Google-Extended', 'SEO', 'Yapay Zekâ', 'AI Overviews', 'robots.txt'],
+    content: `
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-number">24 Kasım</span><span class="stat-label">Google yapay zekâ kontrol belgelerini güncelledi</span></div>
+        <div class="stat-card"><span class="stat-number">4</span><span class="stat-label">Site sahibinin elindeki ayrı kontrol</span></div>
+        <div class="stat-card"><span class="stat-number emerald">Etkilemez</span><span class="stat-label">Google-Extended Arama sıralamasını etkilemez</span></div>
+      </div>
+
+      <h2>Kısa Cevap</h2>
+      <p>Google-Extended, sitenizin içeriğinin Google’ın ticari yapay zekâ ürünlerinin eğitiminde kullanılıp kullanılmayacağını belirleyen bir robots.txt ayarıdır. Google’a göre bu ayar sitenizin Google Arama’da yer almasını ve sıralamasını <strong>etkilemez</strong>. AI Özetleri ve AI Modu’nda görünmek ise ayrı bir kontrole bağlıdır. Çoğu işletme için doğru tercih, Google’da bulunmak istediği sürece bu iki alanı karıştırmamaktır.</p>
+
+      <h2>4 Kontrol Tek Bakışta</h2>
+      <p>Google’ın 24 Kasım 2026’da güncellediği belgelere göre site sahibinin elinde birbirinden bağımsız dört araç var. En sık yapılan hata, birini kapatınca hepsinin kapandığını sanmaktır.</p>
+      <table>
+        <thead><tr><th>Kontrol</th><th>Nerede ayarlanır?</th><th>Neyi yönetir?</th><th>Aramadaki yerinizi etkiler mi?</th></tr></thead>
+        <tbody>
+          <tr><td>Google-Extended</td><td>robots.txt</td><td>İçeriğin Google’ın ticari yapay zekâ ürünlerinde eğitim ve (Arama dışı) bilgi aktarımında kullanılması</td><td>Hayır, Google’a göre sıralama sinyali değil</td></tr>
+          <tr><td>Search Console’daki “Search generative AI” kontrolü</td><td>Search Console</td><td>Bağlantı ve içeriğinizin AI Özetleri ve AI Modu gibi Arama’daki yapay zekâ özelliklerinde gösterilmesi</td><td>Hayır, model eğitimini de etkilemez</td></tr>
+          <tr><td>nosnippet / max-snippet / data-nosnippet</td><td>Sayfa kodu (meta etiketi)</td><td>Sayfanın veya belirli bir metnin önizlemede ve yapay zekâ özetlerine girdi olarak kullanılması</td><td>Önizleme kısalır veya kalkar</td></tr>
+          <tr><td>noindex</td><td>Sayfa kodu</td><td>Sayfanın Arama’dan tamamen çıkması (yapay zekâ özellikleri dahil)</td><td>Evet, sayfa Google’da görünmez</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Google-Extended Tam Olarak Ne Yapar?</h2>
+      <ul>
+        <li><strong>Ayrı bir tarayıcı değildir:</strong> Googlebot ve diğer Google tarayıcıları sayfanızın durumunu kaydeder, kural sonradan uygulanır.</li>
+        <li><strong>Site veya klasör bazında çalışır:</strong> Tüm siteyi ya da yalnızca belirli yolları kapsayabilir.</li>
+        <li><strong>Başkalarının kopyalarını durdurmaz:</strong> İçeriğiniz başka sitelerde varsa o kopyalar için geçerli olmaz.</li>
+        <li><strong>Gelecek planı:</strong> Google, ortak bir makine okunur eğitim tercihi sinyalini 2027 başında desteklemeyi planladığını belirtiyor; bu henüz kullanımda değil.</li>
+      </ul>
+      <p>Engellemek isterseniz robots.txt dosyasına şu iki satır eklenir:</p>
+      <pre><code>User-agent: Google-Extended
+Disallow: /</code></pre>
+
+      <h2>AI Cevaplarında Bağlantılar Nasıl Seçiliyor?</h2>
+      <p>Google’ın yeni belgesine göre AI Özetleri ve AI Modu’ndaki bağlantılar rastgele değil, normal Arama sisteminden gelir:</p>
+      <ol>
+        <li><strong>Arama dizininden başlar:</strong> Sıralanan sayfalardan alınan alıntılar, özetin dayanağı olarak modele verilir.</li>
+        <li><strong>İlgili aramalar yapılır:</strong> Model, sorunun diğer kısımları için ek aramalar yapabilir.</li>
+        <li><strong>Destekleyen sayfalar gösterilir:</strong> Bilgiyi doğrulayan sayfalar bağlantı olarak eklenir.</li>
+        <li><strong>Seçimde denge aranır:</strong> Arama sıralamasındaki ilgi ve kalite sinyalleri ile kaynak çeşitliliği birlikte değerlendirilir.</li>
+      </ol>
+      <p>Önemli koşul: Yalnızca dizine alınmış ve önizleme (snippet) gösterilebilen sayfalar destekleyici bağlantı olabilir. Yani “yapay zekâ cevaplarında görünmek” için önce <strong>klasik SEO</strong> şarttır. Konuyu <a href="/blog/google-ai-overviews-nasil-gorunulur">AI Özetleri’nde görünme rehberimizde</a> ve <a href="/blog/google-ai-modu-seo-rehberi">AI Modu yazımızda</a> ayrıca ele aldık.</p>
+
+      <h2>Hangi İşletme Ne Yapmalı?</h2>
+      <table>
+        <thead><tr><th>Durumunuz</th><th>Önerimiz</th></tr></thead>
+        <tbody>
+          <tr><td>Yerel işletme, hizmet sitesi (müşteri bulmak istiyor)</td><td>Hiçbir şeyi kapatmayın. Önce sayfalarınızın dizinde olduğundan ve net cevaplar verdiğinden emin olun.</td></tr>
+          <tr><td>Özgün araştırma, eğitim veya premium içerik üreten site</td><td>İçeriğinizin eğitimde kullanılmasını istemiyorsanız Google-Extended’ı engelleyin; Arama sıralamanız bundan etkilenmez.</td></tr>
+          <tr><td>Üyelik veya ücretli duvarın arkasında içerik</td><td>Ücretli içerik işaretlemesi ile nosnippet veya max-snippet kullanın.</td></tr>
+          <tr><td>AI Özetleri’nde hiç görünmek istemeyen</td><td>Search Console’daki yapay zekâ özellikleri kontrolünü kullanın; Google-Extended bunun yerine geçmez.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Dikkat:</strong> nosnippet veya noindex gibi ayarlar yapay zekâ özetlerinden olduğu kadar normal arama sonuçlarındaki önizlemenizden de sizi uzaklaştırabilir. Tıklanma oranı düşebileceği için bu ayarları sayfa bazında ve bilerek kullanın.</p>
+
+      <h2>5 Adımlı Kontrol Listesi</h2>
+      <ol>
+        <li><strong>robots.txt’nizi açın</strong> (siteadiniz.com/robots.txt) ve Google-Extended satırı olup olmadığına bakın; bazı hazır eklentiler bunu sizden habersiz ekleyebilir.</li>
+        <li><strong>Sayfalarınızın dizinde olduğunu doğrulayın:</strong> Search Console’da önemli sayfalar için URL denetimi yapın (<a href="/blog/google-search-console-rehberi">Search Console rehberi</a>).</li>
+        <li><strong>Önizleme kısıtı var mı kontrol edin:</strong> Sayfa kodunda nosnippet veya çok düşük max-snippet değeri bırakılmamış olsun.</li>
+        <li><strong>Net cevaplı bölümler ekleyin:</strong> Sayfa başında 2–3 cümlelik kısa cevap ve açık başlıklar, hem okuyucu hem Google için kolaylık sağlar.</li>
+        <li><strong>Kararınızı not edin:</strong> Neyi neden kapattığınızı kaydedin; 2027’de gelecek yeni tercih sinyalleri için dönüp bakacaksınız.</li>
+      </ol>
+
+      <h2>Sık Sorulan Sorular</h2>
+      <h3>Google-Extended’ı engellersem Google’da düşer miyim?</h3>
+      <p>Google’ın belgesine göre hayır. Google-Extended, Arama’da yer almayı etkilemez ve sıralama sinyali olarak kullanılmaz.</p>
+      <h3>Google-Extended’ı engellemek AI Özetleri’nden çıkarır mı?</h3>
+      <p>Hayır, AI Özetleri ve AI Modu için ayrı kontrol var: Search Console’daki yapay zekâ özellikleri ayarı. İki ayar birbirinden bağımsızdır.</p>
+      <h3>Küçük bir işletme bunu engellemeli mi?</h3>
+      <p>Genellikle gerek yok. Hedefiniz müşteri bulmaksa içeriğinizin Google’ın sistemlerinde görünür olması işinize yarar. Engelleme, özgün içeriğini korumak isteyen yayıncılar için daha anlamlıdır.</p>
+      <h3>Diğer yapay zekâ botları (ChatGPT vb.) da bu ayardan etkilenir mi?</h3>
+      <p>Hayır. Google-Extended yalnızca Google’ın kendi ürünleri içindir. Diğer firmaların tarayıcıları için ayrı robots.txt kuralları gerekir.</p>
+      <h3>Search Console ayarı model eğitimini de durdurur mu?</h3>
+      <p>Hayır. Google’a göre bu ayar bağlantı ve içeriğin AI özelliklerinde gösterilmesini yönetir, model eğitimini etkilemez.</p>
+
+      <h3>Kaynaklar</h3>
+      <p><strong>Kaynak:</strong> <a href="https://developers.google.com/crawling/docs/google-extended" target="_blank" rel="noopener noreferrer">Google: Google-Extended</a> · <a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls" target="_blank" rel="noopener noreferrer">Google: Arama’daki yapay zekâ özellikleri için kontroller</a> · <a href="https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality" target="_blank" rel="noopener noreferrer">Google: Yapay zekâ özelliklerinde atıf ve bağlantılar</a> (belgeler 24 Kasım 2026’da güncellendi)</p>
+
+      <h3>Sonuç</h3>
+      <p>Dört kontrolü ayrı ayrı bilmek, yanlışlıkla Google’daki görünürlüğünüzü kapatmanızı önler. Sitenizin hangi ayarlarla çalıştığını birlikte gözden geçirmek isterseniz <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="https://wa.me/905355601936?text=Merhaba%2C%20sitemin%20Google%20ve%20yapay%20zek%C3%A2%20ayarlar%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp’tan yazabilirsiniz</a>; ortalama 2 saat içinde dönüş yapıyoruz. Güncel durumu ayrıca <a href="/blog/google-kasim-2026-cekirdek-guncellemesi">Google güncellemeleri yazımızda</a> takip ediyoruz.</p>
+    `,
+  },
 ]
