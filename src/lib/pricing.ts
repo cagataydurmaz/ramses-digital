@@ -10,8 +10,6 @@ export interface PriceRange {
 }
 
 // serviceOptions id'leri (teklif-al/page.tsx) ile eşleşir.
-// E-posta ve Danışmanlık kapsamı projeye göre çok değiştiği için sabit aralığı yok —
-// bu ikisi seçilirse "özel teklif" notu gösterilir.
 export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
   // ─── SEO ve Harita Görünürlüğü (3 Aralık 2026, kullanıcı onaylı yeni model) ───
   // Önce bir kerelik KURULUM ('SEO Kurulum'), ardından isteğe bağlı TAKİP: her ay ('SEO') ya da
@@ -85,6 +83,25 @@ export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
     orta: { min: 30000, max: 50000, unit: 'tek seferlik', note: 'yeni site ya da mevcut sitenin düzenlenmesi' },
     buyuk: { min: 60000, max: 120000, unit: 'tek seferlik', note: 'yeni site ya da mevcut sitenin düzenlenmesi' },
   },
+  // Mevcut sitede sınırlı düzenleme (birkaç sayfa, metin/görsel, hız ve mobil düzeltmeleri). Kapsamlı yeniden
+  // yapılanma (tek sayfadan çok sayfalı yapıya geçiş gibi) 'Web Tasarım' fiyatıyla yapılır. (3 Aralık 2026)
+  'Site Düzenleme': {
+    kucuk: { min: 8000, max: 15000, unit: 'tek seferlik', note: 'mevcut sitede sınırlı düzenleme' },
+    orta: { min: 15000, max: 25000, unit: 'tek seferlik', note: 'mevcut sitede sınırlı düzenleme' },
+    buyuk: { min: 25000, max: 40000, unit: 'tek seferlik', note: 'mevcut sitede sınırlı düzenleme' },
+  },
+  // Başlangıç fiyatları (3 Aralık 2026; kullanıcı "önerilerini uygula" dedi, rakamlar Claude önerisi): eskiden
+  // fiyatsızdı ("özel teklif"). Kapsam büyürse görüşmede netleşir.
+  'E-posta': {
+    kucuk: { min: 8000, max: 15000, unit: 'tek seferlik', note: 'e-posta listesi, şablonlar ve otomatik akış kurulumu' },
+    orta: { min: 15000, max: 30000, unit: 'tek seferlik', note: 'e-posta listesi, şablonlar ve otomatik akış kurulumu' },
+    buyuk: { min: 30000, max: 60000, unit: 'tek seferlik', note: 'e-posta listesi, şablonlar ve otomatik akış kurulumu' },
+  },
+  'Danışmanlık': {
+    kucuk: { min: 7500, max: 12000, unit: 'tek seferlik', note: 'ölçüm kurulumu, veri analizi ve strateji raporu' },
+    orta: { min: 15000, max: 25000, unit: 'tek seferlik', note: 'ölçüm kurulumu, veri analizi ve strateji raporu' },
+    buyuk: { min: 30000, max: 50000, unit: 'tek seferlik', note: 'ölçüm kurulumu, veri analizi ve strateji raporu' },
+  },
 }
 
 export const businessSizeLabels: Record<BusinessSize, string> = {
@@ -153,7 +170,13 @@ export const KAMPANYA_KURALI = 'İndirimler birleştirilmez; size en avantajlı 
 export const PAKET_AVANTAJI: Record<BusinessSize, number> = { kucuk: 5000, orta: 8000, buyuk: 12000 }
 // SEO kurulumunda 4 bölgeye kadar bölgesel görünürlük (her bölgede 3 ana hizmet sayfası) dahil.
 // Fazlası: bölge başına 2.700 ₺ (bölge sayfası 1.500 + 3 × 400); bir bölgede ek hizmet sayfası 400 ₺ (3 Aralık 2026 fiyatları).
-export const DAHIL_BOLGE = 4
+// Büyüklüğe göre kurulumda dahil kapsam (3 Aralık 2026): orta ve büyük işletme daha fazla öder, daha fazlasını alır.
+export const DAHIL_BOLGE: Record<BusinessSize, number> = { kucuk: 4, orta: 10, buyuk: 20 }
+export const KAPSAM: Record<BusinessSize, { kelime: number; rakip: number; sehir: string }> = {
+  kucuk: { kelime: 15, rakip: 3, sehir: '1 şehir' },
+  orta: { kelime: 40, rakip: 5, sehir: '3 şehre kadar' },
+  buyuk: { kelime: 100, rakip: 10, sehir: 'Türkiye geneli / çok şube' },
+}
 export const EK_BOLGE_UCRETI = 2700
 export const EK_HIZMET_SAYFASI = 400
 
@@ -164,6 +187,7 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
   const web = services.includes('Web Tasarım')
   const seoKurulum = services.includes('SEO Kurulum')
   const takipAnahtari = services.find((s) => s === 'SEO' || s === 'SEO + Site Bakım')
+  const reklamKurulumlari = ['Google Ads Kurulum', 'Meta Ads Kurulum'].filter((s) => services.includes(s))
   if (web && seoKurulum) {
     const w = pricing['Web Tasarım'][size]
     const k = pricing['SEO Kurulum'][size]
@@ -172,6 +196,15 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
       baslik: 'Site + SEO birlikte: paket fiyatı',
       detay: 'Web sitesi ve SEO kurulumunu birlikte alırsanız tek tek fiyatlarının toplamı yerine paket fiyatı uygulanır.',
       indirimli: { min: w.min + k.min - d, max: w.max + k.max - d, birim: ' tek seferlik' },
+    })
+  }
+  if (seoKurulum && reklamKurulumlari.length) {
+    const kmin = reklamKurulumlari.reduce((a, s) => a + pricing[s][size].min, 0)
+    const kmax = reklamKurulumlari.reduce((a, s) => a + pricing[s][size].max, 0)
+    liste.push({
+      baslik: 'SEO + reklam birlikte: reklam kurulumunda %20 indirim',
+      detay: 'SEO kurulumuyla birlikte Google veya Instagram & Facebook reklamı başlatırsanız reklam kurulum ücretine %20 indirim uygulanır.',
+      indirimli: { min: yuvarla(kmin * 0.8), max: yuvarla(kmax * 0.8), birim: ' tek seferlik (kurulum)' },
     })
   }
   if (takipAnahtari) {
@@ -198,10 +231,10 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
       indirimli: { min: yuvarla(meta.min * 0.9), max: yuvarla(meta.max * 0.9), birim: '/ay' },
     })
   }
-  if (web || seoKurulum) {
+  if (web || seoKurulum || ['Site Düzenleme', 'E-posta', 'Danışmanlık'].some((s) => services.includes(s))) {
     liste.push({
       baslik: 'Peşin ödemeye %5 indirim',
-      detay: 'Tek seferlik işlerde (web sitesi, SEO kurulumu) tutarın tamamını peşin ödemenize %5 indirim.',
+      detay: 'Tek seferlik işlerde (web sitesi, SEO kurulumu, düzenleme, e-posta ve danışmanlık) tutarın tamamını peşin ödemenize %5 indirim.',
     })
   }
   if (web) {

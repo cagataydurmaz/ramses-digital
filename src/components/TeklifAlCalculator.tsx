@@ -27,7 +27,7 @@ import {
   Megaphone,
 } from 'lucide-react'
 import CalendlyButton from '@/components/CalendlyButton'
-import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, EK_HIZMET_SAYFASI, DAHIL_BOLGE, type BusinessSize } from '@/lib/pricing'
+import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, EK_HIZMET_SAYFASI, DAHIL_BOLGE, KAPSAM, type BusinessSize } from '@/lib/pricing'
 import { waMesaj, waLink } from '@/lib/whatsapp'
 
 const WHATSAPP_NUMBER = '905355601936'
@@ -64,6 +64,7 @@ const serviceLabels: Record<string, string> = {
   'SEO 3 Ay': 'SEO Takip (3 Ayda Bir)',
   'SEO + Site Bakım': 'SEO + Site Bakım (Her Ay)',
   'SEO + Site Bakım 3 Ay': 'SEO + Site Bakım (3 Ayda Bir)',
+  'Site Düzenleme': 'Mevcut Site Düzenleme',
   'Google Ads Kurulum': 'Google Ads Kurulum (Tek Seferlik)',
   'Meta Ads Kurulum': 'Instagram & Facebook Reklam Kurulumu (Tek Seferlik)',
 }
@@ -82,7 +83,10 @@ const serviceIncludes: Record<string, string[]> = {
   'Meta Ads': ['Kitle ve bütçe yönetimi', 'Reklam görselleri ve metinleri', 'Test ve optimizasyon', 'Aylık performans raporu'],
   'Meta Ads Kurulum': ['Reklam hesabı ve işletme portföyü düzenlemesi', 'Pixel ve dönüşüm ölçümü', 'İlk kampanyaların kurulumu'],
   'Sosyal Medya': ['Hesap yönetimi ve paylaşım', 'Post, story ve reels üretimi', 'İçerik takvimi', 'Yorum ve mesaj takibi'],
-  'Web Tasarım': ['Yeni site ya da mevcut sitenin düzenlenmesi', 'Her hizmet için ayrı sayfa', 'Ara, WhatsApp ve teklif bölümü', 'Mobil uyum ve hız optimizasyonu'],
+  'Web Tasarım': ['Yeni site ya da mevcut sitenin baştan yapılandırılması', 'Her hizmet için ayrı sayfa', 'Ara, WhatsApp ve teklif bölümü', 'Mobil uyum ve hız optimizasyonu'],
+  'Site Düzenleme': ['Birkaç sayfada metin ve görsel güncellemesi', 'Hız ve mobil görünüm düzeltmeleri', 'Ara ve WhatsApp düğmelerinin eklenmesi', 'Temel SEO düzeltmeleri'],
+  'E-posta': ['E-posta listesi ve abone formu kurulumu', 'Markanıza uygun e-posta şablonları', 'Hoş geldin ve hatırlatma gibi otomatik akışlar', 'Açılma ve tıklama ölçümü'],
+  'Danışmanlık': ['Google Analytics (GA4) ve dönüşüm ölçümü kurulumu', 'Mevcut verilerin analizi', 'Size özel büyüme ve kanal stratejisi raporu', 'Sonuçların anlatıldığı görüşme'],
 }
 
 function applyInline(text: string): string {
@@ -216,7 +220,10 @@ export default function TeklifAlCalculator() {
   // Takibe site bakımı da eklensin mi (içerik ekleme, güvenlik, yedek)?
   const [siteBakim, setSiteBakim] = useState(false)
   // Bölgesel görünürlük: kaç bölgede (ilçe/semt/sanayi bölgesi) görünmek istiyor? İlk DAHIL_BOLGE kurulumda dahil.
-  const [bolgeSayisi, setBolgeSayisi] = useState(DAHIL_BOLGE)
+  // 0 = kuruluma dahil olan kadar (büyüklüğe göre 4 / 10 / 20).
+  const [bolgeSayisi, setBolgeSayisi] = useState(0)
+  // Web sitesi: yeni site / kapsamlı yeniden yapılanma mı, mevcut sitede sınırlı düzenleme mi?
+  const [webMod, setWebMod] = useState<'yeni' | 'duzenleme'>('yeni')
   const [websiteUrl, setWebsiteUrl] = useState('')
   const [result, setResult] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -275,9 +282,11 @@ export default function TeklifAlCalculator() {
     s === 'Google Ads' ? ['Google Ads', 'Google Ads Kurulum']
       : s === 'Meta Ads' ? ['Meta Ads', 'Meta Ads Kurulum']
       : s === 'SEO' ? (seoTakipAnahtari ? ['SEO Kurulum', seoTakipAnahtari] : ['SEO Kurulum'])
+      : s === 'Web Tasarım' && webMod === 'duzenleme' ? ['Site Düzenleme']
       : [s]
   )
-  const ekBolge = services.includes('SEO') ? Math.max(0, bolgeSayisi - DAHIL_BOLGE) : 0
+  const dahilBolge = DAHIL_BOLGE[businessSize || 'kucuk']
+  const ekBolge = services.includes('SEO') && bolgeSayisi > 0 ? Math.max(0, bolgeSayisi - dahilBolge) : 0
   const ekBolgeTutar = ekBolge * EK_BOLGE_UCRETI
   // Kullanıcıya/AI'ya/WhatsApp'a giden okunur liste (reklam kurulumları ayrıca yazılmaz).
   const displayServices = effectiveServices.filter((s) => s !== 'Google Ads Kurulum' && s !== 'Meta Ads Kurulum')
@@ -323,7 +332,8 @@ export default function TeklifAlCalculator() {
     setServices([])
     setSeoTakip('aylik')
     setSiteBakim(false)
-    setBolgeSayisi(DAHIL_BOLGE)
+    setBolgeSayisi(0)
+    setWebMod('yeni')
     setWebsiteUrl('')
     setResult('')
     setIsDone(false)
@@ -343,7 +353,7 @@ export default function TeklifAlCalculator() {
       const est = estimateQuote(effectiveServices, businessSize)
       if (est.monthlyMax > 0) fiyat.push(`aylık ~${est.monthlyMin.toLocaleString('tr-TR')}–${est.monthlyMax.toLocaleString('tr-TR')}₺`)
       if (est.oneTimeMax > 0) fiyat.push(`tek seferlik ~${(est.oneTimeMin + ekBolgeTutar).toLocaleString('tr-TR')}–${(est.oneTimeMax + ekBolgeTutar).toLocaleString('tr-TR')}₺`)
-      if (services.includes('SEO')) fiyat.push(`${bolgeSayisi} bölge`)
+      if (services.includes('SEO')) fiyat.push(`${bolgeSayisi > 0 ? bolgeSayisi : `${dahilBolge}'e kadar`} bölge`)
       const uc = seoTakipAnahtari && pricing[seoTakipAnahtari][businessSize].unit === '3 ayda bir' ? pricing[seoTakipAnahtari][businessSize] : null
       if (uc) fiyat.push(`3 ayda bir ~${uc.min.toLocaleString('tr-TR')}₺`)
     }
@@ -493,6 +503,30 @@ export default function TeklifAlCalculator() {
                 })}
               </div>
 
+              {/* Web sitesi seçildiyse: yeni site mi, mevcut sitede sınırlı düzenleme mi? */}
+              {services.includes('Web Tasarım') && (
+                <div className="mt-4 p-3 sm:p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
+                  <p className="text-zinc-300 text-xs font-medium mb-3">Web sitesi için ne gerekiyor?</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {([
+                      { id: 'yeni', ad: 'Yeni site ya da baştan düzenleme', alt: 'Her hizmetin ayrı sayfası olan, hızlı ve yeni bir yapı' },
+                      { id: 'duzenleme', ad: 'Mevcut sitede küçük düzenleme', alt: 'Birkaç sayfa, metin/görsel, hız ve mobil düzeltmeleri' },
+                    ] as const).map((o) => (
+                      <button
+                        key={o.id}
+                        onClick={() => setWebMod(o.id)}
+                        className={`p-3 rounded-lg border text-left transition-all ${
+                          webMod === o.id ? 'border-blue-500/60 bg-blue-500/10' : 'border-white/[0.06] bg-transparent hover:border-white/20'
+                        }`}
+                      >
+                        <p className={`text-xs font-semibold mb-1 ${webMod === o.id ? 'text-white' : 'text-zinc-400'}`}>{o.ad}</p>
+                        <p className="text-zinc-500 text-xs leading-relaxed">{o.alt}</p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* SEO seçildiyse: kurulum bir kerelik; sonrasında takip sıklığı */}
               {services.includes('SEO') && (
                 <div className="mt-4 p-3 sm:p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
@@ -523,8 +557,8 @@ export default function TeklifAlCalculator() {
                       onChange={(e) => setBolgeSayisi(Number(e.target.value))}
                       className="bg-[#111827] border border-white/[0.1] rounded-lg px-2 py-1 text-xs text-white"
                     >
-                      {[DAHIL_BOLGE, 6, 8, 10, 15, 20].map((n) => (
-                        <option key={n} value={n}>{n === DAHIL_BOLGE ? `1–${DAHIL_BOLGE} (kuruluma dahil)` : `${n} bölge`}</option>
+                      {[0, ...[6, 8, 10, 15, 20, 30, 40].filter((n) => n > dahilBolge)].map((n) => (
+                        <option key={n} value={n}>{n === 0 ? `1–${dahilBolge} (kuruluma dahil)` : `${n} bölge`}</option>
                       ))}
                     </select>
                   </div>
@@ -755,7 +789,10 @@ export default function TeklifAlCalculator() {
                                 <div key={s}>
                                   <p className="text-white text-xs font-semibold mb-1.5">{serviceLabels[s] ?? s}</p>
                                   {s === 'SEO Kurulum' && (
-                                    <p className="text-blue-300/90 text-xs mb-1.5 leading-relaxed">Bölgeyle yapılan aramalar (ör. “Ostim asma kat”) için {DAHIL_BOLGE} bölgeye kadar, her bölgede 3 ana hizmet sayfası dahil. Ek bölge: bölge başına {fmt(EK_BOLGE_UCRETI)}₺; bir bölgede ek hizmet sayfası: {fmt(EK_HIZMET_SAYFASI)}₺. 20'den fazla bölge için özel teklif.</p>
+                                    <p className="text-blue-300/90 text-xs mb-1.5 leading-relaxed">{businessSizeLabels[businessSize]} kapsamı: {KAPSAM[businessSize].sehir}, {KAPSAM[businessSize].kelime} anahtar kelime, {KAPSAM[businessSize].rakip} rakip takibi; bölgeyle yapılan aramalar (ör. “Ostim asma kat”) için {DAHIL_BOLGE[businessSize]} bölgeye kadar, her bölgede 3 ana hizmet sayfası. Ek bölge: bölge başına {fmt(EK_BOLGE_UCRETI)}₺; bir bölgede ek hizmet sayfası: {fmt(EK_HIZMET_SAYFASI)}₺. 40'tan fazla bölge için özel teklif.</p>
+                                  )}
+                                  {['SEO', 'SEO 3 Ay', 'SEO + Site Bakım', 'SEO + Site Bakım 3 Ay'].includes(s) && (
+                                    <p className="text-blue-300/90 text-xs mb-1.5">{KAPSAM[businessSize].kelime} anahtar kelime ve {KAPSAM[businessSize].rakip} rakip takip edilir.</p>
                                   )}
                                   {(s === 'Google Ads Kurulum' || s === 'Meta Ads Kurulum') && (
                                     <p className="text-amber-400/80 text-xs mb-1.5">Tek seferlik — ilk ay için ayrıca yönetim ücreti alınmaz, yönetim ücreti 2. aydan başlar.</p>
