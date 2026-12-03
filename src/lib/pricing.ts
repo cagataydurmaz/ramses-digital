@@ -150,8 +150,11 @@ export const KAMPANYA_KURALI = 'İndirimler birleştirilmez; size en avantajlı 
 // Site + SEO kurulumu birlikte alınınca tek tek toplamdan düşülen paket avantajı (3 Aralık 2026,
 // kullanıcı: "toplu alım müşteri için avantajlı olsun"; küçük işletmede 45.000 yerine 40.000 ₺).
 export const PAKET_AVANTAJI: Record<BusinessSize, number> = { kucuk: 5000, orta: 8000, buyuk: 12000 }
-// SEO kurulumunda 4 bölgeye kadar bölgesel görünürlük dahil; fazlası bölge başına.
+// SEO kurulumunda 4 bölgeye kadar bölgesel görünürlük (her bölgede 3 ana hizmet sayfası) dahil.
+// Fazlası: bölge başına 2.700 ₺ (bölge sayfası 1.500 + 3 × 400); bir bölgede ek hizmet sayfası 400 ₺ (3 Aralık 2026 fiyatları).
+export const DAHIL_BOLGE = 4
 export const EK_BOLGE_UCRETI = 2700
+export const EK_HIZMET_SAYFASI = 400
 
 // Liste öncelik sırasıyla döner (hesaplayıcı ilk 4'ü gösterir). Başlıklarda ₺ yok:
 // KampanyaSeridi hizmet sayfalarında da kullanılır, sitede açık fiyat yazılmaz (indirimli tutar yalnız hesaplayıcıda).

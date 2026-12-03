@@ -27,7 +27,7 @@ import {
   Megaphone,
 } from 'lucide-react'
 import CalendlyButton from '@/components/CalendlyButton'
-import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, type BusinessSize } from '@/lib/pricing'
+import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, EK_HIZMET_SAYFASI, DAHIL_BOLGE, type BusinessSize } from '@/lib/pricing'
 import { waMesaj, waLink } from '@/lib/whatsapp'
 
 const WHATSAPP_NUMBER = '905355601936'
@@ -215,6 +215,8 @@ export default function TeklifAlCalculator() {
   const [seoTakip, setSeoTakip] = useState<'aylik' | 'uc' | 'yok'>('aylik')
   // Takibe site bakımı da eklensin mi (içerik ekleme, güvenlik, yedek)?
   const [siteBakim, setSiteBakim] = useState(false)
+  // Bölgesel görünürlük: kaç bölgede (ilçe/semt/sanayi bölgesi) görünmek istiyor? İlk DAHIL_BOLGE kurulumda dahil.
+  const [bolgeSayisi, setBolgeSayisi] = useState(DAHIL_BOLGE)
   const [websiteUrl, setWebsiteUrl] = useState('')
   const [result, setResult] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -275,6 +277,8 @@ export default function TeklifAlCalculator() {
       : s === 'SEO' ? (seoTakipAnahtari ? ['SEO Kurulum', seoTakipAnahtari] : ['SEO Kurulum'])
       : [s]
   )
+  const ekBolge = services.includes('SEO') ? Math.max(0, bolgeSayisi - DAHIL_BOLGE) : 0
+  const ekBolgeTutar = ekBolge * EK_BOLGE_UCRETI
   // Kullanıcıya/AI'ya/WhatsApp'a giden okunur liste (reklam kurulumları ayrıca yazılmaz).
   const displayServices = effectiveServices.filter((s) => s !== 'Google Ads Kurulum' && s !== 'Meta Ads Kurulum')
 
@@ -319,6 +323,7 @@ export default function TeklifAlCalculator() {
     setServices([])
     setSeoTakip('aylik')
     setSiteBakim(false)
+    setBolgeSayisi(DAHIL_BOLGE)
     setWebsiteUrl('')
     setResult('')
     setIsDone(false)
@@ -337,7 +342,8 @@ export default function TeklifAlCalculator() {
     if (businessSize) {
       const est = estimateQuote(effectiveServices, businessSize)
       if (est.monthlyMax > 0) fiyat.push(`aylık ~${est.monthlyMin.toLocaleString('tr-TR')}–${est.monthlyMax.toLocaleString('tr-TR')}₺`)
-      if (est.oneTimeMax > 0) fiyat.push(`tek seferlik ~${est.oneTimeMin.toLocaleString('tr-TR')}–${est.oneTimeMax.toLocaleString('tr-TR')}₺`)
+      if (est.oneTimeMax > 0) fiyat.push(`tek seferlik ~${(est.oneTimeMin + ekBolgeTutar).toLocaleString('tr-TR')}–${(est.oneTimeMax + ekBolgeTutar).toLocaleString('tr-TR')}₺`)
+      if (services.includes('SEO')) fiyat.push(`${bolgeSayisi} bölge`)
       const uc = seoTakipAnahtari && pricing[seoTakipAnahtari][businessSize].unit === '3 ayda bir' ? pricing[seoTakipAnahtari][businessSize] : null
       if (uc) fiyat.push(`3 ayda bir ~${uc.min.toLocaleString('tr-TR')}₺`)
     }
@@ -510,6 +516,18 @@ export default function TeklifAlCalculator() {
                       </button>
                     ))}
                   </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className="text-zinc-400 text-xs">Kaç bölgede (ilçe, semt, sanayi bölgesi) görünmek istiyorsunuz?</span>
+                    <select
+                      value={bolgeSayisi}
+                      onChange={(e) => setBolgeSayisi(Number(e.target.value))}
+                      className="bg-[#111827] border border-white/[0.1] rounded-lg px-2 py-1 text-xs text-white"
+                    >
+                      {[DAHIL_BOLGE, 6, 8, 10, 15, 20].map((n) => (
+                        <option key={n} value={n}>{n === DAHIL_BOLGE ? `1–${DAHIL_BOLGE} (kuruluma dahil)` : `${n} bölge`}</option>
+                      ))}
+                    </select>
+                  </div>
                   {seoTakip !== 'yok' && (
                     <label className="mt-3 flex items-start gap-2.5 cursor-pointer">
                       <input
@@ -619,7 +637,8 @@ export default function TeklifAlCalculator() {
 
                   {/* Tahmini fiyat aralığı — src/lib/pricing.ts'teki güncel fiyatlarımızdan hesaplanır */}
                   {isDone && businessSize && (() => {
-                    const est = estimateQuote(effectiveServices, businessSize)
+                    const est0 = estimateQuote(effectiveServices, businessSize)
+                    const est = { ...est0, oneTimeMin: est0.oneTimeMin + ekBolgeTutar, oneTimeMax: est0.oneTimeMax + ekBolgeTutar }
                     const hasAny = est.monthlyMin > 0 || est.oneTimeMin > 0
                     if (!hasAny) return null
                     const fmt = (n: number) => n.toLocaleString('tr-TR')
@@ -675,6 +694,9 @@ export default function TeklifAlCalculator() {
                                       {serviceLabels[s] ?? s}: {fmt(range.min)}{range.max !== range.min ? `–${fmt(range.max)}` : ''}₺
                                     </li>
                                   ))}
+                                  {ekBolge > 0 && (
+                                    <li className="text-zinc-500 text-xs">Ek bölgeler ({ekBolge} × {fmt(EK_BOLGE_UCRETI)}₺): {fmt(ekBolgeTutar)}₺</li>
+                                  )}
                                 </ul>
                               )}
                             </div>
@@ -733,7 +755,7 @@ export default function TeklifAlCalculator() {
                                 <div key={s}>
                                   <p className="text-white text-xs font-semibold mb-1.5">{serviceLabels[s] ?? s}</p>
                                   {s === 'SEO Kurulum' && (
-                                    <p className="text-blue-300/90 text-xs mb-1.5 leading-relaxed">Bölgeyle yapılan aramalar (ör. “Ostim asma kat”) için 4 bölgeye kadar sayfa dahil; daha fazla bölge için bölge başına {fmt(EK_BOLGE_UCRETI)}₺.</p>
+                                    <p className="text-blue-300/90 text-xs mb-1.5 leading-relaxed">Bölgeyle yapılan aramalar (ör. “Ostim asma kat”) için {DAHIL_BOLGE} bölgeye kadar, her bölgede 3 ana hizmet sayfası dahil. Ek bölge: bölge başına {fmt(EK_BOLGE_UCRETI)}₺; bir bölgede ek hizmet sayfası: {fmt(EK_HIZMET_SAYFASI)}₺. 20'den fazla bölge için özel teklif.</p>
                                   )}
                                   {(s === 'Google Ads Kurulum' || s === 'Meta Ads Kurulum') && (
                                     <p className="text-amber-400/80 text-xs mb-1.5">Tek seferlik — ilk ay için ayrıca yönetim ücreti alınmaz, yönetim ücreti 2. aydan başlar.</p>
