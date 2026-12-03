@@ -15,6 +15,17 @@ export type Reel = {
 }
 
 export const REELS: Reel[] = [
+  // Paket 3 (25 Aralık 2026 – 4 Ocak 2027; yeni açılış + Google sesi)
+  { slug: 'guzellik-instagram-iletisim', baslik: 'Müşteri profilinizden sizi tek dokunuşla arayabiliyor mu?', yayin: '2027-01-04T21:00:00+03:00', eslesme: 'tek dokunuşla arayabiliyor', konular: ['guzellik', 'sosyal'] },
+  { slug: 'emlak-whatsapp-baglanti', baslik: 'İlanınıza bakan alıcı tek dokunuşla yazabiliyor mu?', yayin: '2027-01-01T21:00:00+03:00', eslesme: 'tek dokunuşla yazabiliyor', konular: ['emlak', 'sosyal'] },
+  { slug: 'trafik-edinme', baslik: 'Sitenize gelenler Google’dan mı, Instagram’dan mı?', yayin: '2027-01-01T19:00:00+03:00', eslesme: 'sitenize gelenler', konular: ['web', 'seo'] },
+  { slug: 'instagram-guvenlik', baslik: 'İşletme hesabınız bir mesajla çalınabilir mi?', yayin: '2026-12-31T19:00:00+03:00', eslesme: 'bir mesajla çalınabilir', konular: ['sosyal'] },
+  { slug: 'dis-beyazlatma-oneri', baslik: 'Hastanız diş beyazlatma için Google’a ne soruyor?', yayin: '2026-12-30T21:00:00+03:00', eslesme: 'diş beyazlatma için', konular: ['dis', 'seo'] },
+  { slug: 'site-haritasi', baslik: 'Google yeni sayfanızı nasıl buluyor?', yayin: '2026-12-30T19:00:00+03:00', eslesme: 'yeni sayfanızı', konular: ['seo', 'web'] },
+  { slug: 'guzellik-yorum-qr', baslik: 'Müşteriniz salondan çıkmadan yorum bırakabiliyor mu?', yayin: '2026-12-28T21:00:00+03:00', eslesme: 'salondan çıkmadan', konular: ['guzellik', 'harita'] },
+  { slug: 'ads-zaman-planlama', baslik: 'Reklamınız gece 3’te de mi yayında?', yayin: '2026-12-27T19:00:00+03:00', eslesme: 'gece 3te', konular: ['google-ads'] },
+  { slug: 'sac-ekimi-dil', baslik: 'Yabancı hasta sitenizi kendi dilinde bulabiliyor mu?', yayin: '2026-12-25T21:00:00+03:00', eslesme: 'kendi dilinde', konular: ['sac-ekimi', 'web'] },
+  { slug: 'isletme-hizmetler', baslik: 'Google profilinizde ne sattığınız yazıyor mu?', yayin: '2026-12-25T19:00:00+03:00', eslesme: 'ne sattığınız', konular: ['harita'] },
   { slug: 'yilbasi-ozel-saatler', baslik: 'Yılbaşında kapalıysanız Google bunu biliyor mu?', yayin: '2026-12-28T19:00:00+03:00', eslesme: 'yılbaşında kapalıysanız', konular: ['harita'] },
   { slug: 'ads-konum', baslik: 'Reklamınız başka şehirdekilere de mi gösteriliyor?', yayin: '2026-12-24T19:00:00+03:00', eslesme: 'başka şehirdekilere', konular: ['google-ads'] },
   { slug: 'dis-implant-oneri', baslik: 'Hastanız implant için Google’a ne soruyor?', yayin: '2026-12-23T21:00:00+03:00', eslesme: 'implant için', konular: ['dis', 'seo'] },
