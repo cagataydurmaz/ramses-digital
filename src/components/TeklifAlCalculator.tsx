@@ -27,7 +27,7 @@ import {
   Megaphone,
 } from 'lucide-react'
 import CalendlyButton from '@/components/CalendlyButton'
-import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, type BusinessSize } from '@/lib/pricing'
+import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, type BusinessSize } from '@/lib/pricing'
 import { waMesaj, waLink } from '@/lib/whatsapp'
 
 const WHATSAPP_NUMBER = '905355601936'
@@ -46,7 +46,7 @@ const businessSizes: { id: BusinessSize; icon: typeof Store; desc: string }[] = 
 ]
 
 const serviceOptions = [
-  { id: 'SEO', label: 'SEO, AEO & GEO', icon: Search },
+  { id: 'SEO', label: 'SEO ve Harita Görünürlüğü', icon: Search },
   { id: 'Google Ads', label: 'Google Ads', icon: TrendingUp },
   { id: 'Meta Ads', label: 'Instagram & Facebook Reklamları', icon: Megaphone },
   { id: 'Sosyal Medya', label: 'Sosyal Medya Yönetimi', icon: Share2 },
@@ -55,12 +55,15 @@ const serviceOptions = [
   { id: 'Danışmanlık', label: 'Veri & Danışmanlık', icon: BarChart3 },
 ]
 
-// Rapor başlığında "seçilen hizmetler" satırı için — displayServices bazen
-// serviceOptions'ta olmayan 'SEO Başlangıç Paketi' anahtarını taşıyabilir.
+// Rapor başlığı, fiyat kalemleri ve WhatsApp özeti için okunur adlar. SEO seçimi
+// kurulum + seçilen takip anahtarlarına açılır (bkz. effectiveServices).
 const serviceLabels: Record<string, string> = {
 ...Object.fromEntries(serviceOptions.map((s) => [s.id, s.label])),
-  'SEO Başlangıç Paketi': 'SEO Başlangıç Paketi (Tek Seferlik)',
-  'SEO Kurulum': 'SEO Kurulum (Tek Seferlik)',
+  'SEO Kurulum': 'SEO ve Harita Görünürlüğü Kurulumu (Tek Seferlik)',
+  'SEO': 'SEO Takip (Her Ay)',
+  'SEO 3 Ay': 'SEO Takip (3 Ayda Bir)',
+  'SEO + Site Bakım': 'SEO + Site Bakım (Her Ay)',
+  'SEO + Site Bakım 3 Ay': 'SEO + Site Bakım (3 Ayda Bir)',
   'Google Ads Kurulum': 'Google Ads Kurulum (Tek Seferlik)',
   'Meta Ads Kurulum': 'Instagram & Facebook Reklam Kurulumu (Tek Seferlik)',
 }
@@ -69,15 +72,17 @@ const serviceLabels: Record<string, string> = {
 // 'Google Ads Kurulum' effectiveServices'e otomatik eklenir (bkz. yukarısı), bu yüzden
 // "Kampanya kurulumu" artık aylık 'Google Ads' kapsamında değil, ayrı tek seferlik kalemde.
 const serviceIncludes: Record<string, string[]> = {
-  'SEO': ['Teknik SEO denetimi', 'Anahtar kelime stratejisi', 'Aylık içerik üretimi', 'Backlink çalışması', 'Aylık rapor'],
-  'SEO Başlangıç Paketi': ['Teknik SEO denetimi', 'Anahtar kelime stratejisi', 'On-page kurulum', 'Schema markup kurulumu'],
-  'SEO Kurulum': ['Teknik SEO denetimi ve ilk düzeltmeler', 'Anahtar kelime ve rakip analizi', 'Search Console ve Analytics kurulumu'],
+  'SEO Kurulum': ['Google Haritalar profili: kategori, hizmetler, fotoğraf ve yorum toplama düzeni', 'Apple, Yandex ve Bing haritalarında profil', 'Teknik SEO ve anahtar kelime / rakip analizi', 'ChatGPT, Gemini gibi yapay zekâ araçları için firma bilgisi', 'Ölçüm: Analytics ve Search Console (size de erişim)'],
+  'SEO': ['Google, Apple, Yandex ve Bing’de sıra ve profil kontrolü', 'Rakip takibi ve gerekli düzeltmeler', 'Haritalarda paylaşım ve yorumlara yanıt', 'Her ay yeni içerik veya sayfa iyileştirmesi', 'Aylık rapor ve danışmanlık görüşmesi'],
+  'SEO 3 Ay': ['Tüm haritalarda sıra ve profil kontrolü', 'Rakip karşılaştırması', 'Gerekli düzeltmeler ve güncellemeler', 'Rapor ve danışmanlık görüşmesi'],
+  'SEO + Site Bakım': ['SEO Takip’teki her şey', 'Yeni proje, fotoğraf ve içeriklerin siteye eklenmesi', 'Güvenlik, hız ve yedek kontrolü', 'Alan adı ve SSL takibi'],
+  'SEO + Site Bakım 3 Ay': ['SEO Takip’teki her şey (3 ayda bir)', 'Biriken içerik ve fotoğrafların siteye eklenmesi', 'Güvenlik, hız ve yedek kontrolü', 'Alan adı ve SSL takibi'],
   'Google Ads': ['Haftalık optimizasyon', 'Negatif kelime ve teklif yönetimi', 'Aylık performans raporu'],
   'Google Ads Kurulum': ['Hesap yapısı kurulumu', 'Dönüşüm izleme (conversion tracking)', 'İlk kampanya kurulumu'],
   'Meta Ads': ['Kitle ve bütçe yönetimi', 'Reklam görselleri ve metinleri', 'Test ve optimizasyon', 'Aylık performans raporu'],
   'Meta Ads Kurulum': ['Reklam hesabı ve işletme portföyü düzenlemesi', 'Pixel ve dönüşüm ölçümü', 'İlk kampanyaların kurulumu'],
   'Sosyal Medya': ['Hesap yönetimi ve paylaşım', 'Post, story ve reels üretimi', 'İçerik takvimi', 'Yorum ve mesaj takibi'],
-  'Web Tasarım': ['UI/UX tasarım', 'Geliştirme & yayına alma', 'Mobil uyumluluk & hız optimizasyonu'],
+  'Web Tasarım': ['Yeni site ya da mevcut sitenin düzenlenmesi', 'Her hizmet için ayrı sayfa', 'Ara, WhatsApp ve teklif bölümü', 'Mobil uyum ve hız optimizasyonu'],
 }
 
 function applyInline(text: string): string {
@@ -206,8 +211,10 @@ export default function TeklifAlCalculator() {
   const [businessType, setBusinessType] = useState('')
   const [businessSize, setBusinessSize] = useState<BusinessSize | ''>('')
   const [services, setServices] = useState<string[]>([])
-  // SEO seçildiğinde: aylık (sürekli yönetim) mı, tek seferlik (sadece kurulum) mi?
-  const [seoBillingMode, setSeoBillingMode] = useState<'aylik' | 'tek'>('aylik')
+  // SEO seçildiğinde kurulum her zaman bir kerelik; sonrasında takip: her ay / 3 ayda bir / şimdilik yok.
+  const [seoTakip, setSeoTakip] = useState<'aylik' | 'uc' | 'yok'>('aylik')
+  // Takibe site bakımı da eklensin mi (içerik ekleme, güvenlik, yedek)?
+  const [siteBakim, setSiteBakim] = useState(false)
   const [websiteUrl, setWebsiteUrl] = useState('')
   const [result, setResult] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -224,10 +231,12 @@ export default function TeklifAlCalculator() {
         setBusinessType(k.businessType || '')
         setBusinessSize(k.businessSize || '')
         setServices(Array.isArray(k.services) ? k.services : [])
-        setSeoBillingMode(k.seoBillingMode === 'tek' ? 'tek' : 'aylik')
+        const takip = k.seoTakip === 'uc' || k.seoTakip === 'yok' ? k.seoTakip : 'aylik'
+        setSeoTakip(takip)
+        setSiteBakim(k.siteBakim === true)
         setStep(k.step)
         // Geri yüklenen kayıt yeniden yazılmasın: tarih yalnızca ziyaretçi bir şey değiştirince yenilenir.
-        sonKayit.current = JSON.stringify({ step: k.step, businessType: k.businessType || '', businessSize: k.businessSize || '', services: Array.isArray(k.services) ? k.services : [], seoBillingMode: k.seoBillingMode === 'tek' ? 'tek' : 'aylik' })
+        sonKayit.current = JSON.stringify({ step: k.step, businessType: k.businessType || '', businessSize: k.businessSize || '', services: Array.isArray(k.services) ? k.services : [], seoTakip: takip, siteBakim: k.siteBakim === true })
       }
     } catch {}
     yuklendi.current = true
@@ -242,12 +251,12 @@ export default function TeklifAlCalculator() {
         return
       }
       if (bos) return
-      const kayit = JSON.stringify({ step, businessType, businessSize, services, seoBillingMode })
+      const kayit = JSON.stringify({ step, businessType, businessSize, services, seoTakip, siteBakim })
       if (kayit === sonKayit.current) return
       sonKayit.current = kayit
-      localStorage.setItem('teklif-yarim', JSON.stringify({ ts: Date.now(), step, businessType, businessSize, services, seoBillingMode }))
+      localStorage.setItem('teklif-yarim', JSON.stringify({ ts: Date.now(), step, businessType, businessSize, services, seoTakip, siteBakim }))
     } catch {}
-  }, [step, businessType, businessSize, services, seoBillingMode])
+  }, [step, businessType, businessSize, services, seoTakip, siteBakim])
 
   const toggleService = (id: string) => {
     setServices((prev) =>
@@ -255,25 +264,19 @@ export default function TeklifAlCalculator() {
     )
   }
 
-  // Kullanıcının GÖRDÜĞÜ/seçtiği hizmet listesi — SEO ödeme modu değişse bile
-  // hâlâ tek bir "SEO" seçimidir, kullanıcıya ayrıca "kurulum" diye bir şey
-  // seçtirmedik. Rapor başlığı, WhatsApp özeti ve AI'ya gönderilen liste bunu kullanır.
-  const displayServices = services.map((s) =>
-    s === 'SEO' && seoBillingMode === 'tek' ? 'SEO Başlangıç Paketi' : s
-  )
-
-  // Fiyatlandırma/kapsam için gerçek pricing.ts anahtarları — displayServices'in
-  // üzerine, Google Ads seçiliyse aylık yönetimin YANINA otomatik olarak tek
-  // seferlik kurulum bedeli de eklenir (estimateQuote ve "Bu Ücrete Dahil
-  // Olanlar" bunu kullanır; kullanıcıya ayrı bir seçenek olarak sunulmaz).
-  // Aylık SEO'ya da taahhütsüz başlangıç için tek seferlik 'SEO Kurulum' eklenir (30 Kasım 2026);
-  // web sitesiyle birlikteyse eklenmez (teknik SEO altyapısı tasarıma dahil).
-  const effectiveServices = displayServices.flatMap((s) =>
+  // Fiyatlandırma için gerçek pricing.ts anahtarları (3 Aralık 2026 modeli):
+  // SEO → bir kerelik 'SEO Kurulum' + seçilen takip; Google/Meta reklamı → aylık yönetim + tek seferlik kurulum.
+  const seoTakipAnahtari = seoTakip === 'yok' ? null
+    : seoTakip === 'aylik' ? (siteBakim ? 'SEO + Site Bakım' : 'SEO')
+    : (siteBakim ? 'SEO + Site Bakım 3 Ay' : 'SEO 3 Ay')
+  const effectiveServices = services.flatMap((s) =>
     s === 'Google Ads' ? ['Google Ads', 'Google Ads Kurulum']
       : s === 'Meta Ads' ? ['Meta Ads', 'Meta Ads Kurulum']
-      : s === 'SEO' && !displayServices.includes('Web Tasarım') ? ['SEO', 'SEO Kurulum']
+      : s === 'SEO' ? (seoTakipAnahtari ? ['SEO Kurulum', seoTakipAnahtari] : ['SEO Kurulum'])
       : [s]
   )
+  // Kullanıcıya/AI'ya/WhatsApp'a giden okunur liste (reklam kurulumları ayrıca yazılmaz).
+  const displayServices = effectiveServices.filter((s) => s !== 'Google Ads Kurulum' && s !== 'Meta Ads Kurulum')
 
   const handleSubmit = async () => {
     if (!businessType || !businessSize || services.length === 0) return
@@ -286,7 +289,7 @@ export default function TeklifAlCalculator() {
       const response = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ businessType, businessSize: businessSizeLabels[businessSize], services: displayServices, websiteUrl }),
+        body: JSON.stringify({ businessType, businessSize: businessSizeLabels[businessSize], services: displayServices.map((s) => serviceLabels[s] ?? s), websiteUrl }),
       })
 
       if (!response.body) throw new Error('No body')
@@ -314,7 +317,8 @@ export default function TeklifAlCalculator() {
     setBusinessType('')
     setBusinessSize('')
     setServices([])
-    setSeoBillingMode('aylik')
+    setSeoTakip('aylik')
+    setSiteBakim(false)
     setWebsiteUrl('')
     setResult('')
     setIsDone(false)
@@ -334,11 +338,13 @@ export default function TeklifAlCalculator() {
       const est = estimateQuote(effectiveServices, businessSize)
       if (est.monthlyMax > 0) fiyat.push(`aylık ~${est.monthlyMin.toLocaleString('tr-TR')}–${est.monthlyMax.toLocaleString('tr-TR')}₺`)
       if (est.oneTimeMax > 0) fiyat.push(`tek seferlik ~${est.oneTimeMin.toLocaleString('tr-TR')}–${est.oneTimeMax.toLocaleString('tr-TR')}₺`)
+      const uc = seoTakipAnahtari && pricing[seoTakipAnahtari][businessSize].unit === '3 ayda bir' ? pricing[seoTakipAnahtari][businessSize] : null
+      if (uc) fiyat.push(`3 ayda bir ~${uc.min.toLocaleString('tr-TR')}₺`)
     }
     return waLink(
       waMesaj('teklif hesaplayıcınızı kullandım, detayları konuşmak istiyorum:', [
         `İşletme: ${businessTypeLabel}${sizeLabel ? ` (${sizeLabel})` : ''}`,
-        `Hizmetler: ${displayServices.join(', ')}`,
+        `Hizmetler: ${displayServices.map((s) => serviceLabels[s] ?? s).join(', ')}`,
         websiteUrl && `Web sitem: ${websiteUrl}`,
         fiyat.length > 0 && `Tahmin: ${fiyat.join(', ')}`,
       ]),
@@ -481,42 +487,42 @@ export default function TeklifAlCalculator() {
                 })}
               </div>
 
-              {/* SEO seçildiyse: aylık yönetim mi, tek seferlik kurulum mu? */}
+              {/* SEO seçildiyse: kurulum bir kerelik; sonrasında takip sıklığı */}
               {services.includes('SEO') && (
                 <div className="mt-4 p-3 sm:p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
-                  <p className="text-zinc-300 text-xs font-medium mb-3">SEO, AEO & GEO için ödeme şekli</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
-                      onClick={() => setSeoBillingMode('aylik')}
-                      className={`p-3 rounded-lg border text-left transition-all ${
-                        seoBillingMode === 'aylik'
-                          ? 'border-blue-500/60 bg-blue-500/10'
-                          : 'border-white/[0.06] bg-transparent hover:border-white/20'
-                      }`}
-                    >
-                      <p className={`text-xs font-semibold mb-1 ${seoBillingMode === 'aylik' ? 'text-white' : 'text-zinc-400'}`}>
-                        Aylık Yönetim <span className="text-blue-400 font-normal">(Önerilen)</span>
-                      </p>
-                      <p className="text-zinc-500 text-xs leading-relaxed">
-                        Sürekli içerik, teknik takip ve sıralama yönetimi — sonuçlar zamanla artar.
-                      </p>
-                    </button>
-                    <button
-                      onClick={() => setSeoBillingMode('tek')}
-                      className={`p-3 rounded-lg border text-left transition-all ${
-                        seoBillingMode === 'tek'
-                          ? 'border-blue-500/60 bg-blue-500/10'
-                          : 'border-white/[0.06] bg-transparent hover:border-white/20'
-                      }`}
-                    >
-                      <p className={`text-xs font-semibold mb-1 ${seoBillingMode === 'tek' ? 'text-white' : 'text-zinc-400'}`}>
-                        Tek Seferlik Başlangıç Paketi
-                      </p>
-                      <p className="text-zinc-500 text-xs leading-relaxed">
-                        Denetim + kurulum, bir kerelik. Devam eden aylık takip dahil değil.
-                      </p>
-                    </button>
+                  <p className="text-zinc-300 text-xs font-medium mb-1">SEO ve harita görünürlüğü: önce bir kerelik kurulum yapılır.</p>
+                  <p className="text-zinc-500 text-xs mb-3">Kurulumdan sonra takip ister misiniz?</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {([
+                      { id: 'aylik', ad: 'Her ay', alt: 'Önerilen: sıranız düşmeden önlem alınır' },
+                      { id: 'uc', ad: '3 ayda bir', alt: 'Düzenli kontrol, daha düşük maliyet' },
+                      { id: 'yok', ad: 'Şimdilik yok', alt: 'Yalnızca kurulum' },
+                    ] as const).map((o) => (
+                      <button
+                        key={o.id}
+                        onClick={() => setSeoTakip(o.id)}
+                        className={`p-3 rounded-lg border text-left transition-all ${
+                          seoTakip === o.id ? 'border-blue-500/60 bg-blue-500/10' : 'border-white/[0.06] bg-transparent hover:border-white/20'
+                        }`}
+                      >
+                        <p className={`text-xs font-semibold mb-1 ${seoTakip === o.id ? 'text-white' : 'text-zinc-400'}`}>{o.ad}</p>
+                        <p className="text-zinc-500 text-xs leading-relaxed">{o.alt}</p>
+                      </button>
+                    ))}
                   </div>
+                  {seoTakip !== 'yok' && (
+                    <label className="mt-3 flex items-start gap-2.5 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={siteBakim}
+                        onChange={(e) => setSiteBakim(e.target.checked)}
+                        className="mt-0.5 accent-blue-500"
+                      />
+                      <span className="text-zinc-400 text-xs leading-relaxed">
+                        <span className="text-zinc-200 font-medium">Site bakımı da dahil olsun</span> (yeni proje ve içerik ekleme, güvenlik, hız ve yedek kontrolü)
+                      </span>
+                    </label>
+                  )}
                 </div>
               )}
             </div>
@@ -611,7 +617,7 @@ export default function TeklifAlCalculator() {
                     dangerouslySetInnerHTML={{ __html: renderMarkdown(result) }}
                   />
 
-                  {/* Tahmini fiyat aralığı — PDF'teki güncel piyasa fiyatlarından hesaplanır */}
+                  {/* Tahmini fiyat aralığı — src/lib/pricing.ts'teki güncel fiyatlarımızdan hesaplanır */}
                   {isDone && businessSize && (() => {
                     const est = estimateQuote(effectiveServices, businessSize)
                     const hasAny = est.monthlyMin > 0 || est.oneTimeMin > 0
@@ -631,14 +637,14 @@ export default function TeklifAlCalculator() {
                           {est.monthlyMax > 0 && (
                             <div>
                               <p className="text-2xl font-bold text-white">
-                                {fmt(est.monthlyMin)}–{fmt(est.monthlyMax)}₺
+                                {fmt(est.monthlyMin)}{est.monthlyMax !== est.monthlyMin ? `–${fmt(est.monthlyMax)}` : ''}₺
                                 <span className="text-sm font-normal text-zinc-500 ml-1">/ay</span>
                               </p>
                               {monthlyItems.length > 0 && (
                                 <ul className="mt-1.5 space-y-0.5">
                                   {monthlyItems.map(({ s, range }) => (
                                     <li key={s} className="text-zinc-500 text-xs">
-                                      {serviceLabels[s] ?? s}: {fmt(range.min)}–{fmt(range.max)}₺/ay
+                                      {serviceLabels[s] ?? s}: {fmt(range.min)}{range.max !== range.min ? `–${fmt(range.max)}` : ''}₺/ay
                                     </li>
                                   ))}
                                 </ul>
@@ -659,14 +665,14 @@ export default function TeklifAlCalculator() {
                           {est.oneTimeMax > 0 && (
                             <div>
                               <p className="text-2xl font-bold text-white">
-                                {fmt(est.oneTimeMin)}–{fmt(est.oneTimeMax)}₺
+                                {fmt(est.oneTimeMin)}{est.oneTimeMax !== est.oneTimeMin ? `–${fmt(est.oneTimeMax)}` : ''}₺
                                 <span className="text-sm font-normal text-zinc-500 ml-1">tek seferlik</span>
                               </p>
                               {oneTimeItems.length > 0 && (
                                 <ul className="mt-1.5 space-y-0.5">
                                   {oneTimeItems.map(({ s, range }) => (
                                     <li key={s} className="text-zinc-500 text-xs">
-                                      {serviceLabels[s] ?? s}: {fmt(range.min)}–{fmt(range.max)}₺
+                                      {serviceLabels[s] ?? s}: {fmt(range.min)}{range.max !== range.min ? `–${fmt(range.max)}` : ''}₺
                                     </li>
                                   ))}
                                 </ul>
@@ -674,10 +680,15 @@ export default function TeklifAlCalculator() {
                             </div>
                           )}
                         </div>
-                        {/* İsteğe bağlı 3 ayda bir bakım — toplamlara eklenmez (30 Kasım 2026) */}
-                        {displayServices.some((s) => s === 'SEO' || s === 'SEO Başlangıç Paketi' || s === 'Web Tasarım') && (
+                        {/* 3 ayda bir takip toplamlara eklenmez, ayrı satırda gösterilir */}
+                        {seoTakipAnahtari && pricing[seoTakipAnahtari][businessSize].unit === '3 ayda bir' && (
+                          <p className="text-zinc-300 text-sm mt-4">
+                            <span className="text-white font-semibold">{serviceLabels[seoTakipAnahtari]}:</span> {fmt(pricing[seoTakipAnahtari][businessSize].min)}₺ / kontrol
+                          </p>
+                        )}
+                        {services.includes('SEO') && seoTakip === 'yok' && (
                           <p className="text-zinc-400 text-xs mt-4 leading-relaxed">
-                            <span className="text-white font-semibold">İsteğe bağlı bakım (3 ayda bir):</span> {fmt(pricing['SEO Bakım'][businessSize].min)}₺ / bakım — teknik kontrol, güncelleme ve kısa rapor. Aylık çalışmayı bıraksanız da sitenizin geride kalmaması için önerilir.
+                            <span className="text-white font-semibold">Kurulumdan sonra takip önerilir:</span> her ay {fmt(pricing['SEO'][businessSize].min)}{pricing['SEO'][businessSize].max !== pricing['SEO'][businessSize].min ? `–${fmt(pricing['SEO'][businessSize].max)}` : ''}₺ ya da 3 ayda bir {fmt(pricing['SEO 3 Ay'][businessSize].min)}₺. Google ve rakipler sürekli değişir; takip, kurulumla kazanılan görünürlüğü korur.
                           </p>
                         )}
                         {est.unpriced.length > 0 && (
@@ -688,7 +699,7 @@ export default function TeklifAlCalculator() {
 
                         {/* Kampanyalar — seçilen hizmetlere göre */}
                         {(() => {
-                          const kl = kampanyalar(effectiveServices, businessSize)
+                          const kl = kampanyalar(effectiveServices, businessSize).slice(0, 4)
                           if (!kl.length) return null
                           return (
                             <div className="mt-5 pt-5 border-t border-white/[0.08]">
@@ -702,7 +713,7 @@ export default function TeklifAlCalculator() {
                                     <p className="text-zinc-400 text-xs leading-relaxed">{k.detay}</p>
                                     {k.indirimli && (
                                       <p className="text-emerald-300 text-xs font-semibold mt-2">
-                                        İndirimli: {fmt(k.indirimli.min)}–{fmt(k.indirimli.max)}₺{k.indirimli.birim}
+                                        {k.baslik.startsWith('Site + SEO') ? 'Paket fiyatı' : 'İndirimli'}: {fmt(k.indirimli.min)}{k.indirimli.max !== k.indirimli.min ? `–${fmt(k.indirimli.max)}` : ''}₺{k.indirimli.birim}
                                       </p>
                                     )}
                                   </div>
@@ -721,20 +732,8 @@ export default function TeklifAlCalculator() {
                               {effectiveServices.filter((s) => serviceIncludes[s]).map((s) => (
                                 <div key={s}>
                                   <p className="text-white text-xs font-semibold mb-1.5">{serviceLabels[s] ?? s}</p>
-                                  {s === 'SEO Başlangıç Paketi' && (
-                                    <div className="flex items-start gap-1.5 bg-amber-400/10 border border-amber-400/25 rounded-lg px-2.5 py-2 mb-2">
-                                      <AlertTriangle size={12} className="text-amber-400 mt-0.5 shrink-0" />
-                                      <p className="text-amber-300 text-xs font-medium leading-relaxed">Devam eden aylık takip dahil değil — sadece kurulum. <strong className="text-amber-200">Bu fiyat tek bir site içindir</strong> — her ilçe/şehir için ayrı sayfa (pSEO) gibi geniş kapsamlı talepler fiyatı artırır, ayrı teklif gerekir.</p>
-                                    </div>
-                                  )}
-                                  {s === 'SEO' && (
-                                    <div className="flex items-start gap-1.5 bg-amber-400/10 border border-amber-400/25 rounded-lg px-2.5 py-2 mb-2">
-                                      <AlertTriangle size={12} className="text-amber-400 mt-0.5 shrink-0" />
-                                      <p className="text-amber-300 text-xs font-medium leading-relaxed"><strong className="text-amber-200">Bu fiyat tek bir site içindir</strong> — her ilçe/şehir için ayrı sayfa (pSEO) gibi geniş kapsamlı talepler fiyatı artırır, ayrı teklif gerekir.</p>
-                                    </div>
-                                  )}
                                   {s === 'SEO Kurulum' && (
-                                    <p className="text-amber-400/80 text-xs mb-1.5">Tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz.</p>
+                                    <p className="text-blue-300/90 text-xs mb-1.5 leading-relaxed">Bölgeyle yapılan aramalar (ör. “Ostim asma kat”) için 4 bölgeye kadar sayfa dahil; daha fazla bölge için bölge başına {fmt(EK_BOLGE_UCRETI)}₺.</p>
                                   )}
                                   {(s === 'Google Ads Kurulum' || s === 'Meta Ads Kurulum') && (
                                     <p className="text-amber-400/80 text-xs mb-1.5">Tek seferlik — ilk ay için ayrıca yönetim ücreti alınmaz, yönetim ücreti 2. aydan başlar.</p>
@@ -754,7 +753,7 @@ export default function TeklifAlCalculator() {
                         )}
 
                         <p className="text-zinc-500 text-xs mt-4">
-                          Bunlar güncel piyasa ortalamasıdır, kesin fiyat değildir — size özel net teklif için görüşelim.
+                          Bunlar tahmini fiyatlarımızdır, kesin teklif değildir — size özel net teklif için görüşelim.
                         </p>
                       </div>
                     )

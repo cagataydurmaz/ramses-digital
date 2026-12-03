@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
 
     const stream = client.messages.stream({
       model: 'claude-sonnet-4-6',
-      max_tokens: 400,
+      max_tokens: 800,
       messages: [
         {
           role: 'user',
@@ -45,6 +45,7 @@ Lütfen aşağıdaki formatta, KISA ve öz Türkçe bir öneri hazırla (toplam 
 [Tek cümlede en kritik aksiyon]
 
 ÖNEMLİ KURALLAR:
+- SEO seçildiyse önerinde Google Haritalar, Apple/Yandex/Bing haritaları ve yapay zekâ asistanlarında görünürlüğe de değin; teknik terim (pSEO, schema vb.) kullanma.
 - Yanıtta HİÇBİR ŞEKİLDE fiyat, tutar, TL, ₺ veya sayısal yüzde/oran verme.
 - Kesin fiyat ve paket detaylarının WhatsApp'ta netleştirileceğini son cümlede belirt.
 - Emoji kullanma. Samimi, profesyonel ol ama laf kalabalığı yapma — direkt ve kısa yaz. Türkçe yaz.`,

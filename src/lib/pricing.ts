@@ -13,10 +13,35 @@ export interface PriceRange {
 // E-posta ve Danışmanlık kapsamı projeye göre çok değiştiği için sabit aralığı yok —
 // bu ikisi seçilirse "özel teklif" notu gösterilir.
 export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
+  // ─── SEO ve Harita Görünürlüğü (3 Aralık 2026, kullanıcı onaylı yeni model) ───
+  // Önce bir kerelik KURULUM ('SEO Kurulum'), ardından isteğe bağlı TAKİP: her ay ('SEO') ya da
+  // 3 ayda bir ('SEO 3 Ay'). Site bakımı da istenirse 'SEO + Site Bakım' / 'SEO + Site Bakım 3 Ay'.
+  // Gerekçe (kullanıcı): "artık herkes site yapabiliyor, SEO'nun önemi arttı" — site ucuz, SEO değerli.
+  // Piyasa (3 Aralık 2026): İstanbul KOBİ aylık SEO 15–40 bin ₺/ay; bizimki bunun altında.
+  'SEO Kurulum': {
+    kucuk: { min: 30000, max: 30000, unit: 'tek seferlik', note: 'Google, Apple, Yandex ve Bing haritaları + teknik SEO + yapay zekâ + ölçüm; 4 bölgeye kadar bölgesel görünürlük dahil' },
+    orta: { min: 45000, max: 60000, unit: 'tek seferlik', note: 'Google, Apple, Yandex ve Bing haritaları + teknik SEO + yapay zekâ + ölçüm; 4 bölgeye kadar bölgesel görünürlük dahil' },
+    buyuk: { min: 70000, max: 100000, unit: 'tek seferlik', note: 'Google, Apple, Yandex ve Bing haritaları + teknik SEO + yapay zekâ + ölçüm; 4 bölgeye kadar bölgesel görünürlük dahil' },
+  },
   'SEO': {
-    kucuk: { min: 6000, max: 9000, unit: 'aylık' },
-    orta: { min: 15000, max: 25000, unit: 'aylık' },
-    buyuk: { min: 25000, max: 40000, unit: 'aylık' },
+    kucuk: { min: 10000, max: 10000, unit: 'aylık', note: 'kurulum sonrası aylık takip ve danışmanlık' },
+    orta: { min: 15000, max: 25000, unit: 'aylık', note: 'kurulum sonrası aylık takip ve danışmanlık' },
+    buyuk: { min: 25000, max: 40000, unit: 'aylık', note: 'kurulum sonrası aylık takip ve danışmanlık' },
+  },
+  'SEO 3 Ay': {
+    kucuk: { min: 15000, max: 15000, unit: '3 ayda bir', note: 'kurulum sonrası 3 ayda bir kontrol' },
+    orta: { min: 25000, max: 25000, unit: '3 ayda bir', note: 'kurulum sonrası 3 ayda bir kontrol' },
+    buyuk: { min: 40000, max: 40000, unit: '3 ayda bir', note: 'kurulum sonrası 3 ayda bir kontrol' },
+  },
+  'SEO + Site Bakım': {
+    kucuk: { min: 12500, max: 12500, unit: 'aylık', note: 'SEO takibi + site içerik, güvenlik ve yedek bakımı' },
+    orta: { min: 20000, max: 30000, unit: 'aylık', note: 'SEO takibi + site içerik, güvenlik ve yedek bakımı' },
+    buyuk: { min: 32000, max: 48000, unit: 'aylık', note: 'SEO takibi + site içerik, güvenlik ve yedek bakımı' },
+  },
+  'SEO + Site Bakım 3 Ay': {
+    kucuk: { min: 20000, max: 20000, unit: '3 ayda bir', note: 'SEO + site bakımı, 3 ayda bir' },
+    orta: { min: 32000, max: 32000, unit: '3 ayda bir', note: 'SEO + site bakımı, 3 ayda bir' },
+    buyuk: { min: 50000, max: 50000, unit: '3 ayda bir', note: 'SEO + site bakımı, 3 ayda bir' },
   },
   'Google Ads': {
     kucuk: { min: 3000, max: 5000, unit: 'aylık', note: '+ reklam bütçesinin %15\'i (yönetim ücreti)' },
@@ -55,37 +80,9 @@ export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
     buyuk: { min: 25000, max: 38000, unit: 'aylık', note: 'çoklu platform, video prodüksiyon desteği, yoğun içerik hacmi' },
   },
   'Web Tasarım': {
-    kucuk: { min: 15000, max: 40000, unit: 'tek seferlik' },
+    kucuk: { min: 15000, max: 25000, unit: 'tek seferlik', note: 'yeni site ya da mevcut sitenin düzenlenmesi' },
     orta: { min: 60000, max: 110000, unit: 'tek seferlik' },
     buyuk: { min: 130000, max: 250000, unit: 'tek seferlik' },
-  },
-  // Aylık SEO/AEO/GEO yönetiminin tek seferlik alternatifi — devam eden takip
-  // içermez, sadece denetim + kurulumdan oluşur. Bkz. estimateQuote çağrılarında
-  // 'SEO' ile birlikte DEĞİL, onun yerine seçilir (ikisi aynı anda toplanmaz).
-  // Bu fiyat TEK site içindir. Çoklu ilçe/şehir sayfası (pSEO) gibi geniş kapsamlı
-  // talepler işletme büyüklüğünden bağımsızdır (küçük bir işletme de 39 ilçe için
-  // sayfa isteyebilir) — bu yüzden aralığa dahil edilmiyor, ayrı özel teklif gerektiriyor.
-  // Taahhütsüz aylık SEO'nun ilk ay kurulum bedeli (kullanıcı onaylı, 30 Kasım 2026: "taahhüt yok" ama
-  // en yoğun emek olan ilk ay karşılıksız kalmasın). Aylık SEO seçilince hesaplayıcı otomatik ekler;
-  // web sitesiyle birlikte alınırsa eklenmez (teknik SEO altyapısı tasarıma dahil). 6 ay+ anlaşmada alınmaz.
-  // Tutar = SEO Başlangıç Paketi (aynı iş: denetim + kurulum + ilk düzeltmeler).
-  'SEO Kurulum': {
-    kucuk: { min: 7000, max: 12000, unit: 'tek seferlik', note: 'tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz' },
-    orta: { min: 20000, max: 35000, unit: 'tek seferlik', note: 'tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz' },
-    buyuk: { min: 35000, max: 55000, unit: 'tek seferlik', note: 'tek seferlik — taahhütsüz başlangıçta alınır; 6 ay veya daha uzun anlaşmada alınmaz' },
-  },
-  // İsteğe bağlı bakım: 3 ayda bir teknik kontrol + güncelleme + kısa rapor (kullanıcı onaylı, 30 Kasım 2026;
-  // küçük 7.500 müşteri tekliflerindeki rakam). Aylık SEO'yu bırakana ve web sitesi müşterisine önerilir.
-  // Toplamlara eklenmez; hesaplayıcı ayrı satırda gösterir.
-  'SEO Bakım': {
-    kucuk: { min: 7500, max: 7500, unit: '3 ayda bir', note: 'isteğe bağlı — teknik kontrol, güncelleme ve kısa rapor' },
-    orta: { min: 12500, max: 12500, unit: '3 ayda bir', note: 'isteğe bağlı — teknik kontrol, güncelleme ve kısa rapor' },
-    buyuk: { min: 20000, max: 20000, unit: '3 ayda bir', note: 'isteğe bağlı — teknik kontrol, güncelleme ve kısa rapor' },
-  },
-  'SEO Başlangıç Paketi': {
-    kucuk: { min: 7000, max: 12000, unit: 'tek seferlik', note: 'devam eden aylık takip dahil değil, tek site için — çoklu ilçe/pSEO talepleri kapsam dışı, özel teklif gerektirir' },
-    orta: { min: 20000, max: 35000, unit: 'tek seferlik', note: 'devam eden aylık takip dahil değil, tek site için — çoklu ilçe/pSEO talepleri kapsam dışı, özel teklif gerektirir' },
-    buyuk: { min: 35000, max: 55000, unit: 'tek seferlik', note: 'devam eden aylık takip dahil değil, tek site için — çoklu ilçe/pSEO talepleri kapsam dışı, özel teklif gerektirir' },
   },
 }
 
@@ -150,33 +147,39 @@ const yuvarla = (n: number) => Math.round(n / 100) * 100
 
 export const KAMPANYA_KURALI = 'İndirimler birleştirilmez; size en avantajlı olanı uygulanır. Taahhütlü kampanyalarda süre sözleşmeyle belirlenir.'
 
+// Site + SEO kurulumu birlikte alınınca tek tek toplamdan düşülen paket avantajı (3 Aralık 2026,
+// kullanıcı: "toplu alım müşteri için avantajlı olsun"; küçük işletmede 45.000 yerine 40.000 ₺).
+export const PAKET_AVANTAJI: Record<BusinessSize, number> = { kucuk: 5000, orta: 8000, buyuk: 12000 }
+// SEO kurulumunda 4 bölgeye kadar bölgesel görünürlük dahil; fazlası bölge başına.
+export const EK_BOLGE_UCRETI = 2700
+
+// Liste öncelik sırasıyla döner (hesaplayıcı ilk 4'ü gösterir). Başlıklarda ₺ yok:
+// KampanyaSeridi hizmet sayfalarında da kullanılır, sitede açık fiyat yazılmaz (indirimli tutar yalnız hesaplayıcıda).
 export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] {
   const liste: Kampanya[] = []
-  const seo = pricing['SEO'][size]
-  const ads = pricing['Google Ads'][size]
-  const aylikSeo = services.includes('SEO')
   const web = services.includes('Web Tasarım')
-  const tekSeferlik = web || services.includes('SEO Başlangıç Paketi')
-  if (services.includes('SEO Kurulum')) {
+  const seoKurulum = services.includes('SEO Kurulum')
+  const takipAnahtari = services.find((s) => s === 'SEO' || s === 'SEO + Site Bakım')
+  if (web && seoKurulum) {
+    const w = pricing['Web Tasarım'][size]
+    const k = pricing['SEO Kurulum'][size]
+    const d = PAKET_AVANTAJI[size]
     liste.push({
-      baslik: '6 ay veya daha uzun anlaşmada SEO kurulumu ücretsiz',
-      detay: 'Taahhüt yok; taahhütsüz başlarsanız ilk ay bir kerelik kurulum bedeli alınır. 6 ay veya daha uzun anlaşmada kurulum bedeli alınmaz.',
+      baslik: 'Site + SEO birlikte: paket fiyatı',
+      detay: 'Web sitesi ve SEO kurulumunu birlikte alırsanız tek tek fiyatlarının toplamı yerine paket fiyatı uygulanır.',
+      indirimli: { min: w.min + k.min - d, max: w.max + k.max - d, birim: ' tek seferlik' },
     })
   }
-  if (aylikSeo) {
+  if (takipAnahtari) {
+    const t = pricing[takipAnahtari][size]
     liste.push({
-      baslik: '12 ay taahhütle SEO’da %15 indirim',
-      detay: 'SEO kalıcı sonuç için zaman ister; 12 aylık taahhütte aylık ücrete %15 indirim uygulanır.',
-      indirimli: { min: yuvarla(seo.min * 0.85), max: yuvarla(seo.max * 0.85), birim: '/ay' },
-    })
-  }
-  if (aylikSeo && web) {
-    liste.push({
-      baslik: 'Web sitesi + aylık SEO: ilk ay SEO ücretsiz',
-      detay: 'Web sitesiyle birlikte 12 ay taahhütlü aylık SEO alırsanız SEO’nun ilk ayı bizden. Tek seferlik SEO paketinde geçerli değildir.',
+      baslik: '12 ay taahhütle SEO takibinde %15 indirim',
+      detay: 'Aylık SEO takibinde 12 aylık anlaşmaya %15 indirim uygulanır. Taahhüt zorunlu değildir.',
+      indirimli: { min: yuvarla(t.min * 0.85), max: yuvarla(t.max * 0.85), birim: '/ay' },
     })
   }
   if (services.includes('Google Ads')) {
+    const ads = pricing['Google Ads'][size]
     liste.push({
       baslik: '6 ay taahhütle Google Ads’te %10 indirim',
       detay: '6 ay veya daha uzun taahhütte sabit aylık yönetim ücretine %10 indirim uygulanır.',
@@ -191,30 +194,38 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
       indirimli: { min: yuvarla(meta.min * 0.9), max: yuvarla(meta.max * 0.9), birim: '/ay' },
     })
   }
-  if (web || aylikSeo) {
+  if (web || seoKurulum) {
     liste.push({
-      baslik: 'Google İşletme Profili kurulumu hediye',
-      detay: 'Web sitesi yaptırana veya 12 ay taahhütlü aylık SEO alana; haritada görünmeniz için profil kurulumu ve doğrulama desteği.',
+      baslik: 'Peşin ödemeye %5 indirim',
+      detay: 'Tek seferlik işlerde (web sitesi, SEO kurulumu) tutarın tamamını peşin ödemenize %5 indirim.',
     })
   }
   if (web) {
     liste.push({
       baslik: 'İlk yıl barındırma ücretsiz',
-      detay: 'İlk yıl barındırma (hosting) bizden; ayrıca 30 gün ücretsiz destek ve siteyi kendiniz güncelleyebilmeniz için 1 saatlik eğitim videosu.',
+      detay: 'Yeni sitede ilk yıl barındırma (hosting) bizden; ayrıca 30 gün ücretsiz destek ve siteyi kendiniz güncelleyebilmeniz için kısa bir eğitim videosu.',
     })
+  }
+  if (web && takipAnahtari) {
+    liste.push({
+      baslik: 'Web sitesi + aylık SEO: ilk ay takip ücretsiz',
+      detay: 'Web sitesiyle birlikte 12 ay taahhütlü aylık SEO takibi alırsanız takibin ilk ayı bizden.',
+    })
+  }
+  if (web && !seoKurulum) {
+    liste.push({
+      baslik: 'Google İşletme Profili kurulumu hediye',
+      detay: 'Web sitesi yaptırana haritada görünmesi için Google İşletme Profili kurulumu ve doğrulama desteği.',
+    })
+  }
+  if (web) {
     liste.push({
       baslik: 'İlk bakım hediye',
-      detay: 'Site yayına girdikten sonraki ilk 3 aylık bakım (teknik kontrol, güncelleme ve kısa rapor) bizden; sonraki bakımlar isteğe bağlıdır.',
+      detay: 'Site yayına girdikten sonraki ilk 3 aylık kontrol (teknik kontrol, güncelleme ve kısa rapor) bizden.',
     })
     liste.push({
       baslik: 'Eski siteden ücretsiz taşıma',
       detay: 'Mevcut siteniz varsa içerikleri ve Google’daki sıralamanızı koruyacak yönlendirmelerle yeni siteye ücretsiz taşıyoruz.',
-    })
-  }
-  if (tekSeferlik) {
-    liste.push({
-      baslik: 'Peşin ödemeye %5 indirim',
-      detay: 'Tek seferlik işlerde (web sitesi, SEO başlangıç paketi) tutarın tamamını peşin ödemenize %5 indirim.',
     })
   }
   liste.push({
