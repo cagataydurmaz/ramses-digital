@@ -81,8 +81,9 @@ export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
   },
   'Web Tasarım': {
     kucuk: { min: 15000, max: 25000, unit: 'tek seferlik', note: 'yeni site ya da mevcut sitenin düzenlenmesi' },
-    orta: { min: 60000, max: 110000, unit: 'tek seferlik' },
-    buyuk: { min: 130000, max: 250000, unit: 'tek seferlik' },
+    // 3 Aralık 2026 (kullanıcı onayı): piyasa (hizmet odaklı 30–65k, kurumsal 40–75k) ve "site ucuz, SEO değerli" mantığıyla düşürüldü.
+    orta: { min: 30000, max: 50000, unit: 'tek seferlik', note: 'yeni site ya da mevcut sitenin düzenlenmesi' },
+    buyuk: { min: 60000, max: 120000, unit: 'tek seferlik', note: 'yeni site ya da mevcut sitenin düzenlenmesi' },
   },
 }
 
