@@ -180,6 +180,24 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+              <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
+                <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
+                <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
+                <Image src="/ekip/hakan-ay-kare.webp" alt="Hakan Ay, Ramses Dijital kurumsal satış ve iş geliştirme uzmanı" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-white text-lg font-semibold">Hakan Ay</h3>
+                <p className="text-blue-400 text-sm font-medium mb-2">Kurumsal Satış ve İş Geliştirme Uzmanı</p>
+                <p className="text-zinc-400 text-sm leading-relaxed mb-3">
+                  Kurumsal müşterilerle iş birliklerini ve yeni iş fırsatlarını yürütür. Çevre Mühendisi; B2B
+                  satış, bayi yönetimi ve müşteri operasyonlarında deneyime sahiptir.
+                </p>
+                <a href="https://www.linkedin.com/in/hakan-ay/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-blue-400 transition-colors">
+                  <Linkedin size={14} aria-hidden="true" /> LinkedIn
+                </a>
+              </div>
+            </div>
+            <div className="md:col-span-2 bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
               <div className="shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full bg-blue-500/10 ring-1 ring-blue-500/30 flex items-center justify-center">
                 <Sparkles size={34} className="text-blue-400" aria-hidden="true" />
               </div>
@@ -338,6 +356,13 @@ export default function AboutPage() {
                   jobTitle: 'Proje ve Satış Yöneticisi',
                   image: 'https://ramsesdigital.com/ekip/batuhan-ozbalaban-kare.webp',
                   sameAs: ['https://www.linkedin.com/in/batuhan-%C3%B6zbalaban-694189209/'],
+                },
+                {
+                  '@type': 'Person',
+                  name: 'Hakan Ay',
+                  jobTitle: 'Kurumsal Satış ve İş Geliştirme Uzmanı',
+                  image: 'https://ramsesdigital.com/ekip/hakan-ay-kare.webp',
+                  sameAs: ['https://www.linkedin.com/in/hakan-ay/'],
                 },
               ],
             },
