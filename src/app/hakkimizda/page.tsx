@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import CalendlyButton from '@/components/CalendlyButton'
-import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2, Sparkles } from 'lucide-react'
+import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2, Sparkles, Linkedin } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Hakkımızda – Mühendislik Temelli Dijital Ajans | Ramses',
@@ -140,7 +140,12 @@ export default function AboutPage() {
               görünürlüğünü ölçülebilir bir hizmete dönüştürmek amacıyla kurdum. SEO, reklam, web tasarımı ve
               yazılımda uzman ekibimizle her kararı veriye dayandırıyor, her projeyi planlı ve şeffaf yürütüyoruz.
             </p>
-            <CalendlyButton label="Tanışalım" variant="primary" />
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+              <CalendlyButton label="Tanışalım" variant="primary" />
+              <a href="https://www.linkedin.com/in/cagataydurmaz/" target="_blank" rel="noopener noreferrer" aria-label="Çağatay Durmaz LinkedIn profili" className="inline-flex items-center gap-2 rounded-full border border-[#0A66C2]/40 px-5 py-3 text-sm font-semibold text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-colors">
+                <Linkedin size={18} /> LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -349,7 +354,7 @@ export default function AboutPage() {
               description:
                 'Performans odaklı dijital pazarlama ajansı. Mühendislik temelli yaklaşımla SEO, Google Ads ve n8n otomasyon hizmetleri sunuyoruz.',
               url: 'https://ramsesdigital.com',
-              founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu' },
+              founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
               employee: [
                 {
                   '@type': 'Person',
