@@ -246,7 +246,7 @@ export default function IlcePage({ params }: { params: { slug: string } }) {
             { icon: Smartphone, title: 'Mobil öncelikli', desc: 'Yerel aramaların çoğu telefondan yapılıyor; site hızlı açılır, tek dokunuşla arama ve WhatsApp sağlar.' },
             { icon: Zap, title: 'Hızlı ve SEO hazır', desc: 'Sayfa hızı, başlık yapısı, schema ve sitemap baştan doğru kurulur.' },
             kocaeli
-              ? { icon: Globe, title: 'Kocaeli merkezli ekip', desc: 'İzmit merkezli çalışıyoruz; gerektiğinde yüz yüze görüşebilir, süreci WhatsApp ve video görüşmeyle de yürütebiliriz.' }
+              ? { icon: Globe, title: 'Yüz yüze görüşme', desc: 'Gerektiğinde yüz yüze görüşebilir, süreci WhatsApp ve video görüşmeyle de yürütebiliriz.' }
               : { icon: Globe, title: 'Uzaktan çalışma', desc: 'Tüm süreç video görüşme ve WhatsApp ile yürür; konumunuz fark yaratmaz.' },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="kart-kompakt bg-[#0D1225] border border-white/[0.06] rounded-xl p-6">

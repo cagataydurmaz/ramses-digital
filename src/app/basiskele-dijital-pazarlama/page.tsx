@@ -8,10 +8,10 @@ const v: GebzeHizmetVeri = {
   baslik: 'Başiskele Dijital Pazarlama',
   h1: 'Başiskele Dijital Ajans',
   h1Vurgu: 'Yerel İşletmeler İçin Dijital Pazarlama',
-  giris: 'Başiskele’deki kafe, kahvaltı mekânı, klinik, emlak ve ev hizmeti işletmeleri için web sitesi, yerel SEO, Google Ads ve sosyal medyayı birlikte yürüten İzmit merkezli dijital ajans.',
-  kisaOzet: 'Başiskele’de müşteri iki yerden gelir: hafta sonu doğa ve kahvaltı için gelen ziyaretçi ile Yuvacık, Bahçecik, Kullar ve Seymen’de yaşayan aileler. Ziyaretçi için harita profili ve fotoğraf; yerleşik kitle için semt adıyla SEO ve hizmet sayfaları kuruyoruz. İzmit merkezli olduğumuz için yüz yüze görüşebiliriz. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz; sıralama garantisi verilmez.',
+  giris: 'Başiskele’deki kafe, kahvaltı mekânı, klinik, emlak ve ev hizmeti işletmeleri için web sitesi, yerel SEO, Google Ads ve sosyal medyayı birlikte yürüten dijital ajans.',
+  kisaOzet: 'Başiskele’de müşteri iki yerden gelir: hafta sonu doğa ve kahvaltı için gelen ziyaretçi ile Yuvacık, Bahçecik, Kullar ve Seymen’de yaşayan aileler. Ziyaretçi için harita profili ve fotoğraf; yerleşik kitle için semt adıyla SEO ve hizmet sayfaları kuruyoruz. Yüz yüze görüşebiliriz. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz; sıralama garantisi verilmez.',
   metaTitle: 'Başiskele Dijital Ajans – Dijital Pazarlama | Ramses Dijital',
-  metaDesc: 'Başiskele’de kafe, klinik, emlak ve ev hizmetleri için web sitesi, yerel SEO, Google Ads ve sosyal medya. İzmit merkezli ekip, yüz yüze görüşme.',
+  metaDesc: 'Başiskele’de kafe, klinik, emlak ve ev hizmetleri için web sitesi, yerel SEO, Google Ads ve sosyal medya. Yüz yüze görüşme mümkün.',
   hizmetAdi: 'Başiskele Dijital Pazarlama Hizmeti',
   kartlar: [
     { icon: MapPin, title: 'Harita görünürlüğü', desc: 'Yuvacık ve sahil çevresindeki mekânlar için eksiksiz işletme profili, güncel fotoğraf ve yorum yönetimi.' },
@@ -27,7 +27,7 @@ const v: GebzeHizmetVeri = {
     { q: 'Başiskele’deki küçük bir işletme dijital pazarlamaya nereden başlamalı?', a: 'Google İşletme Profili ve basit, hızlı bir siteyle. Ardından en çok aranan hizmetiniz için semt adını da içeren bir sayfa ve düzenli yorum toplama.' },
     { q: 'Google Ads (AdWords) gerekli mi?', a: 'Hemen talep gerekiyorsa evet; küçük ve ölçülen bir bütçeyle başlanır. Uzun vadede harita profili ve SEO reklama olan bağımlılığı azaltır.' },
     { q: 'Sosyal medya da yapıyor musunuz?', a: 'Evet; mekân ve hizmetinizi gösteren gönderi ve Reels içerikleri hazırlıyoruz.' },
-    { q: 'Yüz yüze görüşebilir miyiz?', a: 'Evet. İzmit merkezli bir ekibiz; Başiskele’deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz.' },
+    { q: 'Yüz yüze görüşebilir miyiz?', a: 'Evet. Başiskele’deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz.' },
   ],
   ilgili: [
     { label: 'Başiskele SEO', href: '/basiskele-seo' },

@@ -155,7 +155,7 @@ export default function GebzeHizmetSayfasi({ v }: { v: GebzeHizmetVeri }) {
       <section className="py-12 md:py-16 px-6 relative isolate before:absolute before:inset-x-0 before:-inset-y-16 before:-z-10 before:pointer-events-none before:bg-gradient-to-br before:from-blue-800/30 before:via-[#0c1330]/75 before:to-violet-800/30 before:[mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-4xl font-bold text-white mb-4">{v.cta}</h2>
-          <p className="text-zinc-400 text-lg mb-8">İzmit merkezli ekibimizle ücretsiz ön görüşme yapalım.</p>
+          <p className="text-zinc-400 text-lg mb-8">Ekibimizle ücretsiz ön görüşme yapalım.</p>
           <CalendlyButton label="Ücretsiz Ön Görüşme" variant="primary" />
           <p className="text-zinc-600 text-xs mt-4">Taahhüt yok</p>
         </div>

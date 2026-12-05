@@ -7,10 +7,10 @@ const v: GebzeHizmetVeri = {
   baslik: 'Dilovası Dijital Pazarlama',
   h1: 'Dilovası Dijital Pazarlama',
   h1Vurgu: 'Sanayi Firmaları İçin Dijital Ajans',
-  giris: "Dilovası OSB ve liman çevresindeki üretici, tedarikçi ve lojistik firmaları için kurumsal web sitesi, SEO, Google Ads ve İngilizce tedarikçi sayfalarını tek planda yürüten İzmit merkezli ekip.",
+  giris: "Dilovası OSB ve liman çevresindeki üretici, tedarikçi ve lojistik firmaları için kurumsal web sitesi, SEO, Google Ads ve İngilizce tedarikçi sayfalarını tek planda yürüten",
   kisaOzet: "Dilovası'nda dijital pazarlama, büyük ölçüde satın alma ekiplerine ulaşmak demektir. Ürün ve kapasite bilgisini net veren kurumsal bir site, 'dilovası + ürün' aramaları için SEO, gerekiyorsa ölçülebilir Google Ads ve yabancı alıcılar için İngilizce sayfalar kuruyoruz. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz; sıralama garantisi verilmez.",
   metaTitle: 'Dilovası Dijital Pazarlama Ajansı – Sanayi ve B2B | Ramses',
-  metaDesc: "Dilovası OSB'deki sanayi ve lojistik firmaları için kurumsal web sitesi, SEO, Google Ads ve İngilizce tedarikçi sayfaları. İzmit merkezli ekip, taahhüt yok.",
+  metaDesc: "Dilovası OSB'deki sanayi ve lojistik firmaları için kurumsal web sitesi, SEO, Google Ads ve İngilizce tedarikçi sayfaları. Taahhüt yok.",
   hizmetAdi: 'Dilovası Dijital Pazarlama Hizmeti',
   kartlar: [
     { icon: Monitor, title: 'Kurumsal web sitesi', desc: 'Ürün grupları, kapasite, makine parkı ve kalite belgeleri; satın almacının aradığı bilgi tek yerde.' },
@@ -26,7 +26,7 @@ const v: GebzeHizmetVeri = {
     { q: "Dilovası'ndaki bir sanayi firması dijital pazarlamaya nereden başlamalı?", a: 'Önce ürün ve hizmetleri anlatan kurumsal bir site ve doğru Google İşletme Profili. Ardından ürün başına SEO sayfaları; ihracat varsa İngilizce sürüm. Hızlı talep gerekiyorsa küçük bütçeli, ürün adlarıyla kurulmuş bir Google Ads testi.' },
     { q: 'Google Ads (AdWords) sanayi firmasına müşteri getirir mi?', a: 'Ürün ve hizmet adlarıyla, doğru bölge hedeflemesiyle kurulduğunda teklif talebi getirebilir. Genel kelimeler ve iş ilanı gibi alakasız aramalar ayıklanmazsa bütçe boşa gider; bu yüzden ölçüm baştan kurulur.' },
     { q: 'Fiyatlandırma nasıl?', a: 'Seçtiğiniz hizmetlere ve sayfa sayısına göre değişir. AI teklif hesaplayıcı ile tahmini teklifi görebilir, kesin kapsamı ücretsiz ön görüşmede netleştirebilirsiniz.' },
-    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Dilovası'ndaki firmalarla gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Dilovası'ndaki firmalarla gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
   ],
   ilgili: [
     { label: 'Dilovası SEO', href: '/dilovasi-seo' },

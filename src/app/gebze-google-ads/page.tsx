@@ -9,7 +9,7 @@ const v: GebzeHizmetVeri = {
   giris: "Gebze'de hizmetinizi ya da ürününüzü arayan müşteriye tam o anda ulaşın. Yerel hizmetlerden sanayi tedarikçilerine, her tıklamanın neye dönüştüğünü ölçen Google Ads yönetimi.",
   kisaOzet: "Gebze'deki işletmeler için Google Ads kampanyalarını kuruyor ve yönetiyoruz: arama reklamları, mobilde arama butonu ve yalnızca hizmet verdiğiniz bölgeye konum hedeflemesi. Telefon, WhatsApp ve form talepleri ölçülür; reklam bütçesi doğrudan Google'a ödenir. Fiyat için aşağıdaki AI teklif hesaplayıcıyı kullanabilirsiniz.",
   metaTitle: 'Gebze Google Ads (AdWords) Yönetimi | Ramses Dijital',
-  metaDesc: "Gebze'de Google Ads yönetimi: arama reklamları, konum hedefleme ve ölçülebilir dönüşüm. İzmit merkezli ekip, taahhüt yok. Google'da 5.0 puan.",
+  metaDesc: "Gebze'de Google Ads yönetimi: arama reklamları, konum hedefleme ve ölçülebilir dönüşüm. Taahhüt yok. Google'da 5.0 puan.",
   hizmetAdi: 'Gebze Google Ads Yönetimi',
   kartlar: [
     { icon: Target, title: 'Arama reklamları', desc: "'Gebze + hizmet/ürün' arayanlara görünün; satın alma niyeti en yüksek trafik." },
@@ -25,7 +25,7 @@ const v: GebzeHizmetVeri = {
     { q: "Gebze'de Google Ads ne kadar bütçe gerektirir?", a: "Sektöre, rekabete ve hedeflediğiniz müşteri sayısına göre değişir. Reklam bütçesi doğrudan sizin hesabınızdan Google'a ödenir; yönetim ücretimiz ayrı bir kalemdir. İşletmenize özel tahmini teklifi AI teklif hesaplayıcı ile görebilir, bütçe önerisini ücretsiz ön görüşmede netleştirebilirsiniz." },
     { q: 'Reklam ne zaman sonuç verir?', a: 'Reklamlar onaylandığı gün yayına girer. Kampanyanın verimli hale gelmesi, yani alakasız aramaların ayıklanıp en iyi çalışan kelimelerin bulunması, genellikle ilk birkaç haftalık veriyle olur.' },
     { q: 'Google Ads mi, SEO mu?', a: 'Reklam hemen görünürlük sağlar ama bütçe durunca trafik de durur. SEO zamanla birikir. Gebze gibi rekabetin yüksek olduğu yerlerde çoğu işletme için en iyi sonuç ikisinin birlikte kullanılmasıdır.' },
-    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Gebze'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Gebze'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
   ],
   ilgili: [
     { label: 'Gebze SEO', href: '/gebze-seo' },

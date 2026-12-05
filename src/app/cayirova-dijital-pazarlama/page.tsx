@@ -7,10 +7,10 @@ const v: GebzeHizmetVeri = {
   baslik: 'Çayırova Dijital Pazarlama',
   h1: 'Çayırova Dijital Pazarlama',
   h1Vurgu: 'Tedarikçi ve Yerel İşletmeler İçin',
-  giris: "Şekerpınar, Akse ve TOSB çevresindeki otomotiv tedarikçileri, lojistik firmaları ve Çayırova'daki yerel işletmeler için web sitesi, SEO, Google Ads ve Google İşletme Profili'ni tek planda yürüten İzmit merkezli ekip.",
+  giris: "Şekerpınar, Akse ve TOSB çevresindeki otomotiv tedarikçileri, lojistik firmaları ve Çayırova'daki yerel işletmeler için web sitesi, SEO, Google Ads ve Google İşletme Profili'ni tek planda yürüten",
   kisaOzet: "Çayırova'da dijital pazarlama iki farklı kitleye hitap eder: tedarikçi arayan satın alma ekipleri ve hizmet arayan yerel müşteriler. Birincisi için ürün ve kapasite sayfaları, ikincisi için harita görünürlüğü ve hızlı iletişim kuruyoruz. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz; sıralama garantisi verilmez.",
   metaTitle: 'Çayırova Dijital Pazarlama – Web, SEO, Reklam | Ramses',
-  metaDesc: "Çayırova ve Şekerpınar'daki tedarikçi, lojistik ve yerel işletmeler için web sitesi, SEO, Google Ads ve Google İşletme Profili. İzmit merkezli ekip.",
+  metaDesc: "Çayırova ve Şekerpınar'daki tedarikçi, lojistik ve yerel işletmeler için web sitesi, SEO, Google Ads ve Google İşletme Profili.",
   hizmetAdi: 'Çayırova Dijital Pazarlama Hizmeti',
   kartlar: [
     { icon: Monitor, title: 'Kurumsal web sitesi', desc: 'Ürün, kapasite ve belgeleri net anlatan, teklif formu olan site.' },
@@ -26,7 +26,7 @@ const v: GebzeHizmetVeri = {
     { q: "Çayırova'daki bir tedarikçi dijital pazarlamaya nereden başlamalı?", a: 'Ürün ve kapasiteyi anlatan kurumsal bir site, doğru Google İşletme Profili ve teklif formu. Ardından ürün başına SEO sayfaları; ihracat varsa İngilizce sürüm.' },
     { q: 'Şekerpınar için ayrı çalışma yapıyor musunuz?', a: "Evet. Şekerpınar aramaları ayrı yapıldığı için Şekerpınar SEO sayfamız ve bölgeye özel içerik planımız var; Çayırova genelindeki çalışmayla birlikte yürütülür." },
     { q: 'Fiyatlandırma nasıl?', a: 'Seçtiğiniz hizmetlere ve sayfa sayısına göre değişir. AI teklif hesaplayıcı ile tahmini teklifi görebilir, kesin kapsamı ücretsiz ön görüşmede netleştirebilirsiniz.' },
-    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Çayırova'daki firmalarla gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Çayırova'daki firmalarla gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
   ],
   ilgili: [
     { label: 'Çayırova SEO', href: '/cayirova-seo' },

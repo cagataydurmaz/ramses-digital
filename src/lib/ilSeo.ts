@@ -615,7 +615,7 @@ export const ilSeo: IlSeoVeri[] = [
     sss: [
       { q: "Tekirdağ'da hangi ilçe için çalışmalıyım?", a: 'Müşterinizin geldiği ilçeye göre. Çorlu ve Süleymanpaşa ayrı pazarlar gibi davranır; Çerkezköy’de ise aramaların önemli kısmı firmalardan gelir. Gerçekten hizmet verdiğiniz ilçeyi sitede ve işletme profilinde açıkça yazmak doğru müşteriyi getirir.' },
       { q: "İstanbul'dan gelen müşteriyi de hedefleyebilir miyim?", a: 'Evet. Özellikle yazlık, konaklama ve hafta sonu turizminde alıcıların önemli kısmı İstanbul’dan araştırır. Sayfalarda ulaşım ve mesafe bilgisi, reklamda ise İstanbul’u ayrı hedefleyen kampanya kurulabilir.' },
-      { q: "Fiziksel olarak Tekirdağ'da mısınız?", a: "Hayır, İzmit merkezli bir ekibiz ve Tekirdağ'daki işletmelere uzaktan hizmet veriyoruz. Görüşme, içerik onayı ve aylık raporlama çevrim içi yürütülür." },
+      { q: "Fiziksel olarak Tekirdağ'da mısınız?", a: "Hayır, Tekirdağ'daki işletmelere uzaktan hizmet veriyoruz. Görüşme, içerik onayı ve aylık raporlama çevrim içi yürütülür." },
     ],
     ilgili: [{ label: 'İstanbul SEO', href: '/istanbul-seo' }, { label: 'Kırklareli SEO', href: '/kirklareli-seo' }, { label: 'Edirne SEO', href: '/edirne-seo' }],
     mahalleler: [
@@ -658,7 +658,7 @@ export const ilSeo: IlSeoVeri[] = [
     sss: [
       { q: "Alanya'da yabancı müşteriye ulaşmak için hangi diller gerekli?", a: 'Sektöre göre değişir; emlakta Rusça, Almanca ve İngilizce sık ihtiyaç duyulur. Otomatik çeviri yerine kısa ama doğru çevrilmiş sayfalar ve yorumlara o dilde cevap, güven açısından daha etkilidir.' },
       { q: 'Sezon dışında da talep var mı?', a: 'Evet. Alanya’da yıl boyu yaşayan yerleşik yabancılar nedeniyle sağlık, ev hizmetleri ve emlak aramaları kışın da sürer; turizm işletmeleri ise bu dönemi bir sonraki sezonun içeriğini hazırlamak için kullanabilir.' },
-      { q: "Alanya'daki işletmelerle nasıl çalışıyorsunuz?", a: 'İzmit merkezli bir ekibiz; Antalya ve Alanya’daki işletmelere uzaktan hizmet veriyoruz. Görüşme ve aylık raporlama çevrim içi yürütülür.' },
+      { q: "Alanya'daki işletmelerle nasıl çalışıyorsunuz?", a: 'Antalya ve Alanya’daki işletmelere uzaktan hizmet veriyoruz. Görüşme ve aylık raporlama çevrim içi yürütülür.' },
     ],
     ilgili: [{ label: 'Antalya SEO', href: '/antalya-seo' }, { label: 'Konyaaltı SEO', href: '/konyaalti-seo' }, { label: 'Lara SEO', href: '/lara-seo' }, { label: 'Manavgat SEO', href: '/manavgat-seo' }],
     mahalleler: [
@@ -878,7 +878,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: "Gebze'deki sanayi firmaları için SEO neden önemli?", a: "Satın alma ekipleri yeni tedarikçiyi çoğunlukla Google'da 'gebze + ürün' ya da ürün adıyla arayarak bulur. Ürün, kapasite ve belge bilgisini net veren, gerekirse İngilizce sürümü olan bir site teklif taleplerini artırır." },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Gebze'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz. Süreç büyük ölçüde online yürür." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Gebze'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz. Süreç büyük ölçüde online yürür." },
       { q: "Gebze'de rekabet yüksek, küçük işletme için SEO mantıklı mı?", a: "Genel 'gebze …' aramalarında rekabet yüksek olabilir, ama 'gebze + hizmet/ürün' gibi dar aramalarda küçük bir işletme de görece hızlı öne çıkabilir. Strateji bu dar aramalarla başlar." },
     ],
     ilgili: [{ label: 'Gebze Google Ads', href: '/gebze-google-ads' }, { label: 'Gebze Dijital Pazarlama', href: '/gebze-dijital-pazarlama' }, { label: 'Kocaeli SEO', href: '/kocaeli-seo' }],
@@ -908,7 +908,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: "Darıca'daki yerel işletmeler için en önemli şey ne?", a: 'Google İşletme Profili ve haritada doğru, eksiksiz kayıt. Darıca\'da müşteriler çoğunlukla yakındaki işletmeyi haritadan bulur; düzenli gerçek yorumlar ve hızlı bir site bunu destekler.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; gerektiğinde Darıca'daki işletmelerle yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet, gerektiğinde Darıca'daki işletmelerle yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'Gebze SEO', href: '/gebze-seo' }, { label: 'Kocaeli SEO', href: '/kocaeli-seo' }],
   },
@@ -937,7 +937,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: 'Hereke halısı satan işletmeler internetten nasıl öne çıkar?', a: 'Gerçek ürün fotoğrafları, düğüm sayısı, malzeme ve ölçü bilgisi, menşe ve sertifika belgeleri içeren ürün sayfaları ve yabancı alıcılar için İngilizce sürüm. Sahte ürün endişesi yüksek olduğu için şeffaflık en güçlü satış argümanıdır.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Körfez'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Körfez'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'Derince SEO', href: '/derince-seo' }, { label: 'Kocaeli SEO', href: '/kocaeli-seo' }],
   },
@@ -966,7 +966,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: "Derince'deki hizmet işletmeleri (temizlik, tadilat vb.) nasıl öne çıkar?", a: "Müşteriler bu hizmetleri çoğunlukla 'derince + hizmet' diye ve haritadan arar. Eksiksiz Google İşletme Profili, düzenli gerçek yorumlar ve hizmet başına sayfa içeren hızlı bir site belirleyicidir." },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Derince İzmit'e çok yakın olduğu için yüz yüze görüşme kolayca ayarlanabilir." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Derince İzmit'e çok yakın olduğu için yüz yüze görüşme kolayca ayarlanabilir." },
     ],
     ilgili: [{ label: 'Körfez SEO', href: '/korfez-seo' }, { label: 'İzmit SEO', href: '/izmit-seo' }],
   },
@@ -995,7 +995,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: "Gölcük'teki tedarikçi firmalar yeni müşteriye nasıl ulaşır?", a: "Satın almacılar tedarikçiyi Google'da ürün ve hizmet adıyla arar. Ürün, kapasite, kalite belgesi ve referans bilgisini net veren kurumsal bir site, gerekirse İngilizce sürümle, teklif taleplerini artırır." },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Gölcük'teki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Gölcük'teki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'Başiskele SEO', href: '/basiskele-seo' }, { label: 'Kocaeli SEO', href: '/kocaeli-seo' }],
   },
@@ -1024,7 +1024,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: "Çayırova'daki B2B firmalar için web sitesi neden önemli?", a: 'Fabrikaların satın alma ekipleri tedarikçi ararken önce Google\'a bakar. Kapasite, belge, referans ve hızlı teklif yolu sunan bir site, telefonla aranmayı bekleyen firmaların önüne geçer.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Çayırova'daki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Çayırova'daki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'Çayırova Dijital Pazarlama', href: '/cayirova-dijital-pazarlama' }, { label: 'Gebze SEO', href: '/gebze-seo' }, { label: 'Dilovası SEO', href: '/dilovasi-seo' }, { label: 'Şekerpınar SEO', href: '/sekerpinar-seo' }],
   },
@@ -1054,7 +1054,7 @@ export const ilSeo: IlSeoVeri[] = [
     sss: [
       { q: "Şekerpınar'daki bir otomotiv tedarikçisi için SEO işe yarar mı?", a: 'Evet, özellikle parça ve süreç adlarıyla yapılan aramalarda. Satın alma ekipleri yeni tedarikçiyi araştırırken firma sitesine bakar; kapasite, belge ve teklif yolu net olan siteler öne çıkar. Sıralama garantisi verilmez.' },
       { q: 'Şekerpınar için ayrı sayfa mı, Çayırova sayfası mı?', a: "Müşterileriniz 'Şekerpınar' adıyla arıyorsa bu adı kullanan içerik daha isabetlidir. Çayırova genelinde de hizmet veriyorsanız her iki adı da sayfa içinde doğal biçimde kullanmak gerekir." },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Şekerpınar'daki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Şekerpınar'daki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'Çayırova SEO', href: '/cayirova-seo' }, { label: 'Gebze SEO', href: '/gebze-seo' }, { label: 'Dilovası SEO', href: '/dilovasi-seo' }, { label: 'Gebze Google Ads', href: '/gebze-google-ads' }],
   },
@@ -1083,7 +1083,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: 'Sanayi firmasıyız, SEO bize müşteri getirir mi?', a: 'Evet, özellikle ürün ve hizmet adına göre yapılan aramalarda. Satın almacılar yeni tedarikçiyi çoğunlukla Google\'da bulur; ürün, kapasite ve belge bilgisini net veren sayfalar teklif talebine dönüşür. Sıralama garantisi verilmez.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Dilovası'ndaki firmalarla gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Dilovası'ndaki firmalarla gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'Dilovası Dijital Pazarlama', href: '/dilovasi-dijital-pazarlama' }, { label: 'Gebze SEO', href: '/gebze-seo' }, { label: 'Çayırova SEO', href: '/cayirova-seo' }, { label: 'Şekerpınar SEO', href: '/sekerpinar-seo' }],
   },
@@ -1112,7 +1112,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: "Başiskele'deki küçük işletmeler için nereden başlamalı?", a: 'Eksiksiz bir Google İşletme Profili, düzenli gerçek yorumlar ve telefonla tek dokunuşla aranabilen hızlı bir site. Çoğu müşteri yakındaki işletmeyi haritadan bulur.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Başiskele'deki işletmelerle yüz yüze görüşme kolayca ayarlanabilir." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Başiskele'deki işletmelerle yüz yüze görüşme kolayca ayarlanabilir." },
     ],
     ilgili: [{ label: 'Başiskele Dijital Pazarlama', href: '/basiskele-dijital-pazarlama' }, { label: 'Başiskele Google Ads', href: '/basiskele-google-ads' }, { label: 'Kartepe SEO', href: '/kartepe-seo' }, { label: 'İzmit SEO', href: '/izmit-seo' }],
     mahalleler: [
@@ -1152,7 +1152,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: "Kartepe'deki konaklama işletmeleri SEO'ya ne zaman başlamalı?", a: 'Kış sezonu için en geç sonbahar başında, yaz ve hafta sonu turizmi için ilkbaharda. Ziyaretçiler konaklamayı haftalar öncesinden araştırır; sayfaların o zamana kadar Google\'da yer edinmiş olması gerekir.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Kartepe'deki işletmelerle yüz yüze görüşme kolayca ayarlanabilir." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Kartepe'deki işletmelerle yüz yüze görüşme kolayca ayarlanabilir." },
     ],
     ilgili: [{ label: 'Kartepe Dijital Pazarlama', href: '/kartepe-dijital-pazarlama' }, { label: 'Kartepe Google Ads', href: '/kartepe-google-ads' }, { label: 'Başiskele SEO', href: '/basiskele-seo' }, { label: 'İzmit SEO', href: '/izmit-seo' }],
     mahalleler: [
@@ -1192,7 +1192,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: 'Yazlık bölgede sezonluk çalışan işletmeler için ne önerirsiniz?', a: 'Sezondan önce Google İşletme Profili ve sitenin güncellenmesi, çalışma saatlerinin doğru girilmesi ve sezon boyunca yorumların düzenli toplanması. Ziyaretçiler genellikle haritadan ve yorumlara bakarak seçer.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Karamürsel'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Karamürsel'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'Gölcük SEO', href: '/golcuk-seo' }, { label: 'Kocaeli SEO', href: '/kocaeli-seo' }],
   },
@@ -1221,7 +1221,7 @@ export const ilSeo: IlSeoVeri[] = [
     ],
     sss: [
       { q: 'Kandıra sahilindeki işletmeler ne zaman hazırlanmalı?', a: 'Yaz sezonundan en az 2–3 ay önce. Ziyaretçiler konaklama ve yeme-içme yerlerini haftalar öncesinden araştırır; site ve Google İşletme Profili o zamana kadar güncel olmalıdır.' },
-      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Kandıra'daki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+      { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Kandıra'daki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
     ],
     ilgili: [{ label: 'İzmit SEO', href: '/izmit-seo' }, { label: 'Kocaeli SEO', href: '/kocaeli-seo' }],
   },

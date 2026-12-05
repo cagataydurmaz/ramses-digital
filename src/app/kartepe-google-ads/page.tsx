@@ -7,10 +7,10 @@ const v: GebzeHizmetVeri = {
   baslik: 'Kartepe Google Ads',
   h1: 'Kartepe Google Ads',
   h1Vurgu: 'AdWords Danışmanı ve Reklam Yönetimi',
-  giris: 'Kartepe’deki otel, bungalov, restoran, emlak ve hizmet işletmeleri için Google Ads (eski adıyla AdWords) kurulumu, yönetimi ve ölçümü. İzmit merkezli ekip.',
+  giris: 'Kartepe’deki otel, bungalov, restoran, emlak ve hizmet işletmeleri için Google Ads (eski adıyla AdWords) kurulumu, yönetimi ve ölçümü.',
   kisaOzet: 'Kartepe’de Google Ads, hafta sonu kaçamağı planlayan İstanbul ve Kocaeli’deki kişiye tam araştırma yaptığı anda görünmenizi sağlar. Kampanyaları sezon takvimine göre kuruyor, alakasız aramaları ayıklıyor, telefon ve WhatsApp taleplerini ölçüyoruz. 6 ay ve üzeri çalışmada yönetim ücretinde %10 indirim var. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz.',
   metaTitle: 'Kartepe Google Ads – AdWords Danışmanı | Ramses Dijital',
-  metaDesc: 'Kartepe’de Google Ads (AdWords) danışmanlığı ve reklam yönetimi: sezona göre kampanya, ölçülen telefon ve WhatsApp talepleri. İzmit merkezli ekip.',
+  metaDesc: 'Kartepe’de Google Ads (AdWords) danışmanlığı ve reklam yönetimi: sezona göre kampanya, ölçülen telefon ve WhatsApp talepleri.',
   hizmetAdi: 'Kartepe Google Ads Yönetimi',
   kartlar: [
     { icon: CalendarClock, title: 'Sezon takvimli kampanya', desc: 'Kayak sezonu, bayram ve hafta sonlarına göre artıp azalan bütçe; boş haftalara para harcanmaz.' },

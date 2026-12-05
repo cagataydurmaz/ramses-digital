@@ -6,10 +6,10 @@ const v: GebzeHizmetVeri = {
   baslik: 'Gebze Dijital Pazarlama',
   h1: 'Gebze Dijital Pazarlama Ajansı',
   h1Vurgu: 'Site, SEO ve Reklam Tek Elde',
-  giris: "Gebze'deki üretici, tedarikçi ve yerel işletmeler için web sitesi, SEO, Google Ads ve Google İşletme Profili'ni birlikte planlayan, İzmit merkezli dijital pazarlama ekibi.",
+  giris: "Gebze'deki üretici, tedarikçi ve yerel işletmeler için web sitesi, SEO, Google Ads ve Google İşletme Profili'ni birlikte planlayan dijital pazarlama ekibi.",
   kisaOzet: "Gebze'de dijital pazarlamayı tek bir plan olarak yürütüyoruz: hızlı ve güven veren bir web sitesi, 'gebze + hizmet' aramaları için SEO, gerekiyorsa Google Ads ve haritada görünürlük. Her ay hangi kanalın talep getirdiğini raporluyoruz. Fiyat için aşağıdaki AI teklif hesaplayıcıyı kullanabilirsiniz; sıralama garantisi verilmez.",
   metaTitle: 'Gebze Dijital Pazarlama – SEO, Reklam, Web | Ramses',
-  metaDesc: "Gebze'de dijital pazarlama ajansı: web sitesi, SEO, Google Ads ve Google İşletme Profili tek planda. İzmit merkezli ekip, taahhüt yok. Google'da 5.0 puan.",
+  metaDesc: "Gebze'de dijital pazarlama ajansı: web sitesi, SEO, Google Ads ve Google İşletme Profili tek planda. Taahhüt yok. Google'da 5.0 puan.",
   hizmetAdi: 'Gebze Dijital Pazarlama Hizmeti',
   kartlar: [
     { icon: Monitor, title: 'Web sitesi', desc: 'Hızlı, mobil uyumlu, ürün/hizmet başına sayfası olan ve teklif toplayan kurumsal site.' },
@@ -25,7 +25,7 @@ const v: GebzeHizmetVeri = {
     { q: "Gebze'deki bir işletme dijital pazarlamaya nereden başlamalı?", a: 'Önce temeller: hızlı bir web sitesi, eksiksiz Google İşletme Profili ve talep ölçümü. Ardından hizmet/ürün başına SEO sayfaları; hızlı sonuç gerekiyorsa küçük bir Google Ads bütçesiyle test.' },
     { q: 'Fiyatlandırma nasıl?', a: 'İşletmenizin büyüklüğüne ve seçtiğiniz hizmetlere göre değişir. Aşağıdaki AI teklif hesaplayıcı ile 4 adımda tahmini teklifi görebilir, kesin kapsamı ücretsiz ön görüşmede netleştirebilirsiniz.' },
     { q: 'Sözleşme veya taahhüt var mı?', a: 'Hayır, uzun dönem taahhüt istemiyoruz. Site, hesaplar ve tüm veriler sizin adınıza kalır.' },
-    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. İzmit merkezli bir ekibiz; Gebze'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
+    { q: 'Yüz yüze görüşebilir miyiz?', a: "Evet. Gebze'deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz." },
   ],
   ilgili: [
     { label: 'Gebze SEO', href: '/gebze-seo' },

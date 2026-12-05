@@ -32,7 +32,7 @@ export default function SektorSehirSayfasi({ slug }: { slug: string }) {
   const s = sektorler.find((x) => x.slug === v.meslek.sektorSlug)!
   const url = `${SITE}/${v.slug}`
   const calisma = v.sehir.yerel
-    ? { q: 'Yüz yüze görüşebilir miyiz?', a: `Evet. İzmit merkezli bir ekibiz; ${v.sehir.de} gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz.` }
+    ? { q: 'Yüz yüze görüşebilir miyiz?', a: `Evet. ${v.sehir.de} gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz.` }
     : { q: 'Hizmeti nasıl veriyorsunuz?', a: `${v.sehir.deki} ${s.kisaAd.toLocaleLowerCase('tr-TR')} ile uzaktan çalışıyoruz. Görüşmeler, içerik onayı ve aylık raporlama çevrim içi yürütülür.` }
   // Sektörün genel sorularından her şehirde farklı biri gösterilir; böylece aynı mesleğin
   // şehir sayfaları birbirinin kopyası olmaz (genel soruların tamamı sektör sayfasında).

@@ -8,10 +8,10 @@ const v: GebzeHizmetVeri = {
   baslik: 'Kartepe Dijital Pazarlama',
   h1: 'Kartepe Dijital Ajans',
   h1Vurgu: 'Turizm ve Yerel İşletmeler İçin',
-  giris: 'Kartepe’deki otel, bungalov, restoran ve yerel işletmeler için web sitesi, yerel SEO, Google Ads ve sosyal medyayı tek planda yürüten İzmit merkezli dijital ajans.',
-  kisaOzet: 'Kartepe’de dijital pazarlama iki ayrı kitleye ulaşmak demek: İstanbul ve çevreden hafta sonu gelen ziyaretçi ve ilçede yaşayan aileler. Ziyaretçi için sezona göre güncellenen harita profili, rezervasyon odaklı site ve Google Ads; yerel kitle için semt adıyla SEO kuruyoruz. İzmit merkezli olduğumuz için gerektiğinde yüz yüze görüşebiliriz. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz; sıralama garantisi verilmez.',
+  giris: 'Kartepe’deki otel, bungalov, restoran ve yerel işletmeler için web sitesi, yerel SEO, Google Ads ve sosyal medyayı tek planda yürüten dijital ajans.',
+  kisaOzet: 'Kartepe’de dijital pazarlama iki ayrı kitleye ulaşmak demek: İstanbul ve çevreden hafta sonu gelen ziyaretçi ve ilçede yaşayan aileler. Ziyaretçi için sezona göre güncellenen harita profili, rezervasyon odaklı site ve Google Ads; yerel kitle için semt adıyla SEO kuruyoruz. Gerektiğinde yüz yüze görüşebiliriz. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz; sıralama garantisi verilmez.',
   metaTitle: 'Kartepe Dijital Ajans – Dijital Pazarlama | Ramses Dijital',
-  metaDesc: 'Kartepe’de otel, bungalov, restoran ve yerel işletmeler için web sitesi, yerel SEO, Google Ads ve sosyal medya. İzmit merkezli ekip, yüz yüze görüşme.',
+  metaDesc: 'Kartepe’de otel, bungalov, restoran ve yerel işletmeler için web sitesi, yerel SEO, Google Ads ve sosyal medya. Yüz yüze görüşme mümkün.',
   hizmetAdi: 'Kartepe Dijital Pazarlama Hizmeti',
   kartlar: [
     { icon: MapPin, title: 'Harita ve işletme profili', desc: 'Maşukiye, kayak merkezi ve göl çevresinde “yakınımdaki” aramalarında görünmek için eksiksiz profil, güncel fotoğraf ve yorum yönetimi.' },
@@ -27,7 +27,7 @@ const v: GebzeHizmetVeri = {
     { q: 'Kartepe’deki bir bungalov veya otel için en önemli dijital kanal hangisi?', a: 'Çoğu zaman Google Haritalar. Ziyaretçi yola çıkmadan önce haritadan fotoğraflara, yorumlara ve yol tarifine bakar. Eksiksiz profil ve doğrudan rezervasyon yolu olan bir site birlikte çalışır.' },
     { q: 'Google Ads (AdWords) sezon dışında da açık kalmalı mı?', a: 'Bütçeyi sezon öncesi ve hafta sonlarına yoğunlaştırmak genelde daha verimli olur. Sezon dışında küçük bir bütçeyle marka aramalarını korumak yeterli olabilir.' },
     { q: 'Rezervasyon sitelerine komisyon ödüyorum, kendi sitem işe yarar mı?', a: 'Kendi siteniz ve harita profiliniz doğrudan rezervasyon getirirse komisyon payı azalır. İki kanal birlikte kullanılabilir; amaç doğrudan gelen müşteriyi artırmaktır.' },
-    { q: 'Yüz yüze görüşebilir miyiz?', a: 'Evet. İzmit merkezli bir ekibiz; Kartepe’deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz.' },
+    { q: 'Yüz yüze görüşebilir miyiz?', a: 'Evet. Kartepe’deki işletmelerle gerektiğinde yüz yüze görüşme ayarlayabiliyoruz.' },
   ],
   ilgili: [
     { label: 'Kartepe SEO', href: '/kartepe-seo' },

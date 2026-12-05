@@ -86,7 +86,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
   },
   'kocaeli-avukat': {
     vurgu: 'İzmit ve Gebze İçin Hukuk Bürosu SEO',
-    kisaOzet: "Kocaeli'de hukuki destek aramaları İzmit ve Gebze çevresinde yoğunlaşır; sanayi bölgesi nedeniyle iş hukuku ve iş kazası konuları öne çıkar. İzmit merkezli ekibimizle reklam yasağına uygun web sitesi ve SEO çalışması yapıyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
+    kisaOzet: "Kocaeli'de hukuki destek aramaları İzmit ve Gebze çevresinde yoğunlaşır; sanayi bölgesi nedeniyle iş hukuku ve iş kazası konuları öne çıkar. Ekibimizle reklam yasağına uygun web sitesi ve SEO çalışması yapıyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
     yerelBaslik: 'Sanayi bölgesinde iş hukuku ağırlıklı aramalar',
     yerelMetin: "Kocaeli'de adli işler İzmit'teki Kocaeli Adliyesi ve Gebze Adliyesi çevresinde yürür. İlde çok sayıda fabrika ve organize sanayi bölgesi bulunduğu için işçilik alacakları, iş kazası ve tazminat konuları diğer şehirlere göre daha sık aranır. Bu konularda süreci ve hakları sade dille anlatan içerikler, büronuzu doğru kişiyle buluşturur.",
     tablo: [
@@ -95,7 +95,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Gölcük / Körfez / Derince', arama: 'gölcük boşanma avukatı', oneri: 'Aile hukuku sayfası ve kolay iletişim.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki hukuk bürolarıyla gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki hukuk bürolarıyla gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz." },
       { q: 'İş kazası gibi konularda içerik yazmak reklam sayılır mı?', a: 'Bilgilendirici, iddiasız ve genel bilgi veren içerikler reklam niteliği taşımaz. "Kesin tazminat", "en iyi avukat" gibi ifadeler ise kullanılmamalıdır.' },
     ],
   },
@@ -163,7 +163,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
   },
   'kocaeli-dis-hekimi': {
     vurgu: 'İzmit, Gebze ve İlçeler İçin Klinik SEO',
-    kisaOzet: "Kocaeli'de hastalar diş kliniğini İzmit, Gebze, Darıca ve Gölcük gibi ilçe adlarıyla arar. İzmit merkezli ekibimizle tedavi sayfaları, Google İşletme Profili ve randevu odaklı siteyi birlikte kuruyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
+    kisaOzet: "Kocaeli'de hastalar diş kliniğini İzmit, Gebze, Darıca ve Gölcük gibi ilçe adlarıyla arar. Ekibimizle tedavi sayfaları, Google İşletme Profili ve randevu odaklı siteyi birlikte kuruyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
     yerelBaslik: 'İlçe adıyla yapılan aramalar belirleyici',
     yerelMetin: "Kocaeli geniş bir il olduğu için hastalar genellikle 'kocaeli' yerine kendi ilçesinin adını yazar. Gebze ve Darıca'da İstanbul'a yakınlık nedeniyle rekabet daha yüksekken Kartepe, Başiskele ve Gölcük gibi ilçelerde birkaç iyi sayfa ve eksiksiz harita kaydı fark yaratabilir.",
     tablo: [
@@ -172,7 +172,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Kartepe / Başiskele / Gölcük', arama: 'kartepe diş hekimi', oneri: 'Eksiksiz Google İşletme Profili ve kısa hizmet sayfaları.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki kliniklerle gerektiğinde yüz yüze görüşebiliyor, fotoğraf ve içerik sürecini birlikte planlayabiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki kliniklerle gerektiğinde yüz yüze görüşebiliyor, fotoğraf ve içerik sürecini birlikte planlayabiliyoruz." },
       { q: 'Kliniğim Gebze\'de, İzmit aramalarında da çıkar mıyım?', a: 'En güçlü görünürlüğü kliniğinizin bulunduğu ilçede alırsınız. Diğer ilçelerden de hasta geliyorsa bunu içerikte belirtmek faydalıdır, ancak her ilçede üst sırada çıkmak garanti edilemez.' },
     ],
   },
@@ -240,7 +240,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
   },
   'kocaeli-psikolog': {
     vurgu: 'İzmit ve Gebze İçin Psikolog SEO',
-    kisaOzet: "Kocaeli'de danışanlar psikoloğu İzmit ve Gebze gibi ilçe adlarıyla ya da online seans seçeneğiyle arar. İzmit merkezli ekibimizle etik kurallara uygun, sakin bir site ve bilgilendirici içerik hazırlıyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
+    kisaOzet: "Kocaeli'de danışanlar psikoloğu İzmit ve Gebze gibi ilçe adlarıyla ya da online seans seçeneğiyle arar. Ekibimizle etik kurallara uygun, sakin bir site ve bilgilendirici içerik hazırlıyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
     yerelBaslik: 'Az rakip, yüksek güven ihtiyacı',
     yerelMetin: "Kocaeli'de büyük şehirlere göre daha az psikolog dijitalde aktif olduğu için iyi hazırlanmış bir site ve eksiksiz harita kaydı fark yaratabilir. Sanayi çalışanlarının yoğun olduğu ilçelerde iş stresi ve tükenmişlik, Gebze ve Darıca'da ise aile ve çocuk-ergen çalışmalarıyla ilgili aramalar öne çıkar.",
     tablo: [
@@ -249,7 +249,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Sanayi ilçeleri (online)', arama: 'tükenmişlik terapi online', oneri: 'İş stresi ve tükenmişlik üzerine bilgilendirici yazılar.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki psikologlarla gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki psikologlarla gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz." },
       { q: 'Ofisim yok, sadece online çalışıyorum; site yine de faydalı mı?', a: 'Evet. Online çalışan psikologlar için site, danışan adayının sizi tanıdığı tek yer olabilir. Uzmanlık, yaklaşım ve seans sürecini anlatan sade bir site güven oluşturur.' },
     ],
   },
@@ -317,7 +317,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
   },
   'kocaeli-veteriner': {
     vurgu: 'İzmit, Kartepe ve Gebze İçin Klinik SEO',
-    kisaOzet: "Kocaeli'de evcil hayvan sahipleri veterineri İzmit, Kartepe, Başiskele ve Gebze gibi ilçe adlarıyla arar. İzmit merkezli ekibimizle hizmet sayfaları, Google İşletme Profili ve acil iletişimi öne çıkaran siteyi birlikte kuruyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
+    kisaOzet: "Kocaeli'de evcil hayvan sahipleri veterineri İzmit, Kartepe, Başiskele ve Gebze gibi ilçe adlarıyla arar. Ekibimizle hizmet sayfaları, Google İşletme Profili ve acil iletişimi öne çıkaran siteyi birlikte kuruyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
     yerelBaslik: 'Bahçeli evler ve geniş ilçe yapısı',
     yerelMetin: "Kartepe ve Başiskele gibi bahçeli konutların yoğun olduğu ilçelerde köpek sahiplerinin aramaları öne çıkar; uzak mesafeler nedeniyle 'eve gelen veteriner' ve acil aramaları da belirgindir. Gebze ve Darıca'da ise apartman yaşamına bağlı kedi sahiplerinin aramaları yoğundur.",
     tablo: [
@@ -326,7 +326,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Gebze / Darıca', arama: 'gebze kedi veteriner', oneri: 'Kısırlaştırma ve aşı sayfaları, kolay randevu.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki kliniklerle gerektiğinde yüz yüze görüşebiliyor, fotoğraf ve içerik sürecini birlikte planlayabiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki kliniklerle gerektiğinde yüz yüze görüşebiliyor, fotoğraf ve içerik sürecini birlikte planlayabiliyoruz." },
       { q: 'Evde muayene hizmetimi sitede nasıl anlatmalıyım?', a: 'Hangi ilçelere gittiğinizi, hangi işlemlerin evde yapılabildiğini ve randevu yolunu net yazın. Gidemediğiniz bölgeleri hizmet bölgesi olarak göstermemek gerekir.' },
     ],
   },
@@ -394,7 +394,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
   },
   'kocaeli-mali-musavir': {
     vurgu: 'İzmit ve Gebze İçin Muhasebe Bürosu SEO',
-    kisaOzet: "Kocaeli'de işletmeler mali müşaviri İzmit, Gebze ve Dilovası gibi ilçe adlarıyla arar; sanayi firmaları ve tedarikçiler öne çıkar. İzmit merkezli ekibimizle meslek kurallarına uygun site ve SEO çalışması yapıyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
+    kisaOzet: "Kocaeli'de işletmeler mali müşaviri İzmit, Gebze ve Dilovası gibi ilçe adlarıyla arar; sanayi firmaları ve tedarikçiler öne çıkar. Ekibimizle meslek kurallarına uygun site ve SEO çalışması yapıyoruz; gerektiğinde yüz yüze görüşebiliriz. Sıralama garantisi verilmez.",
     yerelBaslik: 'Organize sanayi bölgeleri ve tedarikçi firmalar',
     yerelMetin: "Kocaeli'de Gebze, Dilovası ve TOSB gibi organize sanayi bölgelerindeki üretici ve tedarikçi firmalar, sektörü bilen mali müşavir arar. İzmit merkezde ise esnaf, serbest meslek sahipleri ve yeni kurulan şirketler öne çıkar. Bu iki kitleye ayrı hizmet sayfaları hazırlamak doğru müşteriyi getirir.",
     tablo: [
@@ -403,7 +403,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Körfez / Derince', arama: 'derince mali müşavir', oneri: 'Lojistik ve liman çevresi firmalarına yönelik içerik.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki mali müşavirlik bürolarıyla gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki mali müşavirlik bürolarıyla gerektiğinde yüz yüze görüşebiliyor, süreci WhatsApp ve video görüşmeyle de yürütebiliyoruz." },
       { q: 'Sanayi firmalarına yönelik sayfa neden ayrı olmalı?', a: 'Sanayi firmalarının ihtiyaçları (maliyet muhasebesi, teşvikler, dış ticaret) esnafın ihtiyaçlarından farklıdır. Ayrı sayfa, hem aramada hem görüşmede doğru beklentiyi kurar.' },
     ],
   },
@@ -425,7 +425,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
   // ───────── KOCAELİ: EK SEKTÖRLER ─────────
   'kocaeli-guzellik-merkezi': {
     vurgu: 'Randevu Getiren Site ve Harita Görünürlüğü',
-    kisaOzet: "Kocaeli'de güzellik merkezi arayanlar çoğunlukla 'ilçe + işlem' diye arar: 'izmit cilt bakımı', 'gebze lazer epilasyon' gibi. İzmit merkezli ekibimizle işlem sayfaları, Google İşletme Profili ve online randevuya yönlendiren bir site kuruyoruz; gerektiğinde yüz yüze görüşebiliriz. Sonuç vaadi içeren dil kullanmıyoruz.",
+    kisaOzet: "Kocaeli'de güzellik merkezi arayanlar çoğunlukla 'ilçe + işlem' diye arar: 'izmit cilt bakımı', 'gebze lazer epilasyon' gibi. Ekibimizle işlem sayfaları, Google İşletme Profili ve online randevuya yönlendiren bir site kuruyoruz; gerektiğinde yüz yüze görüşebiliriz. Sonuç vaadi içeren dil kullanmıyoruz.",
     yerelBaslik: 'İlçe yakınlığı ve gerçek fotoğraf belirleyici',
     yerelMetin: "Güzellik hizmetlerinde müşteri evine veya işine yakın merkezi tercih eder; bu yüzden Kocaeli'de aramalar il adıyla değil İzmit, Gebze, Darıca ve Kartepe gibi ilçe adlarıyla yapılır. Merkezin gerçek fotoğrafları, uzman bilgisi, hijyen ve randevu kolaylığı karar vermede öne çıkar. Estetik içerikli işlemlerde mevzuat gereği önce-sonra görselleri ve kesin sonuç vaadi kullanılmamalıdır.",
     tablo: [
@@ -434,13 +434,13 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Kartepe / Başiskele', arama: 'kartepe kuaför', oneri: 'Eksiksiz Google İşletme Profili ve gerçek fotoğraflar.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki güzellik merkezleriyle gerektiğinde yüz yüze görüşüp fotoğraf ve içerik sürecini birlikte planlayabiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki güzellik merkezleriyle gerektiğinde yüz yüze görüşüp fotoğraf ve içerik sürecini birlikte planlayabiliyoruz." },
       { q: 'Güzellik merkezi sitesinde önce-sonra fotoğrafı kullanılabilir mi?', a: 'Estetik ve sağlıkla ilişkili işlemlerde önce-sonra görselleri ve kesin sonuç vaadi mevzuat açısından risklidir. İşlemi, süreci ve merkezinizi anlatan gerçek fotoğraflar daha güvenli bir yoldur.' },
     ],
   },
   'kocaeli-emlak': {
     vurgu: 'İlan, Bölge Rehberi ve Yerel Görünürlük',
-    kisaOzet: "Kocaeli'de emlak aramaları ilçe ve semt düzeyinde yapılır: 'kartepe satılık villa', 'gebze kiralık daire' gibi. İzmit merkezli ekibimizle ilan sayfaları, bölge rehberleri ve Google İşletme Profili ile ofisinizin bu aramalarda görünmesini sağlıyoruz; gerektiğinde yüz yüze görüşebiliriz.",
+    kisaOzet: "Kocaeli'de emlak aramaları ilçe ve semt düzeyinde yapılır: 'kartepe satılık villa', 'gebze kiralık daire' gibi. Ekibimizle ilan sayfaları, bölge rehberleri ve Google İşletme Profili ile ofisinizin bu aramalarda görünmesini sağlıyoruz; gerektiğinde yüz yüze görüşebiliriz.",
     yerelBaslik: 'Sanayi, yeni konut ve yazlık: üç ayrı emlak pazarı',
     yerelMetin: "Kocaeli'de emlak talebi üç farklı kaynaktan gelir: Gebze, Çayırova ve Dilovası çevresinde sanayi çalışanlarının kiralık arayışı; Kartepe ve Başiskele'de yeni konut ve villa projeleri; Gölcük, Karamürsel ve Kandıra'da yazlık talebi. Her biri için ayrı bölge rehberi ve ilan sayfası, ziyaretçinin aradığı bilgiyi doğrudan bulmasını sağlar.",
     tablo: [
@@ -449,13 +449,13 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Gölcük / Karamürsel / Kandıra', arama: 'karamürsel satılık yazlık', oneri: 'Sezona göre güncellenen yazlık ilanları ve plaj mesafesi.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki emlak ofisleriyle gerektiğinde yüz yüze görüşebiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki emlak ofisleriyle gerektiğinde yüz yüze görüşebiliyoruz." },
       { q: 'İlanlar zaten portallarda var, ayrıca site gerekir mi?', a: 'Portallar ilan görünürlüğü sağlar ama ofisinizi markalaştırmaz. Bölge rehberleri ve kendi ilan sayfalarınız, "ilçe + emlak" aramalarında ofisinizin adıyla görünmenizi ve doğrudan iletişim almanızı sağlar.' },
     ],
   },
   'kocaeli-oto-servis': {
     vurgu: 'Sanayi Bölgesinden Mahalleye Servis Aramaları',
-    kisaOzet: "Kocaeli'de oto servis arayanlar çoğunlukla acil ve telefondan arar: 'izmit oto elektrik', 'gebze ağır vasıta servisi' gibi. İzmit merkezli ekibimizle hizmet sayfaları, Google İşletme Profili ve tek dokunuşla arama düğmesi olan hızlı bir site kuruyoruz; gerektiğinde yüz yüze görüşebiliriz.",
+    kisaOzet: "Kocaeli'de oto servis arayanlar çoğunlukla acil ve telefondan arar: 'izmit oto elektrik', 'gebze ağır vasıta servisi' gibi. Ekibimizle hizmet sayfaları, Google İşletme Profili ve tek dokunuşla arama düğmesi olan hızlı bir site kuruyoruz; gerektiğinde yüz yüze görüşebiliriz.",
     yerelBaslik: 'Filo, ağır vasıta ve bireysel araç aramaları',
     yerelMetin: "Kocaeli'de çok sayıda fabrika, lojistik firması ve otomotiv tedarikçisi bulunduğu için filo bakımı ve ağır vasıta servisi aramaları diğer illere göre daha belirgindir. İzmit ve ilçe merkezlerinde ise bireysel araç sahipleri bakım, oto elektrik ve kaporta için yakınındaki servisi arar. Markanın yetkili servisi değilseniz 'yetkili servis' ifadesi yerine 'özel servis' kullanılmalıdır.",
     tablo: [
@@ -464,13 +464,13 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Körfez / Derince', arama: 'körfez tır servisi', oneri: 'Liman ve lojistik çevresine yönelik hizmet sayfası.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki servislerle gerektiğinde yüz yüze görüşebiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki servislerle gerektiğinde yüz yüze görüşebiliyoruz." },
       { q: 'Oto servis için Google Ads mi SEO mu?', a: 'Acil aramalarda bölgeyle sınırlı, küçük bütçeli Google Ads hızlı talep getirebilir; SEO ve Google İşletme Profili ise kalıcı görünürlük sağlar. Çoğu servis için ikisinin birlikte kullanılması verimlidir.' },
     ],
   },
   'kocaeli-restoran': {
     vurgu: 'Menü, Rezervasyon ve Harita Görünürlüğü',
-    kisaOzet: "Kocaeli'de restoran ve kafe aramaları konum ve fırsat odaklıdır: 'izmit sahil kahvaltı', 'maşukiye restoran' gibi. İzmit merkezli ekibimizle menü ve rezervasyon sayfası, Google İşletme Profili ve fotoğraf düzeniyle işletmenizin bu aramalarda öne çıkmasını sağlıyoruz; gerektiğinde yüz yüze görüşebiliriz.",
+    kisaOzet: "Kocaeli'de restoran ve kafe aramaları konum ve fırsat odaklıdır: 'izmit sahil kahvaltı', 'maşukiye restoran' gibi. Ekibimizle menü ve rezervasyon sayfası, Google İşletme Profili ve fotoğraf düzeniyle işletmenizin bu aramalarda öne çıkmasını sağlıyoruz; gerektiğinde yüz yüze görüşebiliriz.",
     yerelBaslik: 'Şehir merkezi, doğa turizmi ve sahil',
     yerelMetin: "Kocaeli'de yeme-içme talebi bölgeye göre değişir: İzmit sahili ve merkezinde iş çıkışı ve hafta sonu aramaları, Kartepe ve Maşukiye'de İstanbul'dan gelen hafta sonu ziyaretçileri, Karamürsel ve Kandıra kıyılarında ise yaz sezonu. Güncel menü, gerçek fotoğraflar, çalışma saatleri ve kolay rezervasyon bu aramalarda belirleyicidir.",
     tablo: [
@@ -479,13 +479,13 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Karamürsel / Kandıra (Kerpe, Kefken)', arama: 'kerpe balık restoranı', oneri: 'Sezon saatleri ve güncel menü; harita fotoğrafları.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki restoran ve kafelerle gerektiğinde yüz yüze görüşüp fotoğraf çekimini birlikte planlayabiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki restoran ve kafelerle gerektiğinde yüz yüze görüşüp fotoğraf çekimini birlikte planlayabiliyoruz." },
       { q: 'Restoran için web sitesi gerçekten gerekli mi, Instagram yetmez mi?', a: "Instagram keşif için güçlüdür ama 'ilçe + kahvaltı/restoran' aramaları Google'da yapılır. Hızlı bir menü sayfası ve eksiksiz Google İşletme Profili bu aramalarda görünmenizi sağlar." },
     ],
   },
   'kocaeli-ozel-hastane': {
     vurgu: 'Branş Sayfaları ve Mevzuata Uygun Görünürlük',
-    kisaOzet: "Kocaeli'de hastalar özel hastane ve polikliniği çoğunlukla 'ilçe + branş' diye arar: 'gebze kardiyoloji', 'izmit çocuk doktoru' gibi. İzmit merkezli ekibimizle branş ve hekim sayfaları, Google İşletme Profili ve randevuya yönlendiren hızlı bir site kuruyoruz; sağlık tanıtım mevzuatına uygun, iddiasız dil kullanıyoruz.",
+    kisaOzet: "Kocaeli'de hastalar özel hastane ve polikliniği çoğunlukla 'ilçe + branş' diye arar: 'gebze kardiyoloji', 'izmit çocuk doktoru' gibi. Ekibimizle branş ve hekim sayfaları, Google İşletme Profili ve randevuya yönlendiren hızlı bir site kuruyoruz; sağlık tanıtım mevzuatına uygun, iddiasız dil kullanıyoruz.",
     yerelBaslik: 'Kalabalık ilçeler ve branş bazlı aramalar',
     yerelMetin: "Kocaeli'nin en kalabalık ilçeleri olan İzmit ve Gebze'de branş bazlı aramalar yoğundur; Darıca, Çayırova ve Körfez'den gelen hastalar da genellikle en yakın merkezi arar. Branş ve hekim sayfaları, anlaşmalı kurumlar ve randevu bilgisi net olduğunda hasta doğru sayfaya ulaşır. Sağlık kuruluşlarında tanıtım, Sağlık Bakanlığı mevzuatıyla sınırlıdır; yönlendirici ve iddialı ifadeler kullanılmamalıdır.",
     tablo: [
@@ -494,7 +494,7 @@ const icerik: Record<string, SektorSehirIcerik> = {
       { bolge: 'Körfez / Derince / Gölcük', arama: 'gölcük poliklinik', oneri: 'Eksiksiz harita kaydı ve kısa branş listesi.' },
     ],
     sss: [
-      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. İzmit merkezli bir ekibiz; Kocaeli'deki sağlık kuruluşlarıyla gerektiğinde yüz yüze görüşebiliyoruz." },
+      { q: 'Kocaeli için yüz yüze çalışabiliyor musunuz?', a: "Evet. Kocaeli'deki sağlık kuruluşlarıyla gerektiğinde yüz yüze görüşebiliyoruz." },
       { q: 'Özel hastane sitesinde nelere dikkat edilmeli?', a: 'Hekim ve branş bilgisi, anlaşmalı kurumlar, randevu yolu ve iletişim net olmalı. Tedavi sonucu vaadi, karşılaştırma ve yönlendirici ifadeler mevzuat gereği kullanılmamalıdır.' },
     ],
   },

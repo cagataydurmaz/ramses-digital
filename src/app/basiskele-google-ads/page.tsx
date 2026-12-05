@@ -7,10 +7,10 @@ const v: GebzeHizmetVeri = {
   baslik: 'Başiskele Google Ads',
   h1: 'Başiskele Google Ads',
   h1Vurgu: 'AdWords Danışmanı ve Reklam Yönetimi',
-  giris: 'Başiskele’deki klinik, emlak, kafe ve hizmet işletmeleri için Google Ads (eski adıyla AdWords) kurulumu, reklam yönetimi ve ölçümü. İzmit merkezli ekip.',
+  giris: 'Başiskele’deki klinik, emlak, kafe ve hizmet işletmeleri için Google Ads (eski adıyla AdWords) kurulumu, reklam yönetimi ve ölçümü.',
   kisaOzet: 'Başiskele’de Google Ads, İzmit, Kartepe ve Gölcük’ten hizmet arayan kişiye o anda görünmenizi sağlar. Kampanyayı semt ve hizmet adlarıyla kuruyor, alakasız tıklamaları ayıklıyor, telefon ve WhatsApp taleplerini ölçüyoruz. 6 ay ve üzeri çalışmada yönetim ücretinde %10 indirim var. Fiyat için AI teklif hesaplayıcıyı kullanabilirsiniz.',
   metaTitle: 'Başiskele Google Ads – AdWords Danışmanı | Ramses Dijital',
-  metaDesc: 'Başiskele’de Google Ads (AdWords) danışmanlığı ve reklam yönetimi: semt hedefli kampanya, ölçülen telefon ve WhatsApp talepleri. İzmit merkezli ekip.',
+  metaDesc: 'Başiskele’de Google Ads (AdWords) danışmanlığı ve reklam yönetimi: semt hedefli kampanya, ölçülen telefon ve WhatsApp talepleri.',
   hizmetAdi: 'Başiskele Google Ads Yönetimi',
   kartlar: [
     { icon: MapPin, title: 'Yakın bölge hedefi', desc: 'Başiskele, İzmit merkez, Kartepe ve Gölcük; hizmet verdiğiniz yarıçapın dışına gösterim yapılmaz.' },

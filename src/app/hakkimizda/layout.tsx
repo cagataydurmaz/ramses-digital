@@ -3,10 +3,10 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Hakkımızda | Ramses Dijital — Mühendislik Temelli Dijital Ajans',
   description:
-    '2019\'dan bu yana, bugün İzmit merkezli, kurucusu Çağatay Durmaz tarafından yönetilen Ramses Dijital\'in hikâyesi ve değerleri. 50+ tamamlanan proje, 5+ yıl deneyim.',
+    '2019\'dan bu yana, kurucusu Çağatay Durmaz tarafından yönetilen Ramses Dijital\'in hikâyesi ve değerleri. 50+ tamamlanan proje, 5+ yıl deneyim.',
   openGraph: {
     title: 'Hakkımızda | Ramses Dijital',
-    description: 'Mühendislik disiplini ile dijital pazarlamayı birleştiren İzmit merkezli ajans. 5+ yıl deneyim, 50+ proje.',
+    description: 'Mühendislik disiplini ile dijital pazarlamayı birleştiren ajans. 5+ yıl deneyim, 50+ proje.',
     url: 'https://ramsesdigital.com/hakkimizda',
   },
   alternates: { canonical: 'https://ramsesdigital.com/hakkimizda' },
@@ -25,7 +25,7 @@ export default function HakkimizdaLayout({ children }: { children: React.ReactNo
             name: 'Hakkımızda — Ramses Dijital',
             url: 'https://ramsesdigital.com/hakkimizda',
             description:
-              '2019\'dan bu yana dijital pazarlama ajansı; bugün İzmit merkezli. Mühendis kökenli kurucu Çağatay Durmaz tarafından yönetilen, veri odaklı ve şeffaf raporlayan ajans.',
+              '2019\'dan bu yana dijital pazarlama ajansı. Mühendis kökenli kurucu Çağatay Durmaz tarafından yönetilen, veri odaklı ve şeffaf raporlayan ajans.',
             mainEntity: {
               '@type': 'Organization',
               name: 'Ramses Dijital',
