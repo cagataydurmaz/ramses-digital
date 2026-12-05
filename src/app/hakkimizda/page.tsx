@@ -180,11 +180,11 @@ export default function AboutPage() {
               <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
                 <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
                 <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-                <Image src="/ekip/hakan-ay-kare.webp" alt="Hakan Ay, Ramses Dijital kurumsal satış ve iş geliştirme uzmanı" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
+                <Image src="/ekip/hakan-ay-kare.webp" alt="Hakan Ay, Ramses Dijital kurumsal satış yöneticisi" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
               </div>
               <div className="min-w-0">
                 <h3 className="text-white text-lg font-semibold">Hakan Ay</h3>
-                <p className="text-blue-400 text-sm font-medium mb-2">Kurumsal Satış ve İş Geliştirme Uzmanı</p>
+                <p className="text-blue-400 text-sm font-medium mb-2">Kurumsal Satış Yöneticisi</p>
                 <p className="text-zinc-400 text-sm leading-relaxed">
                   Kurumsal müşterilerle iş birliklerini ve yeni iş fırsatlarını yürütür. Çevre Mühendisi; B2B
                   satış, bayi yönetimi ve müşteri operasyonlarında deneyime sahiptir.
@@ -368,7 +368,7 @@ export default function AboutPage() {
                 {
                   '@type': 'Person',
                   name: 'Hakan Ay',
-                  jobTitle: 'Kurumsal Satış ve İş Geliştirme Uzmanı',
+                  jobTitle: 'Kurumsal Satış Yöneticisi',
                   image: 'https://ramsesdigital.com/ekip/hakan-ay-kare.webp',
                 },
                 {
