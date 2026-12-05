@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: 'Ayda kaç içerik üretiyorsunuz?',
-    a: 'İçerik hacmi platforma ve pakete göre değişir; ücretsiz danışmanlıkta ihtiyacınıza uygun bir aylık içerik takvimi netleştiriyoruz.',
+    a: 'Üç paketimiz var: Başlangıç (ayda 12 gönderi, 4 Reels, 8 story, 1 platform), Profesyonel (16 gönderi, 8 Reels, 15 story, 2 platform) ve Kurumsal (20 gönderi, 12 Reels, 30 story, 3 platform, video çekim desteği). Size uygun paketi ve tahmini fiyatı teklif hesaplayıcıda görebilirsiniz.',
   },
   {
     q: 'Video içerik prodüksiyonu neleri kapsıyor?',
@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     q: 'İçerikleri kim yayınlayacak?',
-    a: 'Teslim ettiğimiz içerikleri siz veya ekibiniz platforma yükler. İsterseniz Meta Business Suite gibi araçlarda zamanlanmış paylaşım için dosyaları hazır formatta teslim ediyoruz.',
+    a: 'Paylaşımları biz yapıyoruz: içerikler onayınızdan sonra takvime göre hesabınızda yayınlanır. Kendiniz paylaşmak isterseniz dosyaları hazır formatta da teslim edebiliyoruz.',
   },
   {
     q: 'Sadece Instagram için mi çalışıyorsunuz?',

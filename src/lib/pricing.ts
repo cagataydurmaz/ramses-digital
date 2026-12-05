@@ -72,10 +72,12 @@ export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
   },
   // Sosyal medya yönetimi: hesap yönetimi + içerik üretimi + paylaşım ve yorum/mesaj takibi
   // (kullanıcı 25 Kasım 2026'da kapsamın hesap yönetimini de içerdiğini belirtti).
+  // 4 Aralık 2026 (kullanıcı onaylı): 3 paket. İşletme büyüklüğüne göre varsayılan paket önerilir
+  // (küçük → Başlangıç, orta → Profesyonel, büyük → Kurumsal), ziyaretçi hesaplayıcıda değiştirebilir.
   'Sosyal Medya': {
-    kucuk: { min: 8000, max: 14000, unit: 'aylık', note: 'haftada 3-4 içerik tasarımı, 1-2 platform formatı' },
-    orta: { min: 15000, max: 24000, unit: 'aylık', note: 'haftada 5-6 içerik tasarımı + reels, 2-3 platform formatı' },
-    buyuk: { min: 25000, max: 38000, unit: 'aylık', note: 'çoklu platform, video prodüksiyon desteği, yoğun içerik hacmi' },
+    kucuk: { min: 8000, max: 14000, unit: 'aylık', note: 'Başlangıç Paketi: ayda 12 gönderi, 4 Reels, 8 story, 1 platform' },
+    orta: { min: 15000, max: 24000, unit: 'aylık', note: 'Profesyonel Paket: ayda 16 gönderi, 8 Reels, 15 story, 2 platform' },
+    buyuk: { min: 25000, max: 38000, unit: 'aylık', note: 'Kurumsal Paket: ayda 20 gönderi, 12 Reels, 30 story, 3 platform, video çekim desteği' },
   },
   'Web Tasarım': {
     kucuk: { min: 15000, max: 25000, unit: 'tek seferlik', note: 'yeni site ya da mevcut sitenin düzenlenmesi' },
@@ -104,6 +106,31 @@ export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
   },
 }
 
+// Sosyal medya paketleri (4 Aralık 2026, kullanıcı onaylı). Fiyat, paketin karşılık geldiği
+// büyüklükteki 'Sosyal Medya' aralığından gelir; sitede ₺ yazılmaz, yalnız hesaplayıcı sonucunda görünür.
+export type SosyalPaket = 'baslangic' | 'profesyonel' | 'kurumsal'
+export const SOSYAL_PAKETLER: Record<SosyalPaket, { ad: string; kimin: string; boyut: BusinessSize; icerik: string[] }> = {
+  baslangic: {
+    ad: 'Başlangıç Paketi',
+    kimin: 'Kafe, butik, yerel işletme',
+    boyut: 'kucuk',
+    icerik: ['Ayda 12 gönderi, 4 Reels, 8 story', '1 platform yönetimi', 'Aylık içerik takvimi', 'Yorum ve mesaj takibi', 'Aylık rapor'],
+  },
+  profesyonel: {
+    ad: 'Profesyonel Paket',
+    kimin: 'Klinik, restoran, e-ticaret',
+    boyut: 'orta',
+    icerik: ['Ayda 16 gönderi, 8 Reels, 15 story', '2 platform yönetimi', 'Aylık içerik takvimi', 'Yorum ve mesaj takibi', 'Aylık rapor'],
+  },
+  kurumsal: {
+    ad: 'Kurumsal Paket',
+    kimin: 'Şirket, zincir, marka',
+    boyut: 'buyuk',
+    icerik: ['Ayda 20 gönderi, 12 Reels, 30 story', '3 platform yönetimi', 'Video çekim desteği', 'Yorum ve mesaj takibi', 'Haftalık rapor'],
+  },
+}
+export const BOYUT_PAKET: Record<BusinessSize, SosyalPaket> = { kucuk: 'baslangic', orta: 'profesyonel', buyuk: 'kurumsal' }
+
 export const businessSizeLabels: Record<BusinessSize, string> = {
   kucuk: 'Küçük İşletme',
   orta: 'Orta İşletme',
@@ -119,7 +146,8 @@ export interface QuoteEstimate {
   unpriced: string[]
 }
 
-export function estimateQuote(services: string[], size: BusinessSize): QuoteEstimate {
+// boyutlar: bazı hizmetlerin fiyatı işletme büyüklüğünden değil seçilen paketten gelir (ör. 'Sosyal Medya').
+export function estimateQuote(services: string[], size: BusinessSize, boyutlar: Record<string, BusinessSize> = {}): QuoteEstimate {
   let monthlyMin = 0
   let monthlyMax = 0
   let oneTimeMin = 0
@@ -128,7 +156,7 @@ export function estimateQuote(services: string[], size: BusinessSize): QuoteEsti
   const unpriced: string[] = []
 
   for (const service of services) {
-    const range = pricing[service]?.[size]
+    const range = pricing[service]?.[boyutlar[service] ?? size]
     if (!range) {
       unpriced.push(service)
       continue

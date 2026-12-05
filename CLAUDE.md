@@ -43,7 +43,7 @@ Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayr�
 - İç bağlantı kümesi: `IlceBaglantilari` (şehir SEO, şehir × hizmet ve ilçe sayfalarında, `ilSeo.ts` `ust.slug` ile otomatik).
 - GA4 `G-JQWD80KVTJ` (mülk p531200144, oturum ramsesdigitalagency@gmail.com, authuser=2). Talep etkinliği `generate_lead` (method: whatsapp/telefon/whatsapp_form/whatsapp_ai/iletisim_formu) + Google Ads dönüşümü; `src/lib/tracking.ts`, `LeadTracker.tsx`. 18 Kasım 2026'dan itibaren ölçülüyor.
 - Search Console: sc-domain:ramsesdigital.com (durmazcagatay@gmail.com). Bing Webmaster ve IndexNow kurulu.
-- Zamanlanmış görevler: günlük indeksleme isteği (`~/.claude/scheduled-tasks/ramses-gunluk-indeksleme`), aylık il raporu (her ayın 1'i).
+- Zamanlanmış görevler: indeksleme isteği Pazartesi ve Perşembe 12:30 (`~/.claude/scheduled-tasks/ramses-indeksleme-pzt-per`), aylık il raporu (her ayın 1'i).
 
 ## Bekleyen işler (24 Kasım 2026)
 - Derinleşme sırası: Kocaeli → İstanbul → Sakarya → İzmir → Ankara (24 Kasım'da hepsinin ilk turu yapıldı). Yeni ilçe/sektör sayfası yalnızca Search Console'da o ilçe/hizmet adıyla ~10+ gösterim varsa açılır.
@@ -53,6 +53,6 @@ Kural: bir yerde hangi hizmet aranıyorsa (Search Console'da gösterim) ona ayr�
 - 1 Aralık aylık raporundan sonra İç Anadolu + Karadeniz için veri bazlı karar.
 - "Kocaeli web tasarım" aramasında /kocaeli-web-tasarim ile /hizmetler/web-tasarim-kocaeli yarışıyor (1 Aralık 2026): 2–3 hafta dokunulmaz; 1 Ocak aylık il raporundaki karşılaştırmaya göre karar, değişiklik kullanıcı onayıyla.
 - Zengin ilçe sayfalarında başlık kalıbı ve özgün içerik payı (30 Kasım 2026 denetimi): karar aylık il raporundaki "Zengin ilçe sayfaları" tablosuna göre verilecek; veri olmadan başlık/içerik değiştirilmez.
-- Instagram (@ramsesdijital) gönderileri 30 Kasım 2026'dan itibaren "dolu kaydırmalı": kurallar `~/ramses-video/gonderi/DOLU_KAYDIRMALI.md`.
-- YouTube kanalı @RamsesDijital (30 Kasım 2026): her gün Reels ile aynı video 19:00 Shorts; Salı-Cuma yatay eğitim + Shorts (görev `ramses-youtube-yatay`). Video kalıbı `~/ramses-video/src/ShortsYeni.tsx` (dikey) ve `YatayEgitim.tsx` (yatay); takvim `~/ramses-video/youtube-takvimi.md`. Site alt bilgisinde YouTube bağlantısı var.
-- Haftalık trend blog (29 Kasım 2026): her Pazartesi `ramses-haftalik-trend-blog` görevi `blog/<tarih>-<slug>` dalında taslak hazırlar; kullanıcı "blog yayına al" derse dalı main'e merge + push + IndexNow. Kayıt: `.paylasim/blog-gecmisi.md`.
+- Instagram (@ramsesdijital) 3 Aralık 2026'dan beri yalnız Reels odaklı: kaydırmalı gönderi + hikâye görevleri duraklatıldı (yeni hesapta erişim ~0; takipçi birkaç yüze çıkınca haftada 1–2 kaydırmalı önerilecek). Gönderi kuralları yine `~/ramses-video/gonderi/DOLU_KAYDIRMALI.md`.
+- YouTube kanalı @RamsesDijital (30 Kasım 2026): her gün Reels ile aynı video 19:00 Shorts; yatay eğitim görevi `ramses-youtube-yatay` 3 Aralık 2026dan beri DURAKLATILDI (yatay 0–6 izlenme; önce kendi sesli Shorts, ~100–200 abonede ayda 1 yatay düşünülür). Video kalıbı `~/ramses-video/src/ShortsYeni.tsx` (dikey) ve `YatayEgitim.tsx` (yatay); takvim `~/ramses-video/youtube-takvimi.md`. Site alt bilgisinde YouTube bağlantısı var.
+- Haftalık trend blog (29 Kasım 2026; 2 Aralık 2026dan beri Perşembe 15:00): her Perşembe `ramses-haftalik-trend-blog` görevi `blog/<tarih>-<slug>` dalında taslak hazırlar; kullanıcı "blog yayına al" derse dalı main'e merge + push + IndexNow. Kayıt: `.paylasim/blog-gecmisi.md`.

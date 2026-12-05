@@ -27,7 +27,7 @@ import {
   Megaphone,
 } from 'lucide-react'
 import CalendlyButton from '@/components/CalendlyButton'
-import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, EK_HIZMET_SAYFASI, DAHIL_BOLGE, KAPSAM, type BusinessSize } from '@/lib/pricing'
+import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, EK_HIZMET_SAYFASI, DAHIL_BOLGE, KAPSAM, SOSYAL_PAKETLER, BOYUT_PAKET, type BusinessSize, type SosyalPaket } from '@/lib/pricing'
 import { waMesaj, waLink } from '@/lib/whatsapp'
 
 const WHATSAPP_NUMBER = '905355601936'
@@ -219,6 +219,8 @@ export default function TeklifAlCalculator() {
   const [seoTakip, setSeoTakip] = useState<'aylik' | 'uc' | 'yok'>('aylik')
   // Takibe site bakımı da eklensin mi (içerik ekleme, güvenlik, yedek)?
   const [siteBakim, setSiteBakim] = useState(false)
+  // Sosyal medya paketi: null = işletme büyüklüğüne göre önerilen paket (küçük → Başlangıç vb.).
+  const [smPaket, setSmPaket] = useState<SosyalPaket | null>(null)
   // Bölgesel görünürlük: kaç bölgede (ilçe/semt/sanayi bölgesi) görünmek istiyor? İlk DAHIL_BOLGE kurulumda dahil.
   // 0 = kuruluma dahil olan kadar (büyüklüğe göre 4 / 10 / 20).
   const [bolgeSayisi, setBolgeSayisi] = useState(0)
@@ -290,6 +292,9 @@ export default function TeklifAlCalculator() {
   const ekBolgeTutar = ekBolge * EK_BOLGE_UCRETI
   // Kullanıcıya/AI'ya/WhatsApp'a giden okunur liste (reklam kurulumları ayrıca yazılmaz).
   const displayServices = effectiveServices.filter((s) => s !== 'Google Ads Kurulum' && s !== 'Meta Ads Kurulum')
+  const aktifPaket: SosyalPaket = smPaket ?? BOYUT_PAKET[businessSize || 'kucuk']
+  const fiyatBoyutlari: Record<string, BusinessSize> = { 'Sosyal Medya': SOSYAL_PAKETLER[aktifPaket].boyut }
+  const etiket = (s: string) => s === 'Sosyal Medya' ? `Sosyal Medya Yönetimi (${SOSYAL_PAKETLER[aktifPaket].ad})` : serviceLabels[s] ?? s
 
   const handleSubmit = async () => {
     if (!businessType || !businessSize || services.length === 0) return
@@ -302,7 +307,7 @@ export default function TeklifAlCalculator() {
       const response = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ businessType, businessSize: businessSizeLabels[businessSize], services: displayServices.map((s) => serviceLabels[s] ?? s), websiteUrl }),
+        body: JSON.stringify({ businessType, businessSize: businessSizeLabels[businessSize], services: displayServices.map((s) => etiket(s)), websiteUrl }),
       })
 
       if (!response.body) throw new Error('No body')
@@ -332,6 +337,7 @@ export default function TeklifAlCalculator() {
     setServices([])
     setSeoTakip('aylik')
     setSiteBakim(false)
+    setSmPaket(null)
     setBolgeSayisi(0)
     setWebMod('yeni')
     setWebsiteUrl('')
@@ -350,7 +356,7 @@ export default function TeklifAlCalculator() {
     const sizeLabel = businessSize ? businessSizeLabels[businessSize] : ''
     const fiyat: string[] = []
     if (businessSize) {
-      const est = estimateQuote(effectiveServices, businessSize)
+      const est = estimateQuote(effectiveServices, businessSize, fiyatBoyutlari)
       if (est.monthlyMax > 0) fiyat.push(`aylık ~${est.monthlyMin.toLocaleString('tr-TR')}–${est.monthlyMax.toLocaleString('tr-TR')}₺`)
       if (est.oneTimeMax > 0) fiyat.push(`tek seferlik ~${(est.oneTimeMin + ekBolgeTutar).toLocaleString('tr-TR')}–${(est.oneTimeMax + ekBolgeTutar).toLocaleString('tr-TR')}₺`)
       if (services.includes('SEO')) fiyat.push(`${bolgeSayisi > 0 ? bolgeSayisi : `${dahilBolge}'e kadar`} bölge`)
@@ -360,7 +366,7 @@ export default function TeklifAlCalculator() {
     return waLink(
       waMesaj('teklif hesaplayıcınızı kullandım, detayları konuşmak istiyorum:', [
         `İşletme: ${businessTypeLabel}${sizeLabel ? ` (${sizeLabel})` : ''}`,
-        `Hizmetler: ${displayServices.map((s) => serviceLabels[s] ?? s).join(', ')}`,
+        `Hizmetler: ${displayServices.map((s) => etiket(s)).join(', ')}`,
         websiteUrl && `Web sitem: ${websiteUrl}`,
         fiyat.length > 0 && `Tahmin: ${fiyat.join(', ')}`,
       ]),
@@ -577,6 +583,39 @@ export default function TeklifAlCalculator() {
                   )}
                 </div>
               )}
+
+              {/* Sosyal medya seçildiyse: paket (büyüklüğe göre önerilen işaretli gelir) */}
+              {services.includes('Sosyal Medya') && (
+                <div className="mt-4 p-3 sm:p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
+                  <p className="text-zinc-300 text-xs font-medium mb-3">Sosyal medya paketinizi seçin:</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {(Object.keys(SOSYAL_PAKETLER) as SosyalPaket[]).map((id) => {
+                      const pk = SOSYAL_PAKETLER[id]
+                      const secili = aktifPaket === id
+                      return (
+                        <button
+                          key={id}
+                          onClick={() => setSmPaket(id)}
+                          className={`p-3 rounded-lg border text-left transition-all ${
+                            secili ? 'border-blue-500/60 bg-blue-500/10' : 'border-white/[0.06] bg-transparent hover:border-white/20'
+                          }`}
+                        >
+                          <p className={`text-xs font-semibold mb-0.5 ${secili ? 'text-white' : 'text-zinc-400'}`}>
+                            {pk.ad}{id === 'profesyonel' && <span className="ml-1.5 text-[10px] text-blue-300">Önerilen</span>}
+                          </p>
+                          <p className="text-zinc-500 text-[11px] mb-1.5">{pk.kimin}</p>
+                          <ul className="space-y-0.5">
+                            {pk.icerik.slice(0, 3).map((m) => (
+                              <li key={m} className="text-zinc-400 text-[11px] leading-snug">• {m}</li>
+                            ))}
+                          </ul>
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <p className="text-zinc-500 text-[11px] mt-2">Reklam bütçesi pakete dahil değildir; reklam yönetimini ayrıca seçebilirsiniz.</p>
+                </div>
+              )}
             </div>
           )}
 
@@ -658,7 +697,7 @@ export default function TeklifAlCalculator() {
                     <p className="text-zinc-400 text-xs mb-5 -mt-2">
                       <span className="text-zinc-500">Seçilen hizmetler: </span>
                       <span className="text-zinc-200 font-medium">
-                        {displayServices.map((s) => serviceLabels[s] ?? s).join(', ')}
+                        {displayServices.map((s) => etiket(s)).join(', ')}
                       </span>
                     </p>
                   )}
@@ -671,7 +710,7 @@ export default function TeklifAlCalculator() {
 
                   {/* Tahmini fiyat aralığı — src/lib/pricing.ts'teki güncel fiyatlarımızdan hesaplanır */}
                   {isDone && businessSize && (() => {
-                    const est0 = estimateQuote(effectiveServices, businessSize)
+                    const est0 = estimateQuote(effectiveServices, businessSize, fiyatBoyutlari)
                     const est = { ...est0, oneTimeMin: est0.oneTimeMin + ekBolgeTutar, oneTimeMax: est0.oneTimeMax + ekBolgeTutar }
                     const hasAny = est.monthlyMin > 0 || est.oneTimeMin > 0
                     if (!hasAny) return null
@@ -679,7 +718,7 @@ export default function TeklifAlCalculator() {
                     // Birden fazla hizmet seçiliyse toplam rakamın altında hangi hizmetin
                     // ne kadarını oluşturduğu görünsün — "hangi ücrete hangisi dahil" net olsun.
                     const priceItems = effectiveServices
-                    .map((s) => ({ s, range: pricing[s]?.[businessSize] }))
+                    .map((s) => ({ s, range: pricing[s]?.[fiyatBoyutlari[s] ?? businessSize] }))
                     .filter((x): x is { s: string; range: NonNullable<typeof x.range> } => !!x.range)
                     const monthlyItems = priceItems.filter((x) => x.range.unit === 'aylık')
                     const oneTimeItems = priceItems.filter((x) => x.range.unit === 'tek seferlik')
@@ -697,7 +736,7 @@ export default function TeklifAlCalculator() {
                                 <ul className="mt-1.5 space-y-0.5">
                                   {monthlyItems.map(({ s, range }) => (
                                     <li key={s} className="text-zinc-500 text-xs">
-                                      {serviceLabels[s] ?? s}: {fmt(range.min)}{range.max !== range.min ? `–${fmt(range.max)}` : ''}₺/ay
+                                      {etiket(s)}: {fmt(range.min)}{range.max !== range.min ? `–${fmt(range.max)}` : ''}₺/ay
                                     </li>
                                   ))}
                                 </ul>
@@ -725,7 +764,7 @@ export default function TeklifAlCalculator() {
                                 <ul className="mt-1.5 space-y-0.5">
                                   {oneTimeItems.map(({ s, range }) => (
                                     <li key={s} className="text-zinc-500 text-xs">
-                                      {serviceLabels[s] ?? s}: {fmt(range.min)}{range.max !== range.min ? `–${fmt(range.max)}` : ''}₺
+                                      {etiket(s)}: {fmt(range.min)}{range.max !== range.min ? `–${fmt(range.max)}` : ''}₺
                                     </li>
                                   ))}
                                   {ekBolge > 0 && (
@@ -787,7 +826,7 @@ export default function TeklifAlCalculator() {
                             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
                               {effectiveServices.filter((s) => serviceIncludes[s]).map((s) => (
                                 <div key={s}>
-                                  <p className="text-white text-xs font-semibold mb-1.5">{serviceLabels[s] ?? s}</p>
+                                  <p className="text-white text-xs font-semibold mb-1.5">{etiket(s)}</p>
                                   {s === 'SEO Kurulum' && (
                                     <p className="text-blue-300/90 text-xs mb-1.5 leading-relaxed">{businessSizeLabels[businessSize]} kapsamı: {KAPSAM[businessSize].sehir}, {KAPSAM[businessSize].kelime} anahtar kelime, {KAPSAM[businessSize].rakip} rakip takibi; bölgeyle yapılan aramalar (ör. “Ostim asma kat”) için {DAHIL_BOLGE[businessSize]} bölgeye kadar, her bölgede 3 ana hizmet sayfası. Ek bölge: bölge başına {fmt(EK_BOLGE_UCRETI)}₺; bir bölgede ek hizmet sayfası: {fmt(EK_HIZMET_SAYFASI)}₺. 40'tan fazla bölge için özel teklif.</p>
                                   )}
@@ -798,7 +837,7 @@ export default function TeklifAlCalculator() {
                                     <p className="text-amber-400/80 text-xs mb-1.5">Tek seferlik — ilk ay için ayrıca yönetim ücreti alınmaz, yönetim ücreti 2. aydan başlar.</p>
                                   )}
                                   <ul className="space-y-1">
-                                    {serviceIncludes[s].map((item) => (
+                                    {(s === 'Sosyal Medya' ? SOSYAL_PAKETLER[aktifPaket].icerik : serviceIncludes[s]).map((item) => (
                                       <li key={item} className="flex items-start gap-1.5 text-zinc-500 text-xs">
                                         <CheckCircle2 size={11} className="text-blue-400 mt-0.5 shrink-0" />
                                         {item}

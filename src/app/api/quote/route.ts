@@ -34,7 +34,7 @@ Lütfen aşağıdaki formatta, KISA ve öz Türkçe bir öneri hazırla (toplam 
 
 ## Önerilen Paket
 
-[Pakete bir isim ver, tek cümlede neden uygun olduğunu açıkla]
+[Pakete bir isim ver (hizmetlerde Başlangıç/Profesyonel/Kurumsal Paket yazıyorsa o adı kullan), tek cümlede neden uygun olduğunu açıkla]
 
 ## Beklenen Sonuçlar
 
