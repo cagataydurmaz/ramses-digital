@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import CalendlyButton from '@/components/CalendlyButton'
-import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2 } from 'lucide-react'
+import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2, Linkedin, Sparkles } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Hakkımızda – Mühendislik Temelli Dijital Ajans | Ramses',
@@ -153,6 +153,49 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Ekip */}
+      <section aria-labelledby="ekip" className="py-16 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-blue-500 text-sm font-medium tracking-wider uppercase mb-3">Ekibimiz</p>
+            <h2 id="ekip" className="text-3xl md:text-4xl font-bold text-white">Sizinle Çalışan Ekip</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-5">
+            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+              <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
+                <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
+                <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
+                <Image src="/ekip/batuhan-ozbalaban-kare.webp" alt="Batuhan Özbalaban, Ramses Dijital proje ve satış yöneticisi" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-white text-lg font-semibold">Batuhan Özbalaban</h3>
+                <p className="text-blue-400 text-sm font-medium mb-2">Proje ve Satış Yöneticisi</p>
+                <p className="text-zinc-400 text-sm leading-relaxed mb-3">
+                  İşletmelerle ilk görüşmeden teklif ve proje planına kadar süreci yürütür. Metalurji ve Malzeme
+                  Mühendisi; otomotiv sektöründe proje ve satış mühendisliği deneyimine sahiptir.
+                </p>
+                <a href="https://www.linkedin.com/in/batuhan-%C3%B6zbalaban-694189209/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-blue-400 transition-colors">
+                  <Linkedin size={14} aria-hidden="true" /> LinkedIn
+                </a>
+              </div>
+            </div>
+            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+              <div className="shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full bg-blue-500/10 ring-1 ring-blue-500/30 flex items-center justify-center">
+                <Sparkles size={34} className="text-blue-400" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-white text-lg font-semibold">Uzman Ekibimiz</h3>
+                <p className="text-blue-400 text-sm font-medium mb-2">SEO · Reklam · Tasarım · Yazılım</p>
+                <p className="text-zinc-400 text-sm leading-relaxed">
+                  Her projede SEO, Google ve Meta reklamları, web tasarımı ve yazılım alanlarında çalışan
+                  uzmanlarımız birlikte yer alır; işi planlar, uygular ve her ay raporlar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Values */}
       <section className="py-20 px-6 bg-[#080D18]">
         <div className="max-w-7xl mx-auto">
@@ -287,6 +330,16 @@ export default function AboutPage() {
               description:
                 'Performans odaklı dijital pazarlama ajansı. Mühendislik temelli yaklaşımla SEO, Google Ads ve n8n otomasyon hizmetleri sunuyoruz.',
               url: 'https://ramsesdigital.com',
+              founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu' },
+              employee: [
+                {
+                  '@type': 'Person',
+                  name: 'Batuhan Özbalaban',
+                  jobTitle: 'Proje ve Satış Yöneticisi',
+                  image: 'https://ramsesdigital.com/ekip/batuhan-ozbalaban-kare.webp',
+                  sameAs: ['https://www.linkedin.com/in/batuhan-%C3%B6zbalaban-694189209/'],
+                },
+              ],
             },
           }),
         }}
