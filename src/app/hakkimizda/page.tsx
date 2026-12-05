@@ -124,29 +124,21 @@ export default function AboutPage() {
       </section>
 
       {/* Kurucu */}
-      <section aria-labelledby="kurucu" className="py-16 px-6">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-[280px_1fr] gap-10 items-center">
-          <div className="relative mx-auto w-60 h-60 md:w-[270px] md:h-[270px]">
-            <div className="absolute -inset-10 bg-[radial-gradient(circle,rgba(59,130,246,0.25),transparent_65%)] pointer-events-none" aria-hidden />
-            <div className="absolute -inset-[5px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)] animate-[spin_12s_linear_infinite] motion-reduce:animate-none" aria-hidden />
+      <section aria-labelledby="kurucu" className="py-12 px-6">
+        <div className="max-w-4xl mx-auto bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center text-center sm:text-left gap-6 md:gap-8">
+          <div className="relative shrink-0 w-36 h-36 md:w-40 md:h-40">
+            <div className="absolute -inset-[4px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
             <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-            <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital kurucusu" width={720} height={720} className="relative w-full h-full rounded-full object-cover p-1.5" />
-            <span className="absolute bottom-4 right-4 w-5 h-5 rounded-full bg-emerald-500 ring-4 ring-[#0A0F1E]" aria-hidden />
+            <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital kurucusu" width={320} height={320} className="relative w-full h-full rounded-full object-cover p-1" />
           </div>
-          <div>
-            <p className="text-blue-500 text-sm font-medium tracking-wider uppercase mb-3">Kurucu</p>
-            <h2 id="kurucu" className="text-3xl md:text-4xl font-bold text-white mb-1">Çağatay Durmaz</h2>
-            <p className="text-zinc-500 mb-5">Kurucu · Elektrik-Elektronik Mühendisi</p>
-            <p className="text-zinc-400 leading-relaxed mb-4">
+          <div className="min-w-0">
+            <p className="text-blue-500 text-xs font-medium tracking-wider uppercase mb-2">Kurucu</p>
+            <h2 id="kurucu" className="text-2xl md:text-3xl font-bold text-white mb-1">Çağatay Durmaz</h2>
+            <p className="text-zinc-500 text-sm mb-3">Kurucu · Elektrik-Elektronik Mühendisi</p>
+            <p className="text-zinc-400 text-sm md:text-base leading-relaxed mb-5">
               Ramses Dijital’i 2019 yılında, işletmelerin Google’da, haritalarda ve yapay zekâ aramalarındaki
-              görünürlüğünü ölçülebilir bir hizmete dönüştürmek amacıyla kurdum. Mühendislik eğitimimin kazandırdığı
-              bakış açısıyla her kararı veriye dayandırıyoruz; hangi sayfanın ve hangi reklamın müşteri kazandırdığını
-              ölçmeden yatırım önermiyoruz.
-            </p>
-            <p className="text-zinc-400 leading-relaxed mb-6">
-              SEO, reklam yönetimi, web tasarımı ve yazılım alanlarında uzman ekibimizle her projeyi planlı ve
-              şeffaf bir süreçle yürütüyoruz. Kocaeli’deki işletmelerle yüz yüze, diğer şehirlerdeki işletmelerle
-              görüntülü görüşme ve WhatsApp üzerinden çalışıyoruz.
+              görünürlüğünü ölçülebilir bir hizmete dönüştürmek amacıyla kurdum. SEO, reklam, web tasarımı ve
+              yazılımda uzman ekibimizle her kararı veriye dayandırıyor, her projeyi planlı ve şeffaf yürütüyoruz.
             </p>
             <CalendlyButton label="Tanışalım" variant="primary" />
           </div>
