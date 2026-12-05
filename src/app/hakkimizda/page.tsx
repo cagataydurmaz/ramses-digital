@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import CalendlyButton from '@/components/CalendlyButton'
-import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2, Linkedin, Sparkles } from 'lucide-react'
+import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2, Sparkles } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Hakkımızda – Mühendislik Temelli Dijital Ajans | Ramses',
@@ -170,13 +170,10 @@ export default function AboutPage() {
               <div className="min-w-0">
                 <h3 className="text-white text-lg font-semibold">Batuhan Özbalaban</h3>
                 <p className="text-blue-400 text-sm font-medium mb-2">Proje ve Satış Yöneticisi</p>
-                <p className="text-zinc-400 text-sm leading-relaxed mb-3">
+                <p className="text-zinc-400 text-sm leading-relaxed">
                   İşletmelerle ilk görüşmeden teklif ve proje planına kadar süreci yürütür. Metalurji ve Malzeme
                   Mühendisi; otomotiv sektöründe proje ve satış mühendisliği deneyimine sahiptir.
                 </p>
-                <a href="https://www.linkedin.com/in/batuhan-%C3%B6zbalaban-694189209/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-blue-400 transition-colors">
-                  <Linkedin size={14} aria-hidden="true" /> LinkedIn
-                </a>
               </div>
             </div>
             <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
@@ -188,13 +185,10 @@ export default function AboutPage() {
               <div className="min-w-0">
                 <h3 className="text-white text-lg font-semibold">Hakan Ay</h3>
                 <p className="text-blue-400 text-sm font-medium mb-2">Kurumsal Satış ve İş Geliştirme Uzmanı</p>
-                <p className="text-zinc-400 text-sm leading-relaxed mb-3">
+                <p className="text-zinc-400 text-sm leading-relaxed">
                   Kurumsal müşterilerle iş birliklerini ve yeni iş fırsatlarını yürütür. Çevre Mühendisi; B2B
                   satış, bayi yönetimi ve müşteri operasyonlarında deneyime sahiptir.
                 </p>
-                <a href="https://www.linkedin.com/in/hakan-ay/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-blue-400 transition-colors">
-                  <Linkedin size={14} aria-hidden="true" /> LinkedIn
-                </a>
               </div>
             </div>
             <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
@@ -206,13 +200,10 @@ export default function AboutPage() {
               <div className="min-w-0">
                 <h3 className="text-white text-lg font-semibold">Atalay Durmaz</h3>
                 <p className="text-blue-400 text-sm font-medium mb-2">Yazılım ve Yapay Zekâ Geliştirici</p>
-                <p className="text-zinc-400 text-sm leading-relaxed mb-3">
+                <p className="text-zinc-400 text-sm leading-relaxed">
                   Web siteleri, e-ticaret altyapıları ve yapay zekâ entegrasyonlarını geliştirir. Bilgisayar
                   Mühendisliği öğrencisi; Next.js ve yapay zekâ ile uçtan uca bir e-ticaret platformu kurdu.
                 </p>
-                <a href="https://www.linkedin.com/in/atalay-durmaz-7b9514211/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-blue-400 transition-colors">
-                  <Linkedin size={14} aria-hidden="true" /> LinkedIn
-                </a>
               </div>
             </div>
             <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
@@ -373,21 +364,18 @@ export default function AboutPage() {
                   name: 'Batuhan Özbalaban',
                   jobTitle: 'Proje ve Satış Yöneticisi',
                   image: 'https://ramsesdigital.com/ekip/batuhan-ozbalaban-kare.webp',
-                  sameAs: ['https://www.linkedin.com/in/batuhan-%C3%B6zbalaban-694189209/'],
                 },
                 {
                   '@type': 'Person',
                   name: 'Hakan Ay',
                   jobTitle: 'Kurumsal Satış ve İş Geliştirme Uzmanı',
                   image: 'https://ramsesdigital.com/ekip/hakan-ay-kare.webp',
-                  sameAs: ['https://www.linkedin.com/in/hakan-ay/'],
                 },
                 {
                   '@type': 'Person',
                   name: 'Atalay Durmaz',
                   jobTitle: 'Yazılım ve Yapay Zekâ Geliştirici',
                   image: 'https://ramsesdigital.com/ekip/atalay-durmaz-kare.webp',
-                  sameAs: ['https://www.linkedin.com/in/atalay-durmaz-7b9514211/'],
                 },
               ],
             },
