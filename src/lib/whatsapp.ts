@@ -13,6 +13,18 @@ function sayfaAdi() {
   return document.title.split(' | ')[0].split(' – ')[0].split(' — ')[0].trim()
 }
 
+// Sayfanın konusu: "Beşiktaş SEO Ajansı" → "Beşiktaş SEO"; blogda yazı başlığı tırnak içinde.
+// Ana sayfa, iletişim ve başlığı olmayan sayfalarda boş döner.
+const KONU_EKLERI = /\s+(Ajansı|Ajansları|Hizmeti|Hizmetleri|Firması|Firmaları|Şirketi|Uzmanı)$/i
+export function waKonu() {
+  if (typeof window === 'undefined') return ''
+  const yol = window.location.pathname
+  const ad = sayfaAdi()
+  if (!ad || yol === '/' || yol === '/iletisim' || ad.startsWith('Ramses')) return ''
+  if (yol.startsWith('/blog/')) return `“${ad}”`
+  return ad.replace(KONU_EKLERI, '').trim()
+}
+
 // "Merhaba," / "Merhaba, “Beşiktaş SEO Ajansı” sayfanızı gördüm," / "Merhaba, “…” yazınızı okudum,"
 export function waSelam() {
   if (typeof window === 'undefined') return 'Merhaba,'
@@ -23,9 +35,15 @@ export function waSelam() {
   return `Merhaba, “${ad}” sayfanızı gördüm,`
 }
 
-// cumle küçük harfle başlar: waMesaj('bilgi almak istiyorum.') → "Merhaba, “…” sayfanızı gördüm, bilgi almak istiyorum."
+// cumle küçük harfle başlar: waMesaj('ücretsiz ön görüşme yapmak istiyorum.') → "Merhaba, “…” sayfanızı gördüm, ücretsiz ön görüşme yapmak istiyorum."
+// Genel "bilgi almak istiyorum." mesajı (7 Aralık 2026, kullanıcı kararı) sayfanın konusunu söyler:
+// "Merhaba, Beşiktaş SEO konusunda bilgi almak istiyorum." / ana sayfada "Merhaba, hizmetleriniz hakkında bilgi almak istiyorum."
 export function waMesaj(cumle: string, maddeler: (string | null | false | undefined)[] = []) {
   const dolu = maddeler.filter(Boolean)
+  if (!dolu.length && cumle.trim() === 'bilgi almak istiyorum.') {
+    const konu = waKonu()
+    return konu ? `Merhaba, ${konu} konusunda bilgi almak istiyorum.` : 'Merhaba, hizmetleriniz hakkında bilgi almak istiyorum.'
+  }
   // Madde yoksa sondaki ':' nokta olur (ör. boş formda "…görünmek istiyorum.")
   const ilk = `${waSelam()} ${dolu.length ? cumle : cumle.replace(/:$/, '.')}`
   return [ilk, ...dolu.map((m) => `• ${m}`)].join('\n')
