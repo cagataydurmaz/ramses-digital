@@ -152,17 +152,20 @@ const services = [
     color: 'violet',
   },
   {
-    // Kullanıcı isteği (8 Aralık 2026): sosyal medya yönetimi + Instagram/Facebook reklamları tek kartta (2 sütun), iki sayfa ayrı kalır
-    icon: Share2,
-    title: 'Sosyal Medya Yönetimi & Instagram/Facebook Reklamları',
-    href: '/hizmetler/sosyal-medya',
-    desc: 'Hesaplarınızı yönetiyor, içerik ve Reels üretiyoruz; reklamla doğru kişilere ulaştırıyoruz. Reklamı gören müşteri tek dokunuşla WhatsApp’tan yazar.',
-    tags: ['Hesap Yönetimi', 'Post & Reels', 'İçerik Takvimi', 'WhatsApp Reklamları', 'Yeniden Hedefleme'],
+    icon: Megaphone,
+    title: 'Instagram & Facebook Reklamları',
+    href: '/hizmetler/meta-reklam',
+    desc: 'Hizmet bölgenizdeki doğru kişilere ulaşın; reklamı gören müşteri tek dokunuşla WhatsApp’tan yazsın.',
+    tags: ['WhatsApp Reklamları', 'Form Reklamları', 'Yeniden Hedefleme'],
     color: 'pink',
-    cift: [
-      { label: 'Sosyal medya yönetimi', href: '/hizmetler/sosyal-medya' },
-      { label: 'Instagram & Facebook reklamları', href: '/hizmetler/meta-reklam' },
-    ],
+  },
+  {
+    icon: Share2,
+    title: 'Sosyal Medya Yönetimi',
+    href: '/hizmetler/sosyal-medya',
+    desc: 'Hesaplarınızı yönetiyor; içerik üretiyor, paylaşıyor, yorum ve mesajları takip ediyoruz.',
+    tags: ['Hesap Yönetimi', 'Post & Reels', 'İçerik Takvimi'],
+    color: 'pink',
   },
   {
     icon: Monitor,
@@ -476,32 +479,6 @@ export default function HomePage() {
             {services.map((service, i) => {
               const Icon = service.icon
               const c = serviceColorMap[service.color]
-              const cift = (service as { cift?: { label: string; href: string }[] }).cift
-              if (cift) return (
-                <FadeIn key={service.title} delay={i * 0.06} className="md:col-span-2">
-                  <div className="group relative flex flex-col h-full bg-[#0D1225] border border-white/[0.14] rounded-2xl p-4 sm:p-6 card-hover overflow-hidden">
-                    <div className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${c.bar} opacity-60 group-hover:opacity-100 transition-opacity duration-300`} />
-                    <div className="flex items-center gap-3 sm:mb-5">
-                      <div className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 ${c.bg} rounded-xl flex items-center justify-center ${c.glow}`}><Share2 size={20} className={c.text} /></div>
-                      <div className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 ${c.bg} rounded-xl flex items-center justify-center ${c.glow}`}><Megaphone size={20} className={c.text} /></div>
-                    </div>
-                    <h3 className="text-white font-semibold text-base sm:text-lg mt-3 sm:mt-0 sm:mb-2">{service.title}</h3>
-                    <p className="text-zinc-400 text-sm leading-relaxed mt-1 sm:mt-0 sm:mb-4">{service.desc}</p>
-                    <div className="hidden sm:flex flex-wrap gap-2">
-                      {service.tags.map((tag) => (
-                        <span key={tag} className="text-xs text-zinc-400 bg-white/[0.04] px-2.5 py-1 rounded-full">{tag}</span>
-                      ))}
-                    </div>
-                    <div className="mt-auto pt-4 sm:pt-5 flex flex-col sm:flex-row gap-2 sm:gap-6">
-                      {cift.map((l) => (
-                        <Link key={l.href} href={l.href} prefetch={false} className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text} hover:underline`}>
-                          {l.label} <ArrowRight size={14} />
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </FadeIn>
-              )
               return (
                 <FadeIn key={service.title} delay={i * 0.06}>
                   <Link href={service.href} prefetch={false} aria-label={`${service.title} hizmeti hakkında bilgi al`} className="group relative flex flex-col h-full bg-[#0D1225] border border-white/[0.14] rounded-2xl p-4 sm:p-6 card-hover overflow-hidden">
