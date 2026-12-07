@@ -1,10 +1,12 @@
 import Link from 'next/link'
-import { ShoppingBag, Store, Clapperboard, Megaphone, Search, BarChart3, Handshake, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ShoppingBag, Store, Clapperboard, Megaphone, Search, BarChart3, Handshake, MessageCircle, ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react'
 import { WHATSAPP_NO } from '@/lib/whatsapp'
 
 // E-ticaret bölümü (8 Aralık 2026, kullanıcı kararı: "e-ticaret tarafına büyük önem ver, vurgulu olsun").
 // Systemdio ile ortak iş (kullanıcı: "o iş alırsa ben de kazanacağım, birlikte yapacağız"): sitede dış firma/çözüm ortağı gibi değil,
 // Ramses'in kendi e-ticaret ekibi gibi anlatılır. Ortağın rakamları/fiyatları yazılmaz; talep WhatsApp ile bize gelir.
+// Kullanıcı isteği (8 Aralık 2026): Systemdio paketlerine doğrudan bağlantı; UTM ile ramsesdigital'den gelen ziyaret ayrışır.
+const PAKETLER = 'https://systemdio.com/?utm_source=ramsesdigital&utm_medium=referral&utm_campaign=eticaret#paketler'
 const WA = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent('Merhaba, e-ticaret mağazam için bilgi almak istiyorum.')}`
 
 const isler = [
@@ -51,6 +53,9 @@ export default function EticaretOrtakBolumu() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FDE047] hover:bg-[#facc15] px-8 py-4 text-base font-extrabold text-[#0F1B2D] shadow-lg transition-colors">
               <MessageCircle size={18} /> E-ticaret için WhatsApp’tan yazın
+            </a>
+            <a href={PAKETLER} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#ffffff] bg-[#ffffff26] hover:bg-[#ffffff40] px-7 py-3.5 text-base font-bold text-[#ffffff] transition-colors">
+              E-ticaret paketlerini inceleyin <ExternalLink size={16} />
             </a>
             <Link href="/teklif-al" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#ffffff] hover:text-[#FDE047]">AI teklif hesaplayıcı <ArrowRight size={14} /></Link>
           </div>
