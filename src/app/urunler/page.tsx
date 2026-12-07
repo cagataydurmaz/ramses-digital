@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Boxes, Code2, FileText, Gavel, Workflow } from 'lucide-react'
+import { ArrowRight, Boxes, Code2, FileText, Gavel, HardHat, ShoppingBag, Workflow } from 'lucide-react'
 import KisaOzet from '@/components/KisaOzet'
 
 const URL = 'https://ramsesdigital.com/urunler'
@@ -9,7 +9,7 @@ const URL = 'https://ramsesdigital.com/urunler'
 export const metadata: Metadata = {
   title: 'Ürünlerimiz: Hazır Yazılım Çözümleri | Ramses Dijital',
   description:
-    'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri: psikologlar için PsikoRapor, avukatlar için sesli ön görüşme ÖnGörüşme.',
+    'Ramses Dijital’in geliştirdiği hazır yazılım ürünleri: psikologlar için PsikoRapor, avukatlar için sesli ön görüşme ÖnGörüşme, fabrikalar için ramak kala bildirim sistemi Ramak.',
   alternates: { canonical: URL },
   openGraph: {
     title: 'Ürünlerimiz — Ramses Dijital',
@@ -34,6 +34,7 @@ export default function UrunlerSayfasi() {
     hasPart: [
       { '@type': 'SoftwareApplication', name: 'PsikoRapor', url: 'https://ramsesdigital.com/urunler/psikorapor' },
       { '@type': 'SoftwareApplication', name: 'ÖnGörüşme', url: 'https://ramsesdigital.com/urunler/ongorusme' },
+      { '@type': 'SoftwareApplication', name: 'Ramak', url: 'https://ramsesdigital.com/urunler/ramak' },
     ],
   }
   return (
@@ -59,7 +60,7 @@ export default function UrunlerSayfasi() {
       </section>
 
       <KisaOzet>
-        PsikoRapor psikologların danışana uyguladığı testleri otomatik puanlar; ÖnGörüşme ise müvekkilin sesli anlatımını avukat için düzenli bir dosyaya çevirir. İşinize özel bir yazılım ya da otomasyon için de bizimle çalışabilirsiniz.
+        PsikoRapor psikologların danışana uyguladığı testleri otomatik puanlar; ÖnGörüşme müvekkilin sesli anlatımını avukat için düzenli bir dosyaya çevirir; Ramak ise fabrikalarda ramak kala bildirimlerini WhatsApp’tan toplayıp İSG uzmanına iletir. İşinize özel bir yazılım ya da otomasyon için de bizimle çalışabilirsiniz.
       </KisaOzet>
 
       <section className="px-6 pb-16 md:pb-24">
@@ -116,6 +117,32 @@ export default function UrunlerSayfasi() {
             </div>
           </Link>
 
+          <Link
+            href="/urunler/ramak"
+            className="group mt-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-10 items-center bg-[#0D1225] border border-white/[0.06] hover:border-blue-500/40 rounded-3xl p-5 md:p-8 transition-colors"
+          >
+            <div className="tema-koyu relative mx-auto w-[200px] md:w-full rounded-[1.8rem] bg-[#05070d] p-2 ring-1 ring-white/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[9/16] rounded-[1.4rem] overflow-hidden">
+                <Image src="/video/bilgi/ramak-kapak.jpg" alt="Ramak tanıtım görseli" fill sizes="(max-width: 768px) 200px, 260px" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+            </div>
+            <div className="text-center md:text-left">
+              <p className="inline-flex items-center gap-2 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-3"><HardHat size={14} /> Fabrikalar ve OSGB’ler için</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Ramak</h2>
+              <p className="text-zinc-400 leading-relaxed mb-5">
+                Çalışan tehlikeyi ya da “az kalsın” olan olayı WhatsApp’tan fotoğrafla bildirir; kayıt İSG uzmanının paneline düşer, kapatılınca çalışana haber gider, ay sonunda rapor hazırdır. Sağlık şikâyetleri yalnızca işyeri hekimine gider.
+              </p>
+              <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
+                {['WhatsApp ile bildirim', 'İSG uzmanı paneli', 'Hekime özel kayıt', 'Aylık rapor', 'Uygulama gerekmez'].map((e) => (
+                  <span key={e} className="text-xs bg-white/[0.04] border border-white/[0.08] text-zinc-300 rounded-full px-3 py-1">{e}</span>
+                ))}
+              </div>
+              <span className="inline-flex items-center gap-2 text-blue-400 font-semibold group-hover:gap-3 transition-all">
+                Ürünü inceleyin, demoyu deneyin <ArrowRight size={16} />
+              </span>
+            </div>
+          </Link>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             {ozel.map(({ icon: Icon, t, d, href }) => (
               <Link key={t} href={href} className="kart-kompakt group bg-[#0D1225] border border-white/[0.06] hover:border-blue-500/40 rounded-2xl p-6 transition-colors">
@@ -126,6 +153,22 @@ export default function UrunlerSayfasi() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="pb-16 md:pb-24 px-6">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">E-ticaret ekibimiz</h2>
+          <p className="text-zinc-400 mb-6">Ürün satan markalar için mağazadan reklama tüm işi Systemdio ile birlikte, tek ekip olarak yapıyoruz.</p>
+          <Link href="/hizmetler#e-ticaret" className="kart-kompakt group flex flex-col md:flex-row md:items-center gap-4 md:gap-6 rounded-2xl border-2 border-[#10b981] bg-[#ecfdf5] p-6 hover:border-[#059669] transition-colors">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#059669] text-[#ffffff]"><ShoppingBag size={26} /></span>
+            <div className="flex-1">
+              <p className="text-[#047857] text-xs font-bold uppercase tracking-wider mb-1">E-ticaret</p>
+              <h3 className="text-[#0F1B2D] font-semibold text-xl mb-1">Ramses × Systemdio</h3>
+              <p className="text-[#334155] text-sm leading-relaxed">Shopify mağaza kurulumu, ürün videosu ve Reels çekimi, Instagram ve Facebook reklamları, Google Ads, SEO ve satış ölçümü: tek ekip, tek muhatap.</p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-[#047857] text-sm font-semibold">E-ticaret hizmeti <ArrowRight size={14} /></span>
+          </Link>
         </div>
       </section>
     </>

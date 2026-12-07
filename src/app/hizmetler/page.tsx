@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import CalendlyButton from '@/components/CalendlyButton'
+import EticaretOrtakBolumu from '@/components/EticaretOrtakBolumu'
 
 export const metadata: Metadata = {
   title: 'Dijital Pazarlama Hizmetleri — Ramses Dijital',
@@ -234,6 +235,8 @@ export default function ServicesPage() {
           </p>
         </div>
       </section>
+
+      <EticaretOrtakBolumu />
 
       {/* Services */}
       <section className="pb-24 px-6">

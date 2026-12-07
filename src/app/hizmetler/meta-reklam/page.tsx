@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import KurucuKutusu from '@/components/KurucuKutusu'
 import KisaOzet from '@/components/KisaOzet'
+import EticaretOrtakBolumu from '@/components/EticaretOrtakBolumu'
 import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import CalendlyButton from '@/components/CalendlyButton'
 import MetaReklamTelefon from '@/components/telefon/MetaReklamTelefon'
@@ -121,6 +122,8 @@ export default function MetaReklamPage() {
           </div>
         </div>
       </section>
+
+      <EticaretOrtakBolumu />
 
       <section className="py-14 px-6 bg-[#080D18]">
         <div className="max-w-5xl mx-auto">

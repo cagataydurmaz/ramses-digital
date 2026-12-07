@@ -109,6 +109,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/urunler' },
     { path: '/urunler/psikorapor' },
     { path: '/urunler/ongorusme' },
+    { path: '/urunler/ramak' },
     { path: '/blog' },
     { path: '/videolar' },
     { path: '/iletisim' },

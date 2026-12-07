@@ -5,6 +5,7 @@ import SiteKaydirmaTelefon from '@/components/telefon/SiteKaydirmaTelefon'
 import { WhatsAppTelefonBolumu, ChatbotTelefonBolumu, WebSitesiVideoBolumu } from '@/components/telefon/TelefonBolumleri'
 import KapakGorseli from '@/components/KapakGorseli'
 import KisaOzet from '@/components/KisaOzet'
+import EticaretOrtakBolumu from '@/components/EticaretOrtakBolumu'
 import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import WebSurecAdimlari from '@/components/WebSurecAdimlari'
 import SiteOlusumAnimasyonu from '@/components/SiteOlusumAnimasyonu'
@@ -95,6 +96,8 @@ export default function WebTasarimHizmetPage() {
       <WhatsAppTelefonBolumu ters />
       <ChatbotTelefonBolumu />
       <WebSitesiVideoBolumu ters />
+      <EticaretOrtakBolumu />
+
       <KurucuKutusu yerel />
       <KisaOzet>
         Hızlı açılan, mobilde rahat kullanılan ve ziyaretçiyi aramaya ya da mesaja yönlendiren web siteleri tasarlıyoruz. Siteler SEO uyumlu altyapıyla kurulur; böylece sonradan Google görünürlüğü için baştan yapılması gerekmez.

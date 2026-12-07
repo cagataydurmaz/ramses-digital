@@ -3,6 +3,7 @@ import KurucuKutusu from '@/components/KurucuKutusu'
 import SosyalMedyaTelefon from '@/components/telefon/SosyalMedyaTelefon'
 import KapakGorseli from '@/components/KapakGorseli'
 import KisaOzet from '@/components/KisaOzet'
+import EticaretOrtakBolumu from '@/components/EticaretOrtakBolumu'
 import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import Link from 'next/link'
 import CalendlyButton from '@/components/CalendlyButton'
@@ -169,6 +170,8 @@ export default function SosyalMedyaPage() {
           </div>
         </div>
       </section>
+      <EticaretOrtakBolumu />
+
       <KurucuKutusu yerel />
       <KisaOzet>
         Sosyal medya hesaplarınızı baştan sona yönetiyoruz: içerik takvimi, post, story ve kısa video üretimi, paylaşım, yorum ve mesaj takibi ve aylık rapor. Reklam kampanyaları için <a href="/hizmetler/meta-reklam" className="text-pink-400 hover:text-pink-300 underline underline-offset-2">Instagram ve Facebook reklam yönetimi</a> hizmetimizle birlikte de çalışabilirsiniz.

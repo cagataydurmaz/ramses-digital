@@ -6,6 +6,7 @@ import AdsButceGrafigi from '@/components/grafik/AdsButceGrafigi'
 import ReklamTelefon from '@/components/telefon/ReklamTelefon'
 import KapakGorseli from '@/components/KapakGorseli'
 import KisaOzet from '@/components/KisaOzet'
+import EticaretOrtakBolumu from '@/components/EticaretOrtakBolumu'
 import FiyatHesaplaKarti from '@/components/FiyatHesaplaKarti'
 import Link from 'next/link'
 import CityLinksGrid from '@/components/CityLinksGrid'
@@ -100,6 +101,8 @@ export default function GoogleAdsHizmetPage() {
       <WhatsAppTelefonBolumu ters />
       <GoogleAdsVideoBolumu ters />
       <AdsButceGrafigi />
+      <EticaretOrtakBolumu />
+
       <KurucuKutusu yerel />
       <KisaOzet>
         Google Ads, arama yapan kişinin karşısına hemen çıkmanızı sağlar; bütçe durunca görünürlük de durur. Kampanya kurulumu, dönüşüm takibi ve düzenli optimizasyonu biz yürütüyoruz; reklam bütçesi doğrudan Google’a ödenir, yönetim ücretimiz ayrıdır.

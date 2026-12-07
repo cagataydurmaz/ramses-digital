@@ -1,6 +1,7 @@
 'use client'
 
 import HeroHizmetSeridi from '@/components/HeroHizmetSeridi'
+import EticaretKart from '@/components/EticaretKart'
 import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -468,6 +469,10 @@ export default function HomePage() {
             <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
               İşletmenizi dijitalde büyütmek için ihtiyacınız olan her şey tek çatı altında.
             </p>
+          </FadeIn>
+
+          <FadeIn className="mb-3 sm:mb-5">
+            <EticaretKart />
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
