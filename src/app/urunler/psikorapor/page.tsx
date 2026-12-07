@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, MessageCircle, BookOpen, Sparkles, Table2, ShieldCheck } from 'lucide-react'
 import BilgiVideosu from '@/components/BilgiVideosu'
+import HikayeVideoBolumu from '@/components/HikayeVideoBolumu'
 import KisaOzet from '@/components/KisaOzet'
 import KayanSerit from '@/components/KayanSerit'
 import TelefonBolumu from '@/components/telefon/TelefonBolumu'
@@ -165,6 +166,8 @@ export default function PsikoRaporSayfasi() {
       <KisaOzet>
         PsikoRapor, psikologların danışana uyguladığı testleri otomatik puanlayan ve raporu e-postayla ileten bir web uygulamasıdır. Puanlama standart anahtarlar ve norm tablolarıyla yapılır; yapay zekâ yalnızca sonuçları özetler, tanı koymaz.
       </KisaOzet>
+
+      <HikayeVideoBolumu ad="psikorapor-hikaye" videoAdi="PsikoRapor hikâye videosu" ust="Kısa hikâye" baslik="Saat 23.40’ta elle puanlamaya son" metin="Yüzlerce maddelik bir testte tek puanlama hatası bütün profili kaydırabilir. PsikoRapor’da danışan testi telefondan doldurur; puanlama, norm tablosu ve profil grafiği otomatik hazırlanır. Yapay zekâ tanı koymaz; son söz uzmanındır." />
 
       {/* Nasıl çalışır */}
       <section className="px-6 py-16 md:py-24">

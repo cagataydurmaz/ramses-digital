@@ -5,6 +5,7 @@ import {
   HardHat, HeartPulse, ListChecks, Lock, MessageCircle, Repeat, ShieldCheck, Warehouse, XCircle,
 } from 'lucide-react'
 import BilgiVideosu from '@/components/BilgiVideosu'
+import HikayeVideoBolumu from '@/components/HikayeVideoBolumu'
 import KisaOzet from '@/components/KisaOzet'
 import TelefonBolumu from '@/components/telefon/TelefonBolumu'
 import RamakTelefon from '@/components/telefon/RamakTelefon'
@@ -154,6 +155,8 @@ export default function RamakSayfasi() {
       <KisaOzet>
         Ramak, fabrikalarda çalışanların tehlikeli durumları ve “az kalsın” olayları WhatsApp’tan fotoğrafla bildirdiği, İSG uzmanının bu kayıtları panelden takip edip kapattığı bir ramak kala bildirim sistemidir. Uzmanın, hekimin ve onaylı defterin yerine geçmez; onlara düzenli kayıt ve rapor sağlar.
       </KisaOzet>
+
+      <HikayeVideoBolumu ad="ramak-hikaye" videoAdi="Ramak hikâye videosu" ust="Kısa hikâye" baslik="Mehmet usta o gün tek bir fotoğraf atsaydı…" metin="Her sabah aynı yağ lekesinin üstünden atlanır, kimse yazmaz. Ramak’la aynı an bir fotoğrafla kayda geçer; uzman sorumlu atar, iki gün sonra çalışana “çözüldü” mesajı gider." />
 
       {/* Nasıl çalışır */}
       <section className="px-6 py-16 md:py-24">

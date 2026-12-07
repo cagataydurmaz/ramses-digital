@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AlarmClock, ArrowRight, CalendarDays, CircleHelp, ExternalLink, FileQuestion, FileText, Gavel, Lock, MessageCircle, Mic, ScrollText, ShieldCheck, UserRound, Scale } from 'lucide-react'
 import BilgiVideosu from '@/components/BilgiVideosu'
+import HikayeVideoBolumu from '@/components/HikayeVideoBolumu'
 import KisaOzet from '@/components/KisaOzet'
 import TelefonBolumu from '@/components/telefon/TelefonBolumu'
 import OnGorusmeTelefon from '@/components/telefon/OnGorusmeTelefon'
@@ -131,6 +132,8 @@ export default function OnGorusmeSayfasi() {
       <KisaOzet>
         ÖnGörüşme, müvekkilin derdini avukatın gönderdiği bağlantıdan sesli anlattığı ve avukata düzenli bir ön görüşme dosyası hazırlayan bir web uygulamasıdır. Hukuki görüş vermez; bilgiyi düzenler; nihai hukuki değerlendirme avukata aittir.
       </KisaOzet>
+
+      <HikayeVideoBolumu ad="ongorusme-hikaye" videoAdi="ÖnGörüşme hikâye videosu" ust="Kısa hikâye" baslik="40 dakikalık telefon yerine hazır bir dosya" metin="Müvekkil tarihleri karıştırır, not kâğıdı oklarla dolar. ÖnGörüşme’de müvekkil derdini bağlantıdan sesli anlatır; sabah masanızda özet, tarih sırası ve süre uyarılarıyla dosya olur. Değerlendirme her zaman avukatındır." />
 
       {/* Nasıl çalışır */}
       <section className="px-6 py-16 md:py-24">
