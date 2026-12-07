@@ -15,16 +15,22 @@ export type Reel = {
 }
 
 export const REELS: Reel[] = [
-  // Hikâye serisi (13:00, 6–14 Aralık 2026; çizimli hikâye + bilgi)
-  { slug: 'hikaye-google-ariyoruz', baslik: '“Google’dan arıyoruz, işletmeniz kapanacak” mı dediler?', yayin: '2026-12-14T13:00:00+03:00', eslesme: 'işletmeniz kapanacak', konular: ['harita'] },
-  { slug: 'hikaye-harita-kapali', baslik: 'Dükkân açık ama Haritalar’da kapalı mı görünüyor?', yayin: '2026-12-13T13:00:00+03:00', eslesme: 'haritalarda kapalı', konular: ['harita'] },
-  { slug: 'hikaye-guvenli-degil', baslik: 'Yeni sitenize tarayıcı “Güvenli değil” mi diyor?', yayin: '2026-12-12T13:00:00+03:00', eslesme: 'tarayıcı güvenli değil', konular: ['web'] },
-  { slug: 'hikaye-reklam-telefon', baslik: 'Reklam parası gidiyor, telefon neden çalmıyor?', yayin: '2026-12-11T13:00:00+03:00', eslesme: 'telefon neden çalmıyor', konular: ['google-ads'] },
-  { slug: 'hikaye-bir-yildiz', baslik: 'Bir gecede 1 yıldızlı yorumlar mı geldi?', yayin: '2026-12-10T13:00:00+03:00', eslesme: '1 yıldızlı yorumlar', konular: ['harita'] },
-  { slug: 'hikaye-reklam-hesabi', baslik: 'Ajans gitti, reklam hesabı da mı gitti?', yayin: '2026-12-09T13:00:00+03:00', eslesme: 'reklam hesabı da mı', konular: ['google-ads'] },
-  { slug: 'hikaye-yorum-satin', baslik: 'Yorum satın almak neden ters teper?', yayin: '2026-12-08T13:00:00+03:00', eslesme: 'yorum satın almak', konular: ['harita'] },
-  { slug: 'hikaye-site-bahis', baslik: 'Sitenizin altında bahis yazıları mı çıkıyor?', yayin: '2026-12-07T13:00:00+03:00', eslesme: 'bahis yazıları', konular: ['web', 'seo'] },
-  { slug: 'hikaye-ajans-sifre', baslik: 'Google profilinizin şifresi eski ajansta mı kaldı?', yayin: '2026-12-06T13:00:00+03:00', eslesme: 'eski ajansta', konular: ['harita'] },
+  // Hikâye serisi (13:00, 6–20 Aralık 2026; çizimli hikâye + bilgi)
+  { slug: 'hikaye-musteri-ne-goruyor', baslik: 'Google’da en üstte misiniz? Bir de müşteriye sorun', yayin: '2026-12-20T13:00:00+03:00', yt: 'uN0hHlxpous', eslesme: 'bir de müşteriye sorun', konular: ['seo', 'harita'] },
+  { slug: 'hikaye-google-siler', baslik: 'Google işletmenizi silebilir mi?', yayin: '2026-12-19T13:00:00+03:00', yt: 'JYrdzman7TM', eslesme: 'işletmenizi silebilir', konular: ['harita'] },
+  { slug: 'hikaye-ajans-hallederiz', baslik: '“Biz hallederiz” diyen ajansa ne sormalı?', yayin: '2026-12-18T13:00:00+03:00', yt: 'uDnEBEWOXgc', eslesme: 'biz hallederiz', konular: ['google-ads'] },
+  { slug: 'hikaye-gazete-ilani', baslik: '“Bizim zamanımızda gazeteye ilan verirdik”', yayin: '2026-12-17T13:00:00+03:00', yt: 'bH0_WSXFeVU', eslesme: 'gazeteye ilan', konular: ['harita'] },
+  { slug: 'hikaye-kuzen-2', baslik: 'Kuzen küstü, site de kapandı (Bölüm 2/2)', yayin: '2026-12-16T13:00:00+03:00', yt: 'cOJvTbYhdvI', eslesme: 'kuzen küstü', konular: ['web'] },
+  { slug: 'hikaye-kuzen-1', baslik: 'Siteyi kuzeniniz mi yaptı? (Bölüm 1/2)', yayin: '2026-12-15T13:00:00+03:00', yt: 'pfEl2Qk0kY0', eslesme: 'kuzeniniz mi yaptı', konular: ['web'] },
+  { slug: 'hikaye-google-ariyoruz', baslik: '“Google’dan arıyoruz, işletmeniz kapanacak” mı dediler?', yayin: '2026-12-14T13:00:00+03:00', yt: 'Y7uZ_ZNrJcs', eslesme: 'işletmeniz kapanacak', konular: ['harita'] },
+  { slug: 'hikaye-harita-kapali', baslik: 'Dükkân açık ama Haritalar’da kapalı mı görünüyor?', yayin: '2026-12-13T13:00:00+03:00', yt: 'PCgMZ50M1FU', eslesme: 'haritalarda kapalı', konular: ['harita'] },
+  { slug: 'hikaye-guvenli-degil', baslik: 'Yeni sitenize tarayıcı “Güvenli değil” mi diyor?', yayin: '2026-12-12T13:00:00+03:00', yt: 'b2gKSay1NpM', eslesme: 'tarayıcı güvenli değil', konular: ['web'] },
+  { slug: 'hikaye-reklam-telefon', baslik: 'Reklam parası gidiyor, telefon neden çalmıyor?', yayin: '2026-12-11T13:00:00+03:00', yt: 'Q4gwe2ORljQ', eslesme: 'telefon neden çalmıyor', konular: ['google-ads'] },
+  { slug: 'hikaye-bir-yildiz', baslik: 'Bir gecede 1 yıldızlı yorumlar mı geldi?', yayin: '2026-12-10T13:00:00+03:00', yt: 'XAbX_MloCmA', eslesme: '1 yıldızlı yorumlar', konular: ['harita'] },
+  { slug: 'hikaye-reklam-hesabi', baslik: 'Ajans gitti, reklam hesabı da mı gitti?', yayin: '2026-12-09T13:00:00+03:00', yt: '8gQu8mHb4tg', eslesme: 'reklam hesabı da mı', konular: ['google-ads'] },
+  { slug: 'hikaye-yorum-satin', baslik: 'Yorum satın almak neden ters teper?', yayin: '2026-12-08T13:00:00+03:00', yt: '2ya7h5UVwZQ', eslesme: 'yorum satın almak', konular: ['harita'] },
+  { slug: 'hikaye-site-bahis', baslik: 'Sitenizin altında bahis yazıları mı çıkıyor?', yayin: '2026-12-07T13:00:00+03:00', yt: 'rXezQuHVaHA', eslesme: 'bahis yazıları', konular: ['web', 'seo'] },
+  { slug: 'hikaye-ajans-sifre', baslik: 'Google profilinizin şifresi eski ajansta mı kaldı?', yayin: '2026-12-06T13:00:00+03:00', yt: 'r2O04Q6_9AM', eslesme: 'eski ajansta', konular: ['harita'] },
   // Paket 3 (25 Aralık 2026 – 4 Ocak 2027; yeni açılış + Google sesi)
   { slug: 'guzellik-instagram-iletisim', baslik: 'Müşteri profilinizden sizi tek dokunuşla arayabiliyor mu?', yayin: '2027-01-04T21:00:00+03:00', eslesme: 'tek dokunuşla arayabiliyor', konular: ['guzellik', 'sosyal'] },
   { slug: 'emlak-whatsapp-baglanti', baslik: 'İlanınıza bakan alıcı tek dokunuşla yazabiliyor mu?', yayin: '2027-01-01T21:00:00+03:00', eslesme: 'tek dokunuşla yazabiliyor', konular: ['emlak', 'sosyal'] },
