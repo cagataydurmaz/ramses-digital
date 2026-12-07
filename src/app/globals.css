@@ -719,3 +719,14 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .kv-kare { animation: none; } }
 .kv-serit { scrollbar-width: none; }
 .kv-serit::-webkit-scrollbar { display: none; }
+
+/* E-ticaret vurgusu (8 Aralık 2026): kartın üstünden geçen ışık + nabız atan rozet; yalnızca transform/opacity */
+.eticaret-parla { position: relative; overflow: hidden; isolation: isolate; }
+.eticaret-parla::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.28), rgba(255,255,255,0));
+  transform: translateX(-130%) skewX(-20deg); animation: eticaret-parla 4.5s ease-in-out infinite; }
+.eticaret-parla > * { position: relative; z-index: 1; }
+@keyframes eticaret-parla { 0% { transform: translateX(-130%) skewX(-20deg); } 55%, 100% { transform: translateX(330%) skewX(-20deg); } }
+.eticaret-nabiz { animation: eticaret-nabiz 1.8s ease-in-out infinite; }
+@keyframes eticaret-nabiz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .eticaret-parla::after, .eticaret-nabiz { animation: none; } .eticaret-parla::after { opacity: 0; } }

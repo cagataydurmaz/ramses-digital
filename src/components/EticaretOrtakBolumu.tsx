@@ -19,16 +19,16 @@ export default function EticaretOrtakBolumu() {
   return (
     <section id="e-ticaret" className="scroll-mt-24 py-16 md:py-20 px-6">
       <div className="max-w-5xl mx-auto">
-        <div className="relative overflow-hidden rounded-3xl border-2 border-[#10b981] bg-gradient-to-br from-[#ecfdf5] via-[#ffffff] to-[#eff6ff] p-6 md:p-10 shadow-[0_30px_80px_-30px_rgba(16,185,129,0.35)]">
+        <div className="eticaret-parla rounded-3xl bg-gradient-to-br from-[#065f46] via-[#059669] to-[#1d4ed8] ring-2 ring-[#34d399] p-6 md:p-10 shadow-[0_30px_80px_-25px_rgba(5,150,105,0.75)]">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#059669] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#ffffff]"><ShoppingBag size={14} /> E-ticaret</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#a7f3d0] bg-[#ffffff] px-3 py-1 text-xs font-semibold text-[#065f46]"><Handshake size={13} /> Ramses × Systemdio e-ticaret ekibi</span>
+            <span className="inline-flex items-center gap-1.5 eticaret-nabiz rounded-full bg-[#FDE047] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F1B2D]"><ShoppingBag size={14} /> Yeni · E-ticaret</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffffff59] bg-[#ffffff26] px-3 py-1 text-xs font-semibold text-[#ffffff]"><Handshake size={13} /> Ramses × Systemdio e-ticaret ekibi</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-[#0F1B2D] leading-[1.1] mb-4">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#ffffff] leading-[1.1] mb-4">
             Ürün mü satıyorsunuz?<br />
-            <span className="text-[#059669]">Mağazadan reklama, tek ekip.</span>
+            <span className="text-[#FDE047]">Mağazadan reklama, tek ekip.</span>
           </h2>
-          <p className="text-[#334155] text-base md:text-lg max-w-3xl mb-8">
+          <p className="text-[#ecfdf5] text-base md:text-lg max-w-3xl mb-8">
             Mağaza kurulumundan ürün videosuna, Instagram reklamından Google’a kadar e-ticaretin tüm işini tek ekip olarak yürütüyoruz. Ayrı ayrı firmayla uğraşmazsınız; muhatabınız tek.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 mb-8">
@@ -39,22 +39,22 @@ export default function EticaretOrtakBolumu() {
                 <p className="text-[#475569] text-sm leading-relaxed">{metin}</p>
               </div>
             ))}
-            <div className="kart-kompakt rounded-2xl p-5 bg-[#059669] border border-[#059669]">
+            <div className="kart-kompakt rounded-2xl p-5 bg-[#0F1B2D] border border-[#0F1B2D]">
               <h3 className="text-[#ffffff] font-semibold text-base mb-2">Kimler için?</h3>
               <ul className="space-y-1.5 text-sm text-[#ecfdf5]">
                 {['Instagram’dan satış yapan markalar', 'Trendyol’dan kendi sitesine geçmek isteyenler', 'Butik, takı, kozmetik, ev tekstili', 'Kendi ürününü üreten küçük üreticiler'].map((m) => (
-                  <li key={m} className="flex items-start gap-2"><CheckCircle2 size={15} className="text-[#a7f3d0] shrink-0 mt-0.5" />{m}</li>
+                  <li key={m} className="flex items-start gap-2"><CheckCircle2 size={15} className="text-[#FDE047] shrink-0 mt-0.5" />{m}</li>
                 ))}
               </ul>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#16a34a] hover:bg-[#15803d] px-7 py-3.5 font-semibold text-[#ffffff] transition-colors">
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FDE047] hover:bg-[#facc15] px-8 py-4 text-base font-extrabold text-[#0F1B2D] shadow-lg transition-colors">
               <MessageCircle size={18} /> E-ticaret için WhatsApp’tan yazın
             </a>
-            <Link href="/teklif-al" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1d4ed8] hover:text-[#1e40af]">AI teklif hesaplayıcı <ArrowRight size={14} /></Link>
+            <Link href="/teklif-al" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#ffffff] hover:text-[#FDE047]">AI teklif hesaplayıcı <ArrowRight size={14} /></Link>
           </div>
-          <p className="mt-3 text-xs text-[#64748b]">Ortalama 2 saat içinde dönüş yapıyoruz.</p>
+          <p className="mt-3 text-xs text-[#d1fae5]">Ortalama 2 saat içinde dönüş yapıyoruz.</p>
         </div>
       </div>
     </section>
