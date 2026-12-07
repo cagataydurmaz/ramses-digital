@@ -21,7 +21,7 @@ export default function EticaretOrtakBolumu() {
       <div className="max-w-5xl mx-auto">
         <div className="eticaret-parla rounded-3xl bg-gradient-to-br from-[#065f46] via-[#059669] to-[#1d4ed8] ring-2 ring-[#34d399] p-6 md:p-10 shadow-[0_30px_80px_-25px_rgba(5,150,105,0.75)]">
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 eticaret-nabiz rounded-full bg-[#FDE047] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F1B2D]"><ShoppingBag size={14} /> Yeni · E-ticaret</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F1B2D]"><ShoppingBag size={14} /> Yeni · E-ticaret</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffffff59] bg-[#ffffff26] px-3 py-1 text-xs font-semibold text-[#ffffff]"><Handshake size={13} /> Ramses × Systemdio e-ticaret ekibi</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#ffffff] leading-[1.1] mb-4">

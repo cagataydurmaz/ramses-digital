@@ -163,7 +163,7 @@ export default function UrunlerSayfasi() {
           <Link href="/hizmetler#e-ticaret" className="eticaret-parla kart-kompakt group flex flex-col md:flex-row md:items-center gap-4 md:gap-6 rounded-2xl bg-gradient-to-r from-[#065f46] via-[#059669] to-[#1d4ed8] ring-2 ring-[#34d399] hover:ring-[#FDE047] p-6 shadow-[0_25px_70px_-25px_rgba(5,150,105,0.75)] transition-shadow">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#ffffff] text-[#059669]"><ShoppingBag size={26} /></span>
             <div className="flex-1">
-              <p className="eticaret-nabiz inline-flex rounded-full bg-[#FDE047] px-2.5 py-0.5 text-[#0F1B2D] text-xs font-extrabold uppercase tracking-wider mb-2">Yeni · E-ticaret</p>
+              <p className="inline-flex rounded-full bg-[#FDE047] px-2.5 py-0.5 text-[#0F1B2D] text-xs font-extrabold uppercase tracking-wider mb-2">Yeni · E-ticaret</p>
               <h3 className="text-[#ffffff] font-bold text-xl mb-1">Ramses × Systemdio</h3>
               <p className="text-[#ecfdf5] text-sm leading-relaxed">Shopify mağaza kurulumu, ürün videosu ve Reels çekimi, Instagram ve Facebook reklamları, Google Ads, SEO ve satış ölçümü: tek ekip, tek muhatap.</p>
             </div>
