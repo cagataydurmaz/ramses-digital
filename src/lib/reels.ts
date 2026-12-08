@@ -60,22 +60,23 @@ export const REELS: Reel[] = [
   { slug: 'whatsapp-hizli-cevap', baslik: 'Aynı soruya her gün baştan mı yazıyorsunuz?', yayin: '2026-12-11T19:00:00+03:00', eslesme: 'aynı soruya', konular: ['sosyal'] },
   { slug: 'mobil-oncelik', baslik: 'Google sitenizin hangi sürümüne bakıyor?', yayin: '2026-12-10T19:00:00+03:00', eslesme: 'hangi sürümüne', konular: ['seo', 'web'] },
   { slug: 'arama-terimleri', baslik: 'Reklamınız hangi aramalarda çıkıyor?', yayin: '2026-12-09T19:00:00+03:00', eslesme: 'reklamınız hangi aramalarda', konular: ['google-ads'] },
-  { slug: 'yorum-baglantisi', baslik: 'Memnun müşteriniz sizi Google’da bulamıyor mu?', yayin: '2026-12-07T19:00:00+03:00', eslesme: 'memnun müşteriniz', konular: ['harita'] },
-  { slug: 'google-dolandirici', baslik: '“Google’dan arıyoruz” diyen biri bilgi mi istedi?', yayin: '2026-12-06T19:00:00+03:00', eslesme: 'diyen biri bilgi', konular: ['harita'] },
+  { slug: 'yorum-baglantisi', baslik: 'Memnun müşteriniz sizi Google’da bulamıyor mu?', yayin: '2026-12-07T19:00:00+03:00', yt: '2fw7qY0VaQ4', eslesme: 'memnun müşteriniz', konular: ['harita'] },
+  { slug: 'google-dolandirici', baslik: '“Google’dan arıyoruz” diyen biri bilgi mi istedi?', yayin: '2026-12-06T19:00:00+03:00', yt: 'Kl1ssUEEoWQ', eslesme: 'diyen biri bilgi', konular: ['harita'] },
   { slug: 'dis-baslik-kontrol', baslik: 'Google başlığınız yarıda mı kesiliyor?', yayin: '2026-12-09T21:00:00+03:00', eslesme: 'başlığı yarıda', konular: ['dis', 'seo'] },
-  { slug: 'guzellik-whatsapp-30sn', baslik: 'Tek dokunuşla randevu linki: 30 saniyede kurun', yayin: '2026-12-07T21:00:00+03:00', eslesme: 'tek dokunuşla', konular: ['guzellik', 'sosyal'] },
-  { slug: 'guzellik-hangisi-reklam', baslik: 'Hangisi reklam? 3 saniyeniz var', yayin: '2026-12-04T21:00:00+03:00', eslesme: 'hangisi reklam', konular: ['guzellik', 'google-ads'] },
+  { slug: 'guzellik-whatsapp-30sn', baslik: 'Tek dokunuşla randevu linki: 30 saniyede kurun', yayin: '2026-12-07T21:00:00+03:00', yt: 'e_r9m7c434Q', eslesme: 'tek dokunuşla', konular: ['guzellik', 'sosyal'] },
+  { slug: 'guzellik-hangisi-reklam', baslik: 'Hangisi reklam? 3 saniyeniz var', yayin: '2026-12-04T21:00:00+03:00', yt: 'oWgLrUU20xA', eslesme: 'hangisi reklam', konular: ['guzellik', 'google-ads'] },
   { slug: 'aylik-rapor', baslik: 'Ajansınız ne yaptığını gösteriyor mu?', yayin: '2026-12-04T19:00:00+03:00', yt: 'fQiuKAvQFQY', konular: [] },
   { slug: 'web-sitesi-5-soru', baslik: '5 soruyu sormadan site yaptırmayın', yayin: '2026-12-03T19:00:00+03:00', yt: '6dqvAiceTxw', konular: ['web'] },
-  { slug: 'dis-hasta-gozunden', baslik: 'Hastanız sizi böyle eliyor', yayin: '2026-12-02T21:00:00+03:00', eslesme: 'sizi böyle eliyor', konular: ['dis', 'web'] },
+  { slug: 'dis-hasta-gozunden', baslik: 'Hastanız sizi böyle eliyor', yayin: '2026-12-02T21:00:00+03:00', yt: 'FRTnehI2OHc', eslesme: 'sizi böyle eliyor', konular: ['dis', 'web'] },
   { slug: 'yapay-zeka-oneri', baslik: 'ChatGPT sizi öneriyor mu?', yayin: '2026-12-02T19:00:00+03:00', yt: 'eIBLHGi_VWw', konular: ['yapay-zeka', 'seo'] },
   { slug: 'google-ads-butce', baslik: 'Reklam bütçeniz boşa mı gidiyor?', yayin: '2026-12-01T19:00:00+03:00', yt: 'uYRBMIjte7Q', konular: ['google-ads'] },
-  { slug: 'dogru-yanlis', baslik: 'Doğru mu, yanlış mı? Salon ve klinikler için 3 inanış', yayin: '2026-12-01T13:42:00+03:00', ig: 'DgZykI4goLd', eslesme: 'doğru mu, yanlış mı', konular: ['guzellik', 'dis', 'sosyal'] },
-  { slug: 'guzellik-5-test', baslik: 'Güzellik merkeziniz bu 5 testi geçiyor mu?', yayin: '2026-12-01T13:41:00+03:00', ig: 'DgZyaPfDU0R', eslesme: 'güzellik merkeziniz', konular: ['guzellik', 'harita'] },
-  { slug: 'dis-google-oneri', baslik: 'Hastanız Google’a ne yazıyor?', yayin: '2026-12-01T13:40:00+03:00', ig: 'DgZyOhagZ0Z', eslesme: 'hastanız google', konular: ['dis', 'seo'] },
+  { slug: 'dogru-yanlis', baslik: 'Doğru mu, yanlış mı? Salon ve klinikler için 3 inanış', yayin: '2026-12-01T13:42:00+03:00', yt: 'EoDyDkqJPNk', ig: 'DgZykI4goLd', eslesme: 'doğru mu, yanlış mı', konular: ['guzellik', 'dis', 'sosyal'] },
+  { slug: 'guzellik-5-test', baslik: 'Güzellik merkeziniz bu 5 testi geçiyor mu?', yayin: '2026-12-01T13:41:00+03:00', yt: 'cjgW_15Gfjs', ig: 'DgZyaPfDU0R', eslesme: 'güzellik merkeziniz', konular: ['guzellik', 'harita'] },
+  { slug: 'dis-google-oneri', baslik: 'Hastanız Google’a ne yazıyor?', yayin: '2026-12-01T13:40:00+03:00', yt: 'sz8fproJZ1U', ig: 'DgZyOhagZ0Z', eslesme: 'hastanız google', konular: ['dis', 'seo'] },
   { slug: 'instagram-google', baslik: 'Instagram gönderileriniz Google’da çıkıyor mu?', yayin: '2026-11-30T19:00:00+03:00', ig: 'DgXyOOYjzrE', yt: 'ANjPhLKCouo', konular: ['sosyal', 'seo'] },
 ]
 
+const GUN = 86_400_000
 const norm = (s: string) => s.toLocaleLowerCase('tr').replace(/[’'"]/g, '').replace(/\s+/g, ' ')
 
 // Yayımlanmış Reels'ler (yeniden eskiye); YouTube'da herkese açık olanlara yt eklenir.
@@ -85,7 +86,11 @@ export async function kisaVideolar(): Promise<KisaVideo[]> {
   return REELS.filter((r) => Date.parse(r.yayin) <= simdi)
     .sort((a, b) => Date.parse(b.yayin) - Date.parse(a.yayin))
     .map((r) => {
-      const yt = (r.yt && shorts.find((v) => v.id === r.yt)?.id) || (r.eslesme ? shorts.find((v) => norm(v.baslik).includes(norm(r.eslesme!)))?.id : undefined)
+      const yayin = Date.parse(r.yayin)
+      // YouTube akışı (RSS) yalnızca son 15 videoyu verir: yazılı yt kimliği akıştan düşse de geçerli kalır
+      // (yayından 1 gün sonra kesin herkese açıktır). eslesme yalnızca yayın tarihine yakın videolarda aranır, yanlış videoya bağlanmasın.
+      const yt = (r.yt && (shorts.some((v) => v.id === r.yt) || simdi - yayin > GUN) ? r.yt : undefined)
+        || (r.eslesme ? shorts.find((v) => { const t = Date.parse(v.tarih); return norm(v.baslik).includes(norm(r.eslesme!)) && t > yayin - 10 * GUN && t < yayin + 2 * GUN })?.id : undefined)
       return { anahtar: r.slug, baslik: r.baslik, kapak: `/video/kisa/${r.slug}.jpg`, yt, ig: r.ig, konular: r.konular, tarih: r.yayin }
     })
 }
