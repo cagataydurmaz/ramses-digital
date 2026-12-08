@@ -1,12 +1,10 @@
 import Link from 'next/link'
-import { ShoppingBag, Store, Clapperboard, Megaphone, Search, BarChart3, Handshake, MessageCircle, ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react'
+import { ShoppingBag, Store, Clapperboard, Megaphone, Search, BarChart3, Handshake, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react'
 import { WHATSAPP_NO } from '@/lib/whatsapp'
 
 // E-ticaret bölümü (8 Aralık 2026, kullanıcı kararı: "e-ticaret tarafına büyük önem ver, vurgulu olsun").
-// Systemdio ile ortak iş (kullanıcı: "o iş alırsa ben de kazanacağım, birlikte yapacağız"): sitede dış firma/çözüm ortağı gibi değil,
-// Ramses'in kendi e-ticaret ekibi gibi anlatılır. Ortağın rakamları/fiyatları yazılmaz; talep WhatsApp ile bize gelir.
-// Kullanıcı isteği (8 Aralık 2026): Systemdio paketlerine doğrudan bağlantı; UTM ile ramsesdigital'den gelen ziyaret ayrışır.
-const PAKETLER = 'https://systemdio.com/?utm_source=ramsesdigital&utm_medium=referral&utm_campaign=eticaret#paketler'
+// 8 Aralık 2026 kullanıcı kararı: tek marka Ramses; ayrıntı, paketler ve analiz formu /hizmetler/e-ticaret sayfasında.
+const PAKETLER = '/hizmetler/e-ticaret#paketler'
 const WA = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent('Merhaba, e-ticaret mağazam için bilgi almak istiyorum.')}`
 
 const isler = [
@@ -24,7 +22,7 @@ export default function EticaretOrtakBolumu() {
         <div className="eticaret-parla rounded-3xl bg-gradient-to-br from-[#065f46] via-[#059669] to-[#1d4ed8] ring-2 ring-[#34d399] p-6 md:p-10 shadow-[0_30px_80px_-25px_rgba(5,150,105,0.75)]">
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F1B2D]"><ShoppingBag size={14} /> Yeni · E-ticaret</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffffff59] bg-[#ffffff26] px-3 py-1 text-xs font-semibold text-[#ffffff]"><Handshake size={13} /> Ramses × Systemdio e-ticaret ekibi</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffffff59] bg-[#ffffff26] px-3 py-1 text-xs font-semibold text-[#ffffff]"><Handshake size={13} /> Mağaza + video + reklam tek ekip</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#ffffff] leading-[1.1] mb-4">
             Ürün mü satıyorsunuz?<br />
@@ -54,9 +52,9 @@ export default function EticaretOrtakBolumu() {
             <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FDE047] hover:bg-[#facc15] px-8 py-4 text-base font-extrabold text-[#0F1B2D] shadow-lg transition-colors">
               <MessageCircle size={18} /> E-ticaret için WhatsApp’tan yazın
             </a>
-            <a href={PAKETLER} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#ffffff] bg-[#ffffff26] hover:bg-[#ffffff40] px-7 py-3.5 text-base font-bold text-[#ffffff] transition-colors">
-              E-ticaret paketlerini inceleyin <ExternalLink size={16} />
-            </a>
+            <Link href={PAKETLER} className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#ffffff] bg-[#ffffff26] hover:bg-[#ffffff40] px-7 py-3.5 text-base font-bold text-[#ffffff] transition-colors">
+              E-ticaret paketlerini inceleyin <ArrowRight size={16} />
+            </Link>
             <Link href="/teklif-al" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#ffffff] hover:text-[#FDE047]">AI teklif hesaplayıcı <ArrowRight size={14} /></Link>
           </div>
           <p className="mt-3 text-xs text-[#d1fae5]">Ortalama 2 saat içinde dönüş yapıyoruz.</p>

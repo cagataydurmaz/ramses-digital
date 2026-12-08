@@ -25,7 +25,7 @@ const mobilHizmetler = [
   { href: '/hizmetler/web-tasarim', label: 'Web Tasarım' },
   { href: '/hizmetler/sosyal-medya', label: 'Sosyal Medya Yönetimi' },
   { href: '/hizmetler/meta-reklam', label: 'Instagram & Facebook Reklamları' },
-  { href: '/hizmetler#e-ticaret', label: 'E-ticaret (Mağaza + Reklam)' },
+  { href: '/hizmetler/e-ticaret', label: 'E-ticaret (Mağaza + Reklam)' },
   { href: '/geo-ajansi', label: 'Yapay Zekâ Görünürlüğü' },
   { href: '/hizmetler/n8n-otomasyon', label: 'Otomasyon' },
 ]
