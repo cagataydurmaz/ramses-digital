@@ -134,7 +134,7 @@ export default function AboutPage() {
           <div className="min-w-0">
             <p className="text-blue-500 text-xs font-medium tracking-wider uppercase mb-2">Kurucu</p>
             <h2 id="kurucu" className="text-2xl md:text-3xl font-bold text-white mb-1">Çağatay Durmaz</h2>
-            <p className="text-zinc-500 text-sm mb-3">Kurucu · Elektrik-Elektronik Mühendisi</p>
+            <p className="text-zinc-500 text-sm mb-3">Yapay Zekâ ve Otomasyon Lideri · Elektrik-Elektronik Mühendisi</p>
             <p className="text-zinc-400 text-sm md:text-base leading-relaxed mb-5">
               Ramses Dijital’i 2019 yılında, işletmelerin Google’da, haritalarda ve yapay zekâ aramalarındaki
               görünürlüğünü ölçülebilir bir hizmete dönüştürmek amacıyla kurdum. SEO, reklam, web tasarımı ve
@@ -354,7 +354,7 @@ export default function AboutPage() {
               description:
                 'Performans odaklı dijital pazarlama ajansı. Mühendislik temelli yaklaşımla SEO, Google Ads ve n8n otomasyon hizmetleri sunuyoruz.',
               url: 'https://ramsesdigital.com',
-              founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
+              founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu, Yapay Zekâ ve Otomasyon Lideri', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
               employee: [
                 {
                   '@type': 'Person',

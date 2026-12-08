@@ -6,7 +6,7 @@ import type { Post } from './posts'
 // Görseller telifsiz kaynaklardan (Unsplash, Pexels, Pixabay) alınıp sitede barındırılır.
 
 const YAZAR = 'Çağatay Durmaz'
-const ROL = 'Kurucu, Ramses Dijital'
+const ROL = 'Kurucu · Yapay Zekâ ve Otomasyon Lideri'
 const TARIH = '2026-11-25'
 
 export const gundem2026Postlari: Post[] = [

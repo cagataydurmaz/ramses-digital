@@ -283,7 +283,7 @@ export default function BlogPostPage({ params }: Props) {
           <Image src={KURUCU.foto} alt={`${KURUCU.ad}, Ramses Dijital kurucusu`} width={80} height={80} className="w-20 h-20 rounded-full object-cover ring-2 ring-blue-500/40 shrink-0" />
           <div className="text-center sm:text-left">
             <p className="text-zinc-500 text-xs uppercase tracking-wider mb-1">Yazan</p>
-            <p className="text-white font-semibold">{KURUCU.ad} <span className="text-zinc-500 text-sm font-normal">· {KURUCU.rol}</span></p>
+            <p className="text-white font-semibold">{KURUCU.ad} <span className="block sm:inline text-zinc-500 text-sm font-normal"><span className="hidden sm:inline">· </span>{KURUCU.rol}</span></p>
             <p className="text-zinc-400 text-sm leading-relaxed mt-1.5">{KURUCU.kisaBio}</p>
             <Link href="/hakkimizda" className="inline-block text-blue-400 hover:text-blue-300 text-sm font-medium mt-2">Hakkımızda →</Link>
           </div>

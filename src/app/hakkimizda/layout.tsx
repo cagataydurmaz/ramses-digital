@@ -35,8 +35,8 @@ export default function HakkimizdaLayout({ children }: { children: React.ReactNo
               founder: {
                 '@type': 'Person',
                 name: 'Çağatay Durmaz',
-                jobTitle: 'Kurucu',
-                description: 'Elektrik-elektronik mühendisi. SEO, Google Ads, web tasarım ve otomasyon projeleri yürütüyor.',
+                jobTitle: 'Kurucu, Yapay Zekâ ve Otomasyon Lideri',
+                description: 'Elektrik-elektronik mühendisi. Yapay zekâ ve otomasyon, SEO, Google Ads ve web projeleri yürütüyor.',
                 image: 'https://ramsesdigital.com/ekip/cagatay-durmaz-2026b.webp',
                 url: 'https://ramsesdigital.com/hakkimizda',
               },
