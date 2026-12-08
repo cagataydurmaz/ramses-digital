@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { NextRequest, NextResponse } from 'next/server'
-import { pricing } from '@/lib/pricing'
+import { pricing, eticaretKampanyaFiyati } from '@/lib/pricing'
 
 const client = new Anthropic()
 
@@ -13,6 +13,14 @@ function buildPricingBlock(lang: 'tr' | 'en'): string {
   const locale = lang === 'en' ? 'en-US' : 'tr-TR'
   return Object.entries(pricing)
     .map(([service, sizes]) => {
+      // E-ticaret paketleri büyüklükten bağımsız sabit fiyatlı: tek satır + varsa yıl sonu kampanya fiyatı.
+      if (service.startsWith('E-Ticaret ')) {
+        const r = sizes.kucuk
+        const unit = lang === 'en' ? (r.unit === 'aylık' ? 'monthly' : 'one-time') : r.unit
+        const k = eticaretKampanyaFiyati(service)
+        const kampanya = k ? (lang === 'en' ? ` — year-end campaign price until 31 Dec 2026: ${k.toLocaleString(locale)}₺` : ` — 31 Aralık 2026'ya kadar yıl sonu kampanya fiyatı: ${k.toLocaleString(locale)}₺`) : ''
+        return `${service} (${lang === 'en' ? 'all business sizes' : 'tüm işletmeler'}): ${r.min.toLocaleString(locale)}₺ ${unit} (${r.note})${kampanya}`
+      }
       const lines = (['kucuk', 'orta', 'buyuk'] as const).map((size) => {
         const r = sizes[size]
         const noteText = r.note ? ` (${r.note})` : ''
@@ -46,6 +54,7 @@ If the message asks about price/cost/budget/quote:
 - If a service without a table entry is asked about (quote/general), don't invent a number; say "scope varies by project, so this needs a custom quote."
 - For Google Ads and Meta Ads (Instagram & Facebook; table rows "Meta Ads" and "Meta Ads Kurulum") the same payment model applies. For Google Ads specifically, you MUST clarify: we charge a fixed management fee, and the ad budget itself is paid directly to Google, not to us; our share (15%) is a separate management fee added on top of that budget. Be explicit about who pays whom. Also mention the one-time setup fee ("Google Ads Kurulum" in the table) — charged once for account structure, conversion tracking, and the first campaign build. No monthly management fee is charged in the first month — the setup fee replaces it; the monthly fee starts from month 2. State this clearly so there's no confusion.
 - If the user questions or objects to this fee structure ("why fixed fee + 15%?"): the fixed fee covers our management work, which stays constant regardless of budget size; the 15% scales with the extra effort larger budgets require. Together they keep pricing proportionate and fair.
+- For e-commerce (Shopify store, sales system, selling abroad) use the "E-Ticaret …" packages in the table: START (strategy), BUILD (store setup), SCALE (growing one product with ads; Setup is a one-off project, Pro and Grow are 6 months, monthly), GLOBAL (selling abroad). These prices don't depend on business size; if a campaign price is listed, mention it too. Ad budget is not included.
 - SEO & map visibility works in two steps: first a one-time setup ("SEO Kurulum" in the table: Google Maps profile, Apple/Yandex/Bing map profiles, technical SEO, AI-assistant business info, measurement, and regional pages for up to 4 areas), then optional follow-up: monthly ("SEO", recommended — rankings need continuous care) or every 3 months ("SEO 3 Ay"). If the client also wants website upkeep, the follow-up becomes "SEO + Site Bakım" (monthly) or "SEO + Site Bakım 3 Ay".
 - There is no commitment for any service; 12-month monthly follow-up gets 15% off. Website + SEO setup bought together get a package price (cheaper than the two separately). Included scope grows with business size: small 4 regions / 15 keywords / 3 competitors, medium 10 / 40 / 5, large 20 / 100 / 10 (3 main service pages per region); extra regions cost 2,700₺ per region and an extra service page 400₺; more than 40 regions needs a custom quote. "Web Tasarım" is a new site or full rebuild; limited edits on an existing site use "Site Düzenleme". Starting ads (Google or Meta) together with SEO setup gets 20% off the ad setup fee. Email and Consulting now have starting prices in the table. Don't use jargon like "pSEO"; say "regional pages / regional visibility".
 - Since any number you give is only an example/average that varies by business size, ALWAYS end the message by pointing the user to the "AI Quote Calculator" (right below on the page) for their exact, size-matched range. Do this with a clear, noticeable sentence like "use the AI Quote Calculator below to see your exact number" — don't just mention it in passing.
@@ -78,6 +87,7 @@ Fiyat/ücret/ne kadar/bütçe/teklif gibi bir şey soruluyorsa:
 - Kullanıcının mesajından işletme büyüklüğü belli değilse "Küçük işletme" aralığını referans al (müşterilerimizin çoğu küçük yerel işletme) ve bunun tahmini bir rakam olduğunu, kesin teklifin ihtiyaca göre değişeceğini belirt.
 - Yukarıdaki tabloda olmayan bir hizmet (genel/quote) sorulursa kesin rakam uydurma; "kapsam projeye göre değiştiği için özel teklif" de.
 - Meta reklamları (Instagram & Facebook; tabloda "Meta Ads" ve "Meta Ads Kurulum") için de aynı ödeme modeli geçerlidir: sabit yönetim ücreti + bütçenin %15'i, tek seferlik kurulum; bütçe doğrudan Meta'ya ödenir.
+- E-ticaret (Shopify mağaza, satış sistemi, yurt dışı satış) sorulursa tablodaki "E-Ticaret …" paketlerini kullan: START (strateji), BUILD (mağaza kurulumu), SCALE (bir ürünü reklamla büyütme; Setup tek proje, Pro ve Grow 6 ay aylık), GLOBAL (yurt dışı). Bu fiyatlar işletme büyüklüğünden bağımsızdır; kampanya fiyatı yazıyorsa onu da söyle. Reklam bütçesi pakete dahil değildir.
 - Google Ads özelinde MUTLAKA şunu netleştir: bizim aldığımız sabit bir yönetim ücreti vardır, reklam bütçesinin kendisi ise bize değil doğrudan Google'a ödenir; bizim payımız (%15) bu bütçenin üzerine eklenen ayrı bir yönetim ücretidir. Kim kime ne ödüyor karışmasın, açıkça yaz. Ayrıca tek seferlik kurulum ücretinden ("Google Ads Kurulum" tablosunda) bahset — hesap yapısı, dönüşüm izleme ve ilk kampanya kurulumu için bir kereliğine alınır. İlk ay için ayrıca aylık yönetim ücreti alınmaz — kurulum bedeli o ayın yerine geçer, yönetim ücreti 2. aydan itibaren başlar. Bunu net söyle, kafa karışıklığı olmasın.
 - Kullanıcı bu ücretlendirmenin nedenini sorar veya itiraz ederse: sabit ücret yönetim emeğimizin karşılığıdır ve bütçe büyüklüğünden bağımsız sabit kalır; %15 ise büyüyen bütçenin getirdiği ek iş yüküyle orantılıdır. İkisi birlikte adil ve dengeli bir fiyatlandırma sağlar.
 - SEO ve harita görünürlüğü iki adımdır: önce bir kerelik kurulum (tablodaki "SEO Kurulum": Google Haritalar profili, Apple/Yandex/Bing harita profilleri, teknik SEO, yapay zekâ araçları için firma bilgisi, ölçüm ve 4 bölgeye kadar bölgesel sayfalar), ardından isteğe bağlı takip: her ay ("SEO", önerilen; sıralamalar sürekli ilgi ister) ya da 3 ayda bir ("SEO 3 Ay"). Müşteri site bakımı da isterse takip "SEO + Site Bakım" (aylık) ya da "SEO + Site Bakım 3 Ay" olur.

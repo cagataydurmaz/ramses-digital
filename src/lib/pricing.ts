@@ -9,6 +9,9 @@ export interface PriceRange {
   note?: string
 }
 
+// Büyüklükten bağımsız sabit fiyat (e-ticaret paketleri).
+const sabit = (r: PriceRange): Record<BusinessSize, PriceRange> => ({ kucuk: r, orta: r, buyuk: r })
+
 // serviceOptions id'leri (teklif-al/page.tsx) ile eşleşir.
 export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
   // ─── SEO ve Harita Görünürlüğü (3 Aralık 2026, kullanıcı onaylı yeni model) ───
@@ -104,7 +107,43 @@ export const pricing: Record<string, Record<BusinessSize, PriceRange>> = {
     orta: { min: 15000, max: 25000, unit: 'tek seferlik', note: 'ölçüm kurulumu, veri analizi ve strateji raporu' },
     buyuk: { min: 30000, max: 50000, unit: 'tek seferlik', note: 'ölçüm kurulumu, veri analizi ve strateji raporu' },
   },
+  // ─── E-ticaret paketleri (8 Aralık 2026; kullanıcı: "hizmet paketlerindeki fiyatları teklif hesaplayıcıya ekle") ───
+  // Ortak e-ticaret ekibinin paket fiyat listesi (normal fiyat, KDV hariç). İşletme büyüklüğüne göre değişmez.
+  // Paket içerikleri src/lib/eticaretPaketleri.ts; yıl sonu kampanya fiyatı aşağıda ETICARET_KAMPANYA'da.
+  'E-Ticaret START': sabit({ min: 17800, max: 17800, unit: 'tek seferlik', note: 'strateji ve 30 günlük yol haritası; mağaza kurulumu, reklam ve kreatif dahil değil' }),
+  'E-Ticaret BUILD': sabit({ min: 59800, max: 59800, unit: 'tek seferlik', note: 'satışa hazır Shopify mağaza kurulumu; reklam yönetimi dahil değil' }),
+  'E-Ticaret SCALE Setup': sabit({ min: 119800, max: 119800, unit: 'tek seferlik', note: '1 ürün için satış sistemi ve reklam kurulumu, 3 kreatif; her ek ürün +18.000₺; reklam bütçesi hariç' }),
+  'E-Ticaret SCALE Pro': sabit({ min: 85000, max: 85000, unit: 'aylık', note: '6 ay; satış başına ücret yok; her ek ürün +18.000₺; reklam bütçesi hariç' }),
+  'E-Ticaret SCALE Grow': sabit({ min: 49800, max: 49800, unit: 'aylık', note: '6 ay; + gerçekleşen satış başına $2; her ek ürün +18.000₺; reklam bütçesi hariç' }),
+  'E-Ticaret GLOBAL Setup': sabit({ min: 219800, max: 219800, unit: 'tek seferlik', note: 'yurt dışı mağaza, ödeme, kargo ve reklam kurulumu, 3 kreatif; her ek ürün +30.000₺; reklam bütçesi hariç' }),
+  'E-Ticaret GLOBAL Pro': sabit({ min: 159800, max: 159800, unit: 'aylık', note: '6 ay; satış başına ücret yok; her ek ürün +30.000₺; reklam bütçesi hariç' }),
+  'E-Ticaret GLOBAL Grow': sabit({ min: 89800, max: 89800, unit: 'aylık', note: '6 ay; + gerçekleşen satış başına $3; her ek ürün +30.000₺; reklam bütçesi hariç' }),
 }
+
+// Yıl sonu (son çeyrek) kampanya fiyatları; 31 Aralık 2026'dan sonra kendiliğinden kalkar, normal fiyat geçerli olur.
+export const ETICARET_KAMPANYA = {
+  bitis: new Date('2026-12-31T23:59:59+03:00'),
+  fiyat: {
+    'E-Ticaret START': 13800,
+    'E-Ticaret BUILD': 49800,
+    'E-Ticaret SCALE Setup': 99800,
+    'E-Ticaret SCALE Pro': 70000,
+    'E-Ticaret SCALE Grow': 40000,
+    'E-Ticaret GLOBAL Setup': 179800,
+    'E-Ticaret GLOBAL Pro': 130000,
+    'E-Ticaret GLOBAL Grow': 70000,
+  } as Record<string, number>,
+}
+export function eticaretKampanyaFiyati(anahtar: string): number | null {
+  if (Date.now() > ETICARET_KAMPANYA.bitis.getTime()) return null
+  return ETICARET_KAMPANYA.fiyat[anahtar] ?? null
+}
+// SCALE ve GLOBAL'de ana ürün dışındaki her ürün (3 başlangıç kreatifi dahil), tek seferlik.
+export function eticaretEkUrunUcreti(anahtar: string): number {
+  return anahtar.includes('SCALE') ? 18000 : anahtar.includes('GLOBAL') ? 30000 : 0
+}
+// Grow modelinde aylık ücrete ek, gerçekleşen satış başına pay.
+export const ETICARET_SATIS_PAYI: Record<string, string> = { 'E-Ticaret SCALE Grow': '$2', 'E-Ticaret GLOBAL Grow': '$3' }
 
 // Sosyal medya paketleri (4 Aralık 2026, kullanıcı onaylı). Fiyat, paketin karşılık geldiği
 // büyüklükteki 'Sosyal Medya' aralığından gelir; sitede ₺ yazılmaz, yalnız hesaplayıcı sonucunda görünür.
@@ -216,6 +255,15 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
   const seoKurulum = services.includes('SEO Kurulum')
   const takipAnahtari = services.find((s) => s === 'SEO' || s === 'SEO + Site Bakım')
   const reklamKurulumlari = ['Google Ads Kurulum', 'Meta Ads Kurulum'].filter((s) => services.includes(s))
+  const eticaret = services.find((s) => s.startsWith('E-Ticaret '))
+  const etKampanya = eticaret ? eticaretKampanyaFiyati(eticaret) : null
+  if (eticaret && etKampanya) {
+    liste.push({
+      baslik: 'Yıl sonu kampanyası: e-ticaret paketinde indirimli fiyat',
+      detay: '31 Aralık’a kadar yapılan anlaşmalarda e-ticaret paketine kampanya fiyatı uygulanır.',
+      indirimli: { min: etKampanya, max: etKampanya, birim: pricing[eticaret].kucuk.unit === 'aylık' ? '/ay' : ' tek seferlik' },
+    })
+  }
   if (web && seoKurulum) {
     const w = pricing['Web Tasarım'][size]
     const k = pricing['SEO Kurulum'][size]
@@ -295,7 +343,7 @@ export function kampanyalar(services: string[], size: BusinessSize): Kampanya[] 
   }
   liste.push({
     baslik: 'Referansla gelene %10 indirim',
-    detay: 'Bir müşterimizin tavsiyesiyle geldiyseniz toplam tutarda %10 referans indirimi; görüşmede belirtmeniz yeterli.',
+    detay: `Bir müşterimizin tavsiyesiyle geldiyseniz toplam tutarda %10 referans indirimi${eticaret ? ' (e-ticaret paketleri hariç)' : ''}; görüşmede belirtmeniz yeterli.`,
   })
   liste.push({
     baslik: 'Kocaeli’de ilk görüşme yüz yüze',

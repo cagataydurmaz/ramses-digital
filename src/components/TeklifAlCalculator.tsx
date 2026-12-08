@@ -27,7 +27,8 @@ import {
   Megaphone,
 } from 'lucide-react'
 import CalendlyButton from '@/components/CalendlyButton'
-import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, EK_HIZMET_SAYFASI, DAHIL_BOLGE, KAPSAM, SOSYAL_PAKETLER, BOYUT_PAKET, type BusinessSize, type SosyalPaket } from '@/lib/pricing'
+import { estimateQuote, businessSizeLabels, pricing, kampanyalar, KAMPANYA_KURALI, EK_BOLGE_UCRETI, EK_HIZMET_SAYFASI, DAHIL_BOLGE, KAPSAM, SOSYAL_PAKETLER, BOYUT_PAKET, eticaretEkUrunUcreti, eticaretKampanyaFiyati, ETICARET_SATIS_PAYI, type BusinessSize, type SosyalPaket } from '@/lib/pricing'
+import { ETICARET_GRUPLARI, ETICARET_PAKETLERI, eticaretAnahtar } from '@/lib/eticaretPaketleri'
 import { waMesaj, waLink } from '@/lib/whatsapp'
 
 const WHATSAPP_NUMBER = '905355601936'
@@ -51,6 +52,7 @@ const serviceOptions = [
   { id: 'Meta Ads', label: 'Instagram & Facebook Reklamları', icon: Megaphone },
   { id: 'Sosyal Medya', label: 'Sosyal Medya Yönetimi', icon: Share2 },
   { id: 'Web Tasarım', label: 'Web Sitesi Tasarımı', icon: Monitor },
+  { id: 'E-Ticaret', label: 'E-Ticaret Paketleri', icon: ShoppingCart },
   { id: 'E-posta', label: 'E-posta & Otomasyon', icon: Mail },
   { id: 'Danışmanlık', label: 'Veri & Danışmanlık', icon: BarChart3 },
 ]
@@ -67,6 +69,7 @@ const serviceLabels: Record<string, string> = {
   'Site Düzenleme': 'Mevcut Site Düzenleme',
   'Google Ads Kurulum': 'Google Ads Kurulum (Tek Seferlik)',
   'Meta Ads Kurulum': 'Instagram & Facebook Reklam Kurulumu (Tek Seferlik)',
+  ...Object.fromEntries(ETICARET_PAKETLERI.map((p) => [eticaretAnahtar(p), `E-Ticaret ${p.ad} Paketi`])),
 }
 
 // Fiyatın karşılığında ne aldığını göstermek için — "sadece rakam" hissini kırmak amaçlı.
@@ -87,6 +90,7 @@ const serviceIncludes: Record<string, string[]> = {
   'Site Düzenleme': ['Birkaç sayfada metin ve görsel güncellemesi', 'Hız ve mobil görünüm düzeltmeleri', 'Ara ve WhatsApp düğmelerinin eklenmesi', 'Temel SEO düzeltmeleri'],
   'E-posta': ['E-posta listesi ve abone formu kurulumu', 'Markanıza uygun e-posta şablonları', 'Hoş geldin ve hatırlatma gibi otomatik akışlar', 'Açılma ve tıklama ölçümü'],
   'Danışmanlık': ['Google Analytics (GA4) ve dönüşüm ölçümü kurulumu', 'Mevcut verilerin analizi', 'Size özel büyüme ve kanal stratejisi raporu', 'Sonuçların anlatıldığı görüşme'],
+  ...Object.fromEntries(ETICARET_PAKETLERI.map((p) => [eticaretAnahtar(p), p.dahil])),
 }
 
 function applyInline(text: string): string {
@@ -226,6 +230,9 @@ export default function TeklifAlCalculator() {
   const [bolgeSayisi, setBolgeSayisi] = useState(0)
   // Web sitesi: yeni site / kapsamlı yeniden yapılanma mı, mevcut sitede sınırlı düzenleme mi?
   const [webMod, setWebMod] = useState<'yeni' | 'duzenleme'>('yeni')
+  // E-ticaret paketi (START, BUILD, SCALE Setup/Pro/Grow, GLOBAL Setup/Pro/Grow) ve SCALE/GLOBAL'de ana ürün dışındaki ürün sayısı.
+  const [etPaket, setEtPaket] = useState('scale-setup')
+  const [ekUrun, setEkUrun] = useState(0)
   const [websiteUrl, setWebsiteUrl] = useState('')
   const [result, setResult] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -245,9 +252,11 @@ export default function TeklifAlCalculator() {
         const takip = k.seoTakip === 'uc' || k.seoTakip === 'yok' ? k.seoTakip : 'aylik'
         setSeoTakip(takip)
         setSiteBakim(k.siteBakim === true)
+        const et = ETICARET_PAKETLERI.some((p) => p.id === k.etPaket) ? k.etPaket : 'scale-setup'
+        setEtPaket(et)
         setStep(k.step)
         // Geri yüklenen kayıt yeniden yazılmasın: tarih yalnızca ziyaretçi bir şey değiştirince yenilenir.
-        sonKayit.current = JSON.stringify({ step: k.step, businessType: k.businessType || '', businessSize: k.businessSize || '', services: Array.isArray(k.services) ? k.services : [], seoTakip: takip, siteBakim: k.siteBakim === true })
+        sonKayit.current = JSON.stringify({ step: k.step, businessType: k.businessType || '', businessSize: k.businessSize || '', services: Array.isArray(k.services) ? k.services : [], seoTakip: takip, siteBakim: k.siteBakim === true, etPaket: et })
       }
     } catch {}
     yuklendi.current = true
@@ -262,12 +271,12 @@ export default function TeklifAlCalculator() {
         return
       }
       if (bos) return
-      const kayit = JSON.stringify({ step, businessType, businessSize, services, seoTakip, siteBakim })
+      const kayit = JSON.stringify({ step, businessType, businessSize, services, seoTakip, siteBakim, etPaket })
       if (kayit === sonKayit.current) return
       sonKayit.current = kayit
-      localStorage.setItem('teklif-yarim', JSON.stringify({ ts: Date.now(), step, businessType, businessSize, services, seoTakip, siteBakim }))
+      localStorage.setItem('teklif-yarim', JSON.stringify({ ts: Date.now(), step, businessType, businessSize, services, seoTakip, siteBakim, etPaket }))
     } catch {}
-  }, [step, businessType, businessSize, services, seoTakip, siteBakim])
+  }, [step, businessType, businessSize, services, seoTakip, siteBakim, etPaket])
 
   const toggleService = (id: string) => {
     setServices((prev) =>
@@ -280,8 +289,11 @@ export default function TeklifAlCalculator() {
   const seoTakipAnahtari = seoTakip === 'yok' ? null
     : seoTakip === 'aylik' ? (siteBakim ? 'SEO + Site Bakım' : 'SEO')
     : (siteBakim ? 'SEO + Site Bakım 3 Ay' : 'SEO 3 Ay')
+  const aktifEt = ETICARET_PAKETLERI.find((p) => p.id === etPaket) ?? ETICARET_PAKETLERI[0]
+  const etAnahtar = services.includes('E-Ticaret') ? eticaretAnahtar(aktifEt) : null
   const effectiveServices = services.flatMap((s) =>
-    s === 'Google Ads' ? ['Google Ads', 'Google Ads Kurulum']
+    s === 'E-Ticaret' ? [eticaretAnahtar(aktifEt)]
+      : s === 'Google Ads' ? ['Google Ads', 'Google Ads Kurulum']
       : s === 'Meta Ads' ? ['Meta Ads', 'Meta Ads Kurulum']
       : s === 'SEO' ? (seoTakipAnahtari ? ['SEO Kurulum', seoTakipAnahtari] : ['SEO Kurulum'])
       : s === 'Web Tasarım' && webMod === 'duzenleme' ? ['Site Düzenleme']
@@ -290,6 +302,11 @@ export default function TeklifAlCalculator() {
   const dahilBolge = DAHIL_BOLGE[businessSize || 'kucuk']
   const ekBolge = services.includes('SEO') && bolgeSayisi > 0 ? Math.max(0, bolgeSayisi - dahilBolge) : 0
   const ekBolgeTutar = ekBolge * EK_BOLGE_UCRETI
+  // SCALE/GLOBAL'de ana ürün dışındaki her ürün tek seferlik ek ücret (bkz. eticaretEkUrunUcreti).
+  const ekUrunBirim = etAnahtar ? eticaretEkUrunUcreti(etAnahtar) : 0
+  const ekUrunSayi = ekUrunBirim > 0 ? ekUrun : 0
+  const ekUrunTutar = ekUrunSayi * ekUrunBirim
+  const ekTekSeferlik = ekBolgeTutar + ekUrunTutar
   // Kullanıcıya/AI'ya/WhatsApp'a giden okunur liste (reklam kurulumları ayrıca yazılmaz).
   const displayServices = effectiveServices.filter((s) => s !== 'Google Ads Kurulum' && s !== 'Meta Ads Kurulum')
   const aktifPaket: SosyalPaket = smPaket ?? BOYUT_PAKET[businessSize || 'kucuk']
@@ -340,6 +357,8 @@ export default function TeklifAlCalculator() {
     setSmPaket(null)
     setBolgeSayisi(0)
     setWebMod('yeni')
+    setEtPaket('scale-setup')
+    setEkUrun(0)
     setWebsiteUrl('')
     setResult('')
     setIsDone(false)
@@ -357,8 +376,12 @@ export default function TeklifAlCalculator() {
     const fiyat: string[] = []
     if (businessSize) {
       const est = estimateQuote(effectiveServices, businessSize, fiyatBoyutlari)
-      if (est.monthlyMax > 0) fiyat.push(`aylık ~${est.monthlyMin.toLocaleString('tr-TR')}–${est.monthlyMax.toLocaleString('tr-TR')}₺`)
-      if (est.oneTimeMax > 0) fiyat.push(`tek seferlik ~${(est.oneTimeMin + ekBolgeTutar).toLocaleString('tr-TR')}–${(est.oneTimeMax + ekBolgeTutar).toLocaleString('tr-TR')}₺`)
+      const aralik = (a: number, b: number) => a === b ? a.toLocaleString('tr-TR') : `${a.toLocaleString('tr-TR')}–${b.toLocaleString('tr-TR')}`
+      if (est.monthlyMax > 0) fiyat.push(`aylık ~${aralik(est.monthlyMin, est.monthlyMax)}₺`)
+      if (est.oneTimeMax + ekTekSeferlik > 0) fiyat.push(`tek seferlik ~${aralik(est.oneTimeMin + ekTekSeferlik, est.oneTimeMax + ekTekSeferlik)}₺`)
+      if (ekUrunSayi > 0) fiyat.push(`${ekUrunSayi} ek ürün`)
+      const etK = etAnahtar ? eticaretKampanyaFiyati(etAnahtar) : null
+      if (etAnahtar && etK) fiyat.push(`e-ticaret paketi yıl sonu kampanyasıyla ${etK.toLocaleString('tr-TR')}₺${pricing[etAnahtar].kucuk.unit === 'aylık' ? '/ay' : ''}`)
       if (services.includes('SEO')) fiyat.push(`${bolgeSayisi > 0 ? bolgeSayisi : `${dahilBolge}'e kadar`} bölge`)
       const uc = seoTakipAnahtari && pricing[seoTakipAnahtari][businessSize].unit === '3 ayda bir' ? pricing[seoTakipAnahtari][businessSize] : null
       if (uc) fiyat.push(`3 ayda bir ~${uc.min.toLocaleString('tr-TR')}₺`)
@@ -584,6 +607,71 @@ export default function TeklifAlCalculator() {
                 </div>
               )}
 
+              {/* E-ticaret seçildiyse: paket (START, BUILD, SCALE, GLOBAL) ve SCALE/GLOBAL'de model + ek ürün */}
+              {services.includes('E-Ticaret') && (() => {
+                const aktifGrup = ETICARET_GRUPLARI.find((g) => g.paketler.some((p) => p.id === aktifEt.id)) ?? ETICARET_GRUPLARI[0]
+                const varyant = Math.max(0, aktifGrup.paketler.findIndex((p) => p.id === aktifEt.id))
+                return (
+                  <div className="mt-4 p-3 sm:p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
+                    <p className="text-zinc-300 text-xs font-medium mb-3">E-ticaret paketinizi seçin:</p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {ETICARET_GRUPLARI.map((g) => {
+                        const secili = g.id === aktifGrup.id
+                        return (
+                          <button
+                            key={g.id}
+                            onClick={() => setEtPaket(g.paketler[Math.min(varyant, g.paketler.length - 1)].id)}
+                            className={`p-3 rounded-lg border text-left transition-all ${
+                              secili ? 'border-blue-500/60 bg-blue-500/10' : 'border-white/[0.06] bg-transparent hover:border-white/20'
+                            }`}
+                          >
+                            <p className={`text-xs font-semibold mb-0.5 ${secili ? 'text-white' : 'text-zinc-400'}`}>{g.ad}</p>
+                            <p className="text-zinc-500 text-[11px] leading-snug">{g.aciklama}</p>
+                          </button>
+                        )
+                      })}
+                    </div>
+                    {aktifGrup.paketler.length > 1 && (
+                      <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {aktifGrup.paketler.map((p) => {
+                          const secili = p.id === aktifEt.id
+                          return (
+                            <button
+                              key={p.id}
+                              onClick={() => setEtPaket(p.id)}
+                              className={`p-3 rounded-lg border text-left transition-all ${
+                                secili ? 'border-blue-500/60 bg-blue-500/10' : 'border-white/[0.06] bg-transparent hover:border-white/20'
+                              }`}
+                            >
+                              <p className={`text-xs font-semibold mb-0.5 ${secili ? 'text-white' : 'text-zinc-400'}`}>
+                                {p.ad}{p.one && <span className="ml-1.5 text-[10px] text-blue-300">{p.etiket}</span>}
+                              </p>
+                              <p className="text-zinc-500 text-[11px] leading-snug">{p.sure}</p>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
+                    <p className="text-zinc-400 text-[11px] mt-2.5 leading-relaxed">{aktifEt.ozet}</p>
+                    {eticaretEkUrunUcreti(eticaretAnahtar(aktifEt)) > 0 && (
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <span className="text-zinc-400 text-xs">Ana ürün dışında kaç ürün daha?</span>
+                        <select
+                          value={ekUrun}
+                          onChange={(e) => setEkUrun(Number(e.target.value))}
+                          className="bg-[#111827] border border-white/[0.1] rounded-lg px-2 py-1 text-xs text-white"
+                        >
+                          {[0, 1, 2, 3, 4, 5].map((n) => (
+                            <option key={n} value={n}>{n === 0 ? 'Yok, tek ürün' : `${n} ek ürün`}</option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                    <p className="text-zinc-500 text-[11px] mt-2">Reklam bütçesi pakete dahil değildir; doğrudan reklam platformuna, sizin kartınızdan ödenir.</p>
+                  </div>
+                )
+              })()}
+
               {/* Sosyal medya seçildiyse: paket (büyüklüğe göre önerilen işaretli gelir) */}
               {services.includes('Sosyal Medya') && (
                 <div className="mt-4 p-3 sm:p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
@@ -711,7 +799,7 @@ export default function TeklifAlCalculator() {
                   {/* Tahmini fiyat aralığı — src/lib/pricing.ts'teki güncel fiyatlarımızdan hesaplanır */}
                   {isDone && businessSize && (() => {
                     const est0 = estimateQuote(effectiveServices, businessSize, fiyatBoyutlari)
-                    const est = { ...est0, oneTimeMin: est0.oneTimeMin + ekBolgeTutar, oneTimeMax: est0.oneTimeMax + ekBolgeTutar }
+                    const est = { ...est0, oneTimeMin: est0.oneTimeMin + ekTekSeferlik, oneTimeMax: est0.oneTimeMax + ekTekSeferlik }
                     const hasAny = est.monthlyMin > 0 || est.oneTimeMin > 0
                     if (!hasAny) return null
                     const fmt = (n: number) => n.toLocaleString('tr-TR')
@@ -760,7 +848,7 @@ export default function TeklifAlCalculator() {
                                 {fmt(est.oneTimeMin)}{est.oneTimeMax !== est.oneTimeMin ? `–${fmt(est.oneTimeMax)}` : ''}₺
                                 <span className="text-sm font-normal text-zinc-500 ml-1">tek seferlik</span>
                               </p>
-                              {oneTimeItems.length > 0 && (
+                              {(oneTimeItems.length > 0 || ekTekSeferlik > 0) && (
                                 <ul className="mt-1.5 space-y-0.5">
                                   {oneTimeItems.map(({ s, range }) => (
                                     <li key={s} className="text-zinc-500 text-xs">
@@ -769,6 +857,9 @@ export default function TeklifAlCalculator() {
                                   ))}
                                   {ekBolge > 0 && (
                                     <li className="text-zinc-500 text-xs">Ek bölgeler ({ekBolge} × {fmt(EK_BOLGE_UCRETI)}₺): {fmt(ekBolgeTutar)}₺</li>
+                                  )}
+                                  {ekUrunSayi > 0 && (
+                                    <li className="text-zinc-500 text-xs">Ek ürün ({ekUrunSayi} × {fmt(ekUrunBirim)}₺, her biri 3 başlangıç kreatifi dahil): {fmt(ekUrunTutar)}₺</li>
                                   )}
                                 </ul>
                               )}
@@ -784,6 +875,13 @@ export default function TeklifAlCalculator() {
                         {services.includes('SEO') && seoTakip === 'yok' && (
                           <p className="text-zinc-400 text-xs mt-4 leading-relaxed">
                             <span className="text-white font-semibold">Kurulumdan sonra takip önerilir:</span> her ay {fmt(pricing['SEO'][businessSize].min)}{pricing['SEO'][businessSize].max !== pricing['SEO'][businessSize].min ? `–${fmt(pricing['SEO'][businessSize].max)}` : ''}₺ ya da 3 ayda bir {fmt(pricing['SEO 3 Ay'][businessSize].min)}₺. Google ve rakipler sürekli değişir; takip, kurulumla kazanılan görünürlüğü korur.
+                          </p>
+                        )}
+                        {etAnahtar && (
+                          <p className="text-zinc-400 text-xs mt-4 leading-relaxed">
+                            <span className="text-white font-semibold">E-ticaret paketi:</span> {aktifEt.sure}.
+                            {ETICARET_SATIS_PAYI[etAnahtar] && ` Aylık ücrete ek olarak gerçekleşen satış başına ${ETICARET_SATIS_PAYI[etAnahtar]} pay alınır.`}
+                            {' '}Reklam bütçesi pakete dahil değildir; doğrudan reklam platformuna, sizin kartınızdan ödenir.
                           </p>
                         )}
                         {est.unpriced.length > 0 && (
