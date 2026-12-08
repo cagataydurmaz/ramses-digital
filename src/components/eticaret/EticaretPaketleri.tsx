@@ -53,17 +53,17 @@ export default function EticaretPaketleri() {
       <div className="mb-8 flex flex-wrap justify-center gap-2" role="tablist">
         {GRUPLAR.map((g) => (
           <button key={g.id} type="button" role="tab" aria-selected={g.id === secili} onClick={() => setSecili(g.id)}
-            className={`rounded-full border px-5 py-2.5 text-sm font-bold transition-colors ${g.id === secili ? 'border-[#059669] bg-[#059669] text-[#ffffff]' : 'border-white/15 text-zinc-300 hover:border-[#059669]'}`}>
+            className={`rounded-full border px-4 sm:px-5 py-2 sm:py-2.5 text-sm font-bold transition-colors ${g.id === secili ? 'border-[#059669] bg-[#059669] text-[#ffffff]' : 'border-white/15 text-zinc-300 hover:border-[#059669]'}`}>
             {g.ad}<span className="hidden sm:inline font-medium opacity-80"> · {g.aciklama}</span>
           </button>
         ))}
       </div>
-      <div className={`grid gap-4 md:gap-5 ${grup.paketler.length > 1 ? 'md:grid-cols-3' : 'max-w-2xl mx-auto'}`}>
+      <div className={`grid gap-4 md:gap-5 ${grup.paketler.length > 1 ? 'md:grid-cols-2 lg:grid-cols-3' : 'max-w-2xl mx-auto'}`}>
         {grup.paketler.map((p) => (
-          <div key={p.ad} className={`kart-kompakt relative flex flex-col rounded-2xl border p-6 ${p.one ? 'border-[#059669] ring-2 ring-[#34d399]/40 bg-[#0D1225]' : 'border-white/[0.08] bg-[#0D1225]'}`}>
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h3 className="text-xl font-extrabold text-white">{p.ad}</h3>
-              <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${p.one ? 'bg-[#FDE047] text-[#0F1B2D]' : 'bg-emerald-500/10 text-emerald-400'}`}>{p.etiket}</span>
+          <div key={p.ad} className={`relative flex flex-col rounded-2xl border p-4 sm:p-6 ${p.one ? 'border-[#059669] ring-2 ring-[#34d399]/40 bg-[#0D1225]' : 'border-white/[0.08] bg-[#0D1225]'}`}>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+              <h3 className="text-lg sm:text-xl font-extrabold text-white">{p.ad}</h3>
+              <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold ${p.one ? 'bg-[#FDE047] text-[#0F1B2D]' : 'bg-emerald-500/10 text-emerald-400'}`}>{p.etiket}</span>
             </div>
             <p className="mb-3 text-sm leading-relaxed text-zinc-400">{p.ozet}</p>
             <p className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400"><Clock size={13} />{p.sure}</p>

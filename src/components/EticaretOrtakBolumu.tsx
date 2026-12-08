@@ -39,7 +39,7 @@ export default function EticaretOrtakBolumu() {
                 <p className="text-[#475569] text-sm leading-relaxed">{metin}</p>
               </div>
             ))}
-            <div className="kart-kompakt rounded-2xl p-5 bg-[#0F1B2D] border border-[#0F1B2D]">
+            <div className="rounded-2xl p-4 sm:p-5 bg-[#0F1B2D] border border-[#0F1B2D]">
               <h3 className="text-[#ffffff] font-semibold text-base mb-2">Kimler için?</h3>
               <ul className="space-y-1.5 text-sm text-[#ecfdf5]">
                 {['Instagram’dan satış yapan markalar', 'Trendyol’dan kendi sitesine geçmek isteyenler', 'Butik, takı, kozmetik, ev tekstili', 'Kendi ürününü üreten küçük üreticiler'].map((m) => (

@@ -32,7 +32,7 @@ export default function EticaretAnalizFormu() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl rounded-3xl border border-emerald-500/25 bg-[#0D1225] p-6 sm:p-10">
+    <div className="mx-auto max-w-2xl rounded-3xl border border-emerald-500/25 bg-[#0D1225] p-5 sm:p-8 md:p-10">
       <div className="grid gap-4 sm:grid-cols-2">
         <div><label className={etiket}>Ad Soyad *</label><input className={alan} value={f.ad} onChange={g('ad')} placeholder="Adınız Soyadınız" />{dokundu && !f.ad.trim() && <p className="mt-1 text-xs text-red-400">Gerekli</p>}</div>
         <div><label className={etiket}>Telefon / WhatsApp *</label><input type="tel" className={alan} value={f.tel} onChange={g('tel')} placeholder="+90 5xx xxx xx xx" />{dokundu && !f.tel.trim() && <p className="mt-1 text-xs text-red-400">Gerekli</p>}</div>

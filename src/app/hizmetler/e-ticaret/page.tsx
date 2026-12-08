@@ -63,12 +63,12 @@ export default function EticaretPage() {
               <ShoppingBag size={14} className="text-emerald-400" />
               <span className="text-emerald-400 text-xs font-medium tracking-wider uppercase">E-ticaret · Shopify · Reklam</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-[1.1]">
+            <h1 className="text-[2.1rem] sm:text-5xl md:text-6xl font-bold text-white mb-5 md:mb-6 leading-[1.1]">
               Ürününüzü
               <br />
               <span className="gradient-text">satan bir sisteme</span> dönüştürüyoruz
             </h1>
-            <p className="text-zinc-400 text-lg max-w-2xl mx-auto lg:mx-0 mb-10">
+            <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 md:mb-10">
               Strateji, Shopify mağaza, ürün videosu, Instagram ve Google reklamları, yurt dışına satış. E-ticaretin tüm işi tek ekipte; muhatabınız tek.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
@@ -76,7 +76,7 @@ export default function EticaretPage() {
               <a href="#paketler" className="inline-flex items-center gap-1.5 text-white font-semibold hover:text-emerald-400">Paketleri inceleyin <ArrowRight size={16} /></a>
             </div>
           </div>
-          <div className="order-first lg:order-none mx-auto w-full max-w-[300px] lg:max-w-none">
+          <div className="mx-auto w-full max-w-[280px] sm:max-w-[300px] lg:max-w-none">
             <EticaretTelefon />
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function EticaretPage() {
 
       <section id="ne-yapiyoruz" className="py-16 md:py-20 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 md:mb-12">
             <p className="text-emerald-400 text-sm font-medium tracking-wider uppercase mb-3">Ne yapıyoruz?</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Mağazadan reklama, e-ticaretin tüm işi</h2>
             <p className="text-zinc-400 max-w-2xl mx-auto">Ayrı ayrı firmayla uğraşmazsınız. Strateji, mağaza, video, reklam ve ölçüm aynı ekipte, aynı hedefe çalışır.</p>
@@ -111,7 +111,7 @@ export default function EticaretPage() {
             <p className="text-emerald-400 text-sm font-medium tracking-wider uppercase mb-3">Süreç</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white">Dağınıklıktan sisteme: 3 adım</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-4 md:gap-5">
+          <div className="grid sm:grid-cols-3 gap-4 md:gap-5">
             {adimlar.map((a) => (
               <div key={a.no} className="kart-kompakt belir bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6">
                 <div className="surec-no text-3xl font-bold gradient-text mb-2">{a.no}</div>
@@ -137,7 +137,7 @@ export default function EticaretPage() {
       <section className="pb-16 md:pb-20 px-6">
         <div className="max-w-5xl mx-auto eticaret-parla rounded-3xl bg-gradient-to-br from-[#065f46] via-[#059669] to-[#1d4ed8] ring-2 ring-[#34d399] p-6 md:p-10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDE047] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0F1B2D] mb-4"><Zap size={14} /> Sadece reklam</span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#ffffff] mb-3">Mağazanız hazır, sadece reklam desteği mi istiyorsunuz?</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#ffffff] mb-3">Mağazanız hazır, sadece reklam desteği mi istiyorsunuz?</h2>
           <p className="text-[#ecfdf5] text-base md:text-lg max-w-3xl mb-6">
             Aylık reklam yönetimiyle Instagram ve Facebook kampanyalarınızı kurar, test eder ve yönetiriz. Emin olmak istiyorsanız <b>7 günlük test</b> ile başlayın: ilk 7 gün sabit hizmet bedeli yok, yalnızca gelen nitelikli talep başına önceden konuştuğumuz bir performans bedeli var. Reklam bütçesi size aittir.
           </p>
@@ -148,12 +148,12 @@ export default function EticaretPage() {
       <section className="py-14 px-6 bg-[#080D18]">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Çalıştığımız platformlar</h2>
-          <div className="flex flex-wrap justify-center gap-2.5 mb-12">
-            {platformlar.map((p) => <span key={p} className="rounded-full border border-white/[0.1] bg-[#0D1225] px-5 py-2.5 text-sm font-semibold text-zinc-200">{p}</span>)}
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-10 md:mb-12">
+            {platformlar.map((p) => <span key={p} className="rounded-full border border-white/[0.1] bg-[#0D1225] px-4 sm:px-5 py-2 sm:py-2.5 text-sm font-semibold text-zinc-200">{p}</span>)}
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">E-ticaret ekibimizin çalıştığı markalar</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {markalar.map((m) => <span key={m} className="kart-kompakt rounded-2xl border border-white/[0.06] bg-[#0D1225] px-4 py-5 text-lg font-extrabold tracking-[0.18em] text-zinc-300">{m}</span>)}
+            {markalar.map((m) => <span key={m} className="flex min-w-0 items-center justify-center rounded-2xl border border-white/[0.06] bg-[#0D1225] px-2 py-4 sm:px-4 sm:py-5 text-[13px] sm:text-lg font-extrabold tracking-[0.08em] sm:tracking-[0.18em] text-zinc-300">{m}</span>)}
           </div>
         </div>
       </section>
@@ -171,13 +171,13 @@ export default function EticaretPage() {
 
       <section className="py-16 md:py-20 px-6 bg-[#080D18]">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 md:mb-12">
             <p className="text-emerald-400 text-sm font-medium tracking-wider uppercase mb-3">SSS</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Sık Sorulan Sorular</h2>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3 md:space-y-4">
             {faqs.map((item) => (
-              <details key={item.q} className="group bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6 hover:border-white/[0.12] transition-colors">
+              <details key={item.q} className="group bg-[#0D1225] border border-white/[0.06] rounded-2xl p-4 sm:p-6 hover:border-white/[0.12] transition-colors">
                 <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
                   <h3 className="text-white font-semibold text-base">{item.q}</h3>
                   <span className="text-emerald-400 text-2xl leading-none group-open:rotate-45 transition-transform shrink-0">+</span>
@@ -189,8 +189,8 @@ export default function EticaretPage() {
         </div>
       </section>
 
-      <section className="py-20 px-6">
-        <div className="max-w-3xl mx-auto text-center bg-gradient-to-b from-emerald-500/10 to-transparent border border-emerald-500/20 rounded-3xl p-10 md:p-14">
+      <section className="py-16 md:py-20 px-6">
+        <div className="max-w-3xl mx-auto text-center bg-gradient-to-b from-emerald-500/10 to-transparent border border-emerald-500/20 rounded-3xl p-6 sm:p-10 md:p-14">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ürününüzü birlikte büyütelim</h2>
           <p className="text-zinc-400 text-lg mb-8">Mağazanızı ve reklamlarınızı ücretsiz inceleyelim, size uygun paketi önerelim.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
