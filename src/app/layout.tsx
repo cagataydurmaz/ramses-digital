@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     locale: 'tr_TR',
     type: 'website',
     url: 'https://ramsesdigital.com',
-    siteName: 'Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı',
+    siteName: 'Ramses Dijital',
     images: [
       {
         url: 'https://ramsesdigital.com/og-image.png',
@@ -191,9 +191,9 @@ export default function RootLayout({
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
                 '@id': 'https://ramsesdigital.com/#website',
-                name: 'Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı',
-                alternateName: 'Ramses Digital',
-                url: 'https://ramsesdigital.com',
+                name: 'Ramses Dijital',
+                alternateName: 'Ramses Dijital Ajansı',
+                url: 'https://ramsesdigital.com/',
                 inLanguage: 'tr-TR',
                 publisher: { '@id': 'https://ramsesdigital.com/#organization' },
               },
