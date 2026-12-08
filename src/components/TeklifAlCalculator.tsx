@@ -632,19 +632,21 @@ export default function TeklifAlCalculator() {
                       })}
                     </div>
                     {aktifGrup.paketler.length > 1 && (
-                      <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      <div className="mt-2 grid grid-cols-3 gap-2">
                         {aktifGrup.paketler.map((p) => {
                           const secili = p.id === aktifEt.id
                           return (
                             <button
                               key={p.id}
                               onClick={() => setEtPaket(p.id)}
-                              className={`p-3 rounded-lg border text-left transition-all ${
+                              className={`p-2.5 sm:p-3 rounded-lg border text-left transition-all ${
                                 secili ? 'border-blue-500/60 bg-blue-500/10' : 'border-white/[0.06] bg-transparent hover:border-white/20'
                               }`}
                             >
+                              {/* Mobilde grup adı tekrar yazılmaz (yalnız Setup/Pro/Grow), 3 düğme tek satıra sığsın */}
                               <p className={`text-xs font-semibold mb-0.5 ${secili ? 'text-white' : 'text-zinc-400'}`}>
-                                {p.ad}{p.one && <span className="ml-1.5 text-[10px] text-blue-300">{p.etiket}</span>}
+                                <span className="hidden sm:inline">{aktifGrup.ad} </span>{p.ad.replace(`${aktifGrup.ad} `, '')}
+                                {p.one && <span className="hidden sm:inline ml-1.5 text-[10px] text-blue-300">{p.etiket}</span>}
                               </p>
                               <p className="text-zinc-500 text-[11px] leading-snug">{p.sure}</p>
                             </button>
