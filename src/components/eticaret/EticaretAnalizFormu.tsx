@@ -49,7 +49,7 @@ export default function EticaretAnalizFormu() {
         </div>
       </div>
       <details className="mt-4 group">
-        <summary className="cursor-pointer text-sm font-semibold text-emerald-400">Daha iyi analiz için birkaç bilgi daha (isteğe bağlı)</summary>
+        <summary className="cursor-pointer text-sm font-semibold text-[#047857]">Daha iyi analiz için birkaç bilgi daha (isteğe bağlı)</summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div><label className={etiket}>Aylık sipariş sayısı</label><input className={alan} value={f.siparis} onChange={g('siparis')} placeholder="Örn. 30" /></div>
           <div><label className={etiket}>Reklam veriyor musunuz?</label><select className={alan} value={f.reklam} onChange={g('reklam')}><option value="">Seçin</option><option>Evet, düzenli</option><option>Ara sıra</option><option>Hayır</option></select></div>
