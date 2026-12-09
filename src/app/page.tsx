@@ -2,6 +2,7 @@
 
 import HeroHizmetSeridi from '@/components/HeroHizmetSeridi'
 import EticaretKart from '@/components/EticaretKart'
+import YzTestKart from '@/components/YzTestKart'
 import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -545,6 +546,7 @@ export default function HomePage() {
 
       <WhatsAppTelefonBolumu />
       <ChatbotTelefonBolumu ters />
+      <YzTestKart />
 
       {/* ── SEO / AEO / GEO — EN BASİT ANLATIM ──────────────────────────────── */}
       <section className="py-12 sm:py-16 px-6">

@@ -1,62 +1,54 @@
-'use client'
-import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import KayanSerit from '@/components/KayanSerit'
 
-// Telefonda ana sayfa üst bölümünde, puan satırının altında kayan hizmet şeridi (30 Kasım 2026).
-// Masaüstünde kartlar arka plan videosunun içinde, başlığın iki yanında durur; telefonda içerik tüm genişliği
-// kapladığı için aynı kartlar burada koyu cam bir kutunun içinde yatay şerit olarak geçer (video kutu renginde).
-// Sayfa yüklendikten sonra atanır (ilk açılış hızını etkilemez); "hareketi azalt" ve veri tasarrufunda yalnızca poster.
+// Telefonda ana sayfa üst bölümünde, puan satırının altında kayan hizmet şeridi (9 Aralık 2026, kullanıcı isteği).
+// Marka şeridi gibi sağdan sola kayar (KayanSerit: sürüklenebilir), ama şerit derinliğe eğik durur:
+// kartlar sağda uzaktan küçük ve soluk doğar, sola geldikçe büyür. Çevresinde kutu yok; eski video şerit kaldırıldı.
+// Her kart kendi hizmet sayfasına gider. Rakamlı iddia/sıralama vaadi yazılmaz. Stiller globals.css: .hiper-*.
+type Kart = { href: string; ad: string; etiket: string; icerik: React.ReactNode }
+
+const satir = (metin: string) => <span className="block mt-1 text-[11px] font-bold text-[#ffffff]">{metin}</span>
+
+const KARTLAR: Kart[] = [
+  { href: '/hizmetler/seo', ad: 'SEO hizmeti', etiket: 'Görünürlük', icerik: (
+    <svg viewBox="0 0 100 34" className="w-full h-7 mt-1" aria-hidden="true">
+      <polyline points="2,30 22,24 40,26 58,15 76,12 98,3" fill="none" stroke="#60A5FA" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="98" cy="3" r="3" fill="#FDE047" />
+    </svg>
+  ) },
+  { href: '/hizmetler/e-ticaret', ad: 'E-ticaret hizmeti', etiket: 'E-ticaret', icerik: satir('🛒 Yeni sipariş geldi') },
+  { href: '/hizmetler/google-ads', ad: 'Google Ads hizmeti', etiket: 'Reklam', icerik: (
+    <>
+      <span className="block mt-1 rounded bg-[#ffffff1f] px-1.5 py-0.5 text-[10px] text-[#BFDBFE]">Sponsorlu</span>
+      {satir('📞 Arama geldi')}
+    </>
+  ) },
+  { href: '/araclar/google-yorum-linki', ad: 'Google yorum linki aracı', etiket: 'Google yorumu', icerik: satir('⭐ Yeni yorum geldi') },
+  { href: '/hizmetler/seo', ad: 'Yerel SEO ve Google Haritalar', etiket: 'Harita', icerik: satir('📍 Yol tarifi alındı') },
+  { href: '/hizmetler/n8n-otomasyon', ad: 'İş akışı otomasyonu', etiket: 'Otomasyon', icerik: satir('🔁 Randevu hatırlatması gitti') },
+  { href: '/hizmetler/web-tasarim', ad: 'Web tasarım hizmeti', etiket: 'WhatsApp', icerik: (
+    <span className="block mt-1 rounded-lg rounded-tl-none bg-[#25D366] px-2 py-1 text-[10px] font-semibold text-[#ffffff]">Randevu almak istiyorum</span>
+  ) },
+  { href: '/araclar/yapay-zeka-hazirlik-testi', ad: 'Yapay zekâ hazırlık testi', etiket: 'Yapay zekâ testi', icerik: satir('🧪 Hazırlık puanı: 18/30') },
+  { href: '/hizmetler/sosyal-medya', ad: 'Sosyal medya hizmeti', etiket: 'Instagram', icerik: satir('❤️ Reels paylaşıldı') },
+  { href: '/teklif-al', ad: 'AI teklif hesaplayıcı', etiket: 'Yapay zekâ', icerik: satir('✨ Teklif hazır') },
+]
+
 export default function HeroHizmetSeridi() {
-  const video = useRef<HTMLVideoElement>(null)
-  const [oynuyor, setOynuyor] = useState(false)
-
-  useEffect(() => {
-    const v = video.current
-    if (!v) return
-    if (window.matchMedia('(min-width: 768px)').matches) return
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData) return
-    let io: IntersectionObserver | undefined
-    const baslat = () => {
-      v.src = '/video/hero-serit-mobil.mp4'
-      v.muted = true
-      v.addEventListener('playing', () => setOynuyor(true), { once: true })
-      v.play()?.catch(() => {})
-      io = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) v.play()?.catch(() => {})
-        else v.pause()
-      })
-      io.observe(v)
-    }
-    let zamanlayici: number | undefined
-    const yuklenince = () => {
-      zamanlayici = window.setTimeout(baslat, 1200)
-    }
-    if (document.readyState === 'complete') yuklenince()
-    else window.addEventListener('load', yuklenince, { once: true })
-    return () => {
-      window.removeEventListener('load', yuklenince)
-      window.clearTimeout(zamanlayici)
-      io?.disconnect()
-    }
-  }, [])
-
   return (
-    <div
-      aria-hidden="true"
-      className="md:hidden relative mt-6 aspect-[3/1] overflow-hidden pointer-events-none rounded-2xl border border-blue-500/30 bg-[#0A1124] shadow-[0_0_24px_rgba(59,130,246,0.18)]"
-    >
-      <div
-        className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${oynuyor ? 'opacity-0' : 'opacity-100'}`}
-        style={{ backgroundImage: "url('/video/hero-serit-poster.jpg')" }}
-      />
-      <video
-        ref={video}
-        muted
-        loop
-        playsInline
-        preload="none"
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${oynuyor ? 'opacity-100' : 'opacity-0'}`}
-      />
+    <div className="hiper md:hidden relative mt-5 -mx-4 sm:-mx-6">
+      <div className="hiper-egik">
+        <KayanSerit sure={KARTLAR.length * 4} ariaLabel="Hizmetlerimiz" kopyala>
+          <div className="flex shrink-0 items-center gap-3 pr-3 py-3">
+            {KARTLAR.map((k) => (
+              <Link key={k.etiket} href={k.href} prefetch={false} aria-label={k.ad} className="hiper-kart" draggable={false}>
+                <span className="hiper-etiket">{k.etiket}</span>
+                {k.icerik}
+              </Link>
+            ))}
+          </div>
+        </KayanSerit>
+      </div>
     </div>
   )
 }

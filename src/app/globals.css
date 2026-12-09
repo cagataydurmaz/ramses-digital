@@ -728,3 +728,22 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
 .eticaret-parla > * { position: relative; z-index: 1; }
 @keyframes eticaret-parla { 0% { transform: translateX(-130%) skewX(-20deg); } 30%, 100% { transform: translateX(330%) skewX(-20deg); } }
 @media (prefers-reduced-motion: reduce) { .eticaret-parla::after { animation: none; opacity: 0; } }
+
+/* Yapay zekâ testi kartındaki örnek çubuklar: görünür olunca soldan dolar (yalnız transform). Destek yoksa dolu görünür. */
+.yz-cubuk { transform-origin: left center; }
+@supports (animation-timeline: view()) {
+  .yz-cubuk { animation: yz-cubuk 1s cubic-bezier(.2,.8,.2,1) both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+}
+@keyframes yz-cubuk { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .yz-cubuk { animation: none; } }
+
+/* Ana sayfa mobil hero: derinliğe eğik kayan hizmet şeridi (HeroHizmetSeridi). Kayma KayanSerit'te (transform). */
+.hiper { perspective: 640px; perspective-origin: 30% 50%; overflow: hidden; contain: inline-size;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 55%, transparent 100%); }
+.hiper-egik { width: 180%; transform: rotateY(32deg); transform-origin: 0 50%; }
+.hiper-kart { flex: 0 0 auto; width: 136px; padding: 9px 11px; border-radius: 12px;
+  background: linear-gradient(160deg, #1E3A8A, #0F1E3D); border: 1px solid rgba(147,197,253,.55);
+  box-shadow: 0 0 16px rgba(59,130,246,.4); color: #fff; text-align: left; }
+.hiper-kart:hover, .hiper-kart:focus-visible { border-color: #FDE047; }
+.hiper-etiket { display: block; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #93C5FD; }
