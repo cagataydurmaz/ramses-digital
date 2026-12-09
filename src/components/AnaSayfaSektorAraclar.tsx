@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Scale, Stethoscope, Brain, PawPrint, Calculator, ShoppingCart, Coffee, Briefcase, Hospital, Smile, Sparkles, Home, Car, MessageCircle, Star, Wallet, FileSearch } from 'lucide-react'
+import { ArrowRight, Scale, Stethoscope, Brain, PawPrint, Calculator, ShoppingCart, Coffee, Briefcase, Hospital, Smile, Sparkles, Home, Car, MessageCircle, Star, Wallet, FileSearch, BrainCircuit } from 'lucide-react'
 import { sektorler } from '@/lib/sektorler'
 import { araclar } from '@/lib/araclar'
 
@@ -41,7 +41,16 @@ const aracIkon: Record<string, typeof Briefcase> = {
   'google-yorum-linki': Star,
   'google-ads-butce-hesaplayici': Wallet,
   'meta-baslik-kontrol': FileSearch,
+  'yapay-zeka-hazirlik-testi': BrainCircuit,
 }
+// Ana sayfada: "yeni" araç üstte geniş kart, altında 3 araç yan yana (meta başlık kontrolü yalnız /araclar'da).
+const yeniArac = araclar.find((a) => a.yeni)
+const digerAraclar = araclar.filter((a) => !a.yeni && a.anaSayfa !== false).slice(0, 3)
+const yeniRozet = (
+  <span className="inline-flex items-center gap-1 rounded-full bg-[#FDE047] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0F1B2D]">
+    <Star size={11} className="fill-[#0F1B2D] text-[#0F1B2D]" /> Yeni
+  </span>
+)
 
 export default function AnaSayfaSektorAraclar() {
   return (
@@ -84,24 +93,45 @@ export default function AnaSayfaSektorAraclar() {
             <h2 id="araclar-baslik" className="text-3xl sm:text-4xl font-bold text-white mb-4">Hemen Kullanabileceğiniz Ücretsiz Araçlar</h2>
             <p className="text-zinc-400 text-lg max-w-2xl mx-auto">Üyelik yok, veri kaydı yok. Tarayıcınızda çalışır, saniyeler içinde sonuç verir.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            {araclar.map((a) => {
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
+            {yeniArac && (
+              <Link href={`/araclar/${yeniArac.slug}`} prefetch={false}
+                className="group md:col-span-3 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 bg-[#0D1225] border-2 border-blue-500/60 hover:border-blue-500 shadow-[0_18px_50px_-18px_rgba(37,99,235,0.45)] hover:-translate-y-1 rounded-2xl p-4 sm:p-7 transition-all duration-300">
+                <span className="hidden sm:flex w-14 h-14 shrink-0 rounded-2xl bg-blue-500/10 items-center justify-center">
+                  <BrainCircuit size={28} className="text-blue-400" />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1.5">{yeniRozet}<span className="text-zinc-500 text-xs">2 dakika · 10 soru</span></div>
+                  <h3 className="text-white font-bold text-lg sm:text-xl mb-1">{yeniArac.ad}</h3>
+                  <p className="text-zinc-400 text-sm leading-relaxed">{yeniArac.kisa}</p>
+                </div>
+                <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-blue-600 group-hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 transition-colors">
+                  Teste başla <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            )}
+            {digerAraclar.map((a) => {
               const Icon = aracIkon[a.slug] ?? FileSearch
               return (
-                <Link key={a.slug} href={`/araclar/${a.slug}`} prefetch={false} className="group h-full bg-[#0D1225] border border-white/[0.14] hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(59,130,246,0.35)] rounded-2xl p-4 sm:p-6 transition-all duration-300">
+                <Link key={a.slug} href={`/araclar/${a.slug}`} prefetch={false} className="group h-full flex flex-col bg-[#0D1225] border border-white/[0.14] hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(59,130,246,0.35)] rounded-2xl p-4 sm:p-6 transition-all duration-300">
                   {/* Mobilde ikon ve başlık yan yana, kart kısa; geniş ekranda dikey düzen */}
-                  <div className="flex items-center gap-3 sm:block">
-                    <span className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-blue-500/10 flex items-center justify-center sm:mb-5">
+                  <div className="flex items-center gap-3 md:block">
+                    <span className="w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-xl bg-blue-500/10 flex items-center justify-center md:mb-5">
                       <Icon size={20} className="text-blue-400" />
                     </span>
-                    <h3 className="text-white font-semibold text-base sm:mb-2 flex-1">{a.ad}</h3>
-                    <ArrowRight size={16} className="text-blue-400 shrink-0 sm:hidden" />
+                    <h3 className="text-white font-semibold text-base md:mb-2 flex-1">{a.ad}</h3>
+                    <ArrowRight size={16} className="text-blue-400 shrink-0 md:hidden" />
                   </div>
-                  <p className="text-zinc-400 text-sm leading-relaxed mt-2 sm:mt-0 sm:mb-4 line-clamp-2 sm:line-clamp-none">{a.kisa}</p>
-                  <span className="hidden sm:inline-flex text-blue-400 text-sm font-medium items-center gap-1.5 group-hover:gap-2.5 transition-all">Aracı kullan <ArrowRight size={13} /></span>
+                  <p className="text-zinc-400 text-sm leading-relaxed mt-2 md:mt-0 md:mb-4 line-clamp-2 md:line-clamp-none flex-1">{a.kisa}</p>
+                  <span className="hidden md:inline-flex text-blue-400 text-sm font-medium items-center gap-1.5 group-hover:gap-2.5 transition-all">Aracı kullan <ArrowRight size={13} /></span>
                 </Link>
               )
             })}
+          </div>
+          <div className="text-center mt-8">
+            <Link href="/araclar" prefetch={false} className="group inline-flex items-center gap-2 border border-blue-500/40 hover:border-blue-500 text-blue-400 hover:text-blue-300 text-sm font-medium rounded-full px-6 py-3 transition-all">
+              Tüm araçları görüntüle <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
