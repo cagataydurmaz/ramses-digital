@@ -114,6 +114,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/urunler/ramak' },
     { path: '/blog' },
     { path: '/videolar' },
+    { path: '/musteri-merkezi' },
     { path: '/iletisim' },
     { path: '/teklif-al' },
     { path: '/seo-analiz' },

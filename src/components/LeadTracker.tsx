@@ -11,6 +11,11 @@ export default function LeadTracker() {
       const a = (e.target as HTMLElement | null)?.closest?.('a')
       let href = a?.getAttribute('href')
       if (!a || !href) return
+      // Mevcut müşterinin destek mesajı (data-talep-degil) yeni talep değildir: Ads dönüşümü ve yedek bildirim yok, metne dokunulmaz.
+      if (a.dataset.talepDegil !== undefined) {
+        if (href.startsWith(`https://wa.me/${WHATSAPP_NO}`)) trackEvent('destek_whatsapp', { tur: a.dataset.talepDegil || 'destek' })
+        return
+      }
       // Sunucuda hazırlanan mesajlarda genel selam yerine ziyaretçinin bulunduğu sayfayı anan doğal selam kullanılır.
       if (href.startsWith(`https://wa.me/${WHATSAPP_NO}`)) {
         const eski = new URL(href).searchParams.get('text') || ''

@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react'
 import { trackEvent } from '@/lib/tracking'
 import { waLink, waMesaj } from '@/lib/whatsapp'
@@ -84,6 +85,15 @@ const SEVIYELER = [
   { alt: 18, ad: 'Hazır', metin: 'Verileriniz ve ekibiniz büyük ölçüde hazır. Tekrarlanan işleri otomasyona bağlayıp yapay zekâ asistanını gerçek bir işte deneyebilirsiniz.' },
   { alt: 25, ad: 'İleri', metin: 'Temel hazır. Sıradaki adım: belgelerinize soru sorulabilen kendi asistanınız ve ölçülebilir hedeflerle büyüyen otomasyonlar.' },
 ]
+
+// En zayıf alana göre sonraki adım: ilgili araç ya da hizmet sayfası.
+const SONRAKI: Record<Alan, { metin: string; href: string }> = {
+  veri: { metin: 'Verileri tek panoda toplama: Veri Analizi ve Raporlama', href: '/hizmetler/veri-analizi' },
+  surec: { metin: 'Elle yapılan işlerin size maliyetini hesaplayın: Zaman Kaybı Hesaplayıcı', href: '/araclar/zaman-kaybi-hesaplayici' },
+  iletisim: { metin: 'Sitede ve WhatsApp’ta sorulara otomatik cevap: İş Akışı Otomasyonu', href: '/hizmetler/n8n-otomasyon' },
+  ekip: { metin: 'Ekibiniz için yarım günlük Yapay Zekâ Atölyesi', href: '/hizmetler/dijital-donusum#atolye' },
+  yonetim: { metin: 'Şirketiniz için hazır taslak: Yapay Zekâ Kullanım Kuralları Şablonu', href: '/araclar/yapay-zeka-kullanim-kurallari' },
+}
 
 const ADIMLAR: Record<Alan, string[]> = {
   veri: [
@@ -236,6 +246,11 @@ export default function YzHazirlikTesti() {
         <ol className="space-y-2 list-decimal list-inside text-zinc-300 text-sm leading-relaxed">
           {ADIMLAR[zayif.id].map((m) => <li key={m}>{m}</li>)}
         </ol>
+        <Link href={SONRAKI[zayif.id].href} onClick={() => trackEvent('test_sonraki_adim', { alan: zayif.id })}
+          className="mt-4 flex items-center justify-between gap-3 rounded-lg bg-[#0D1225] border border-blue-500/30 hover:border-blue-500/60 px-4 py-3 text-sm text-white font-medium transition-colors">
+          <span><span className="block text-blue-400 text-xs font-semibold uppercase tracking-wider mb-0.5">Bu alan için</span>{SONRAKI[zayif.id].metin}</span>
+          <ArrowRight size={16} className="text-blue-400 shrink-0" />
+        </Link>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">

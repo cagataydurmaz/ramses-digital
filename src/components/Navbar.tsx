@@ -14,6 +14,7 @@ const navLinks = [
   { href: '/hakkimizda', label: 'Hakkımızda' },
   { href: '/portfolyo', label: 'Portföy' },
   { href: '/urunler', label: 'Ürünlerimiz' },
+  { href: '/araclar', label: 'Araçlar' },
   { href: '/blog', label: 'Blog' },
   { href: '/iletisim', label: 'İletişim' },
 ]
@@ -33,9 +34,11 @@ const mobilHizmetler = [
 const mobilSayfalar = [
   { href: '/portfolyo', label: 'Portföy' },
   { href: '/urunler', label: 'Ürünlerimiz' },
+  { href: '/araclar', label: 'Ücretsiz Araçlar' },
   { href: '/blog', label: 'Blog' },
   { href: '/hakkimizda', label: 'Hakkımızda' },
   { href: '/iletisim', label: 'İletişim' },
+  { href: '/musteri-merkezi', label: 'Müşteri Merkezi' },
   { href: '/sehirler', label: 'Şehirler' },
 ]
 
@@ -117,7 +120,7 @@ export default function Navbar() {
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4 xl:gap-10">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 flex items-center justify-between gap-4 xl:gap-6 min-[1680px]:gap-10">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı">
             <Image
@@ -130,18 +133,18 @@ export default function Navbar() {
             <div className="flex items-baseline gap-1.5 whitespace-nowrap">
               <span className="text-blue-500 font-bold text-xl tracking-tight">RAMSES</span>
               <span className="text-white font-light text-xl tracking-tight">Dijital</span>
-              <span className="hidden 2xl:inline text-zinc-500 font-light text-xs tracking-tight">Yazılım & Pazarlama</span>
+              <span className="hidden min-[1680px]:inline text-zinc-500 font-light text-xs tracking-tight">Yazılım & Pazarlama</span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden xl:flex items-center gap-6 2xl:gap-7">
+          <nav className="hidden xl:flex items-center gap-4 min-[1680px]:gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 prefetch={false}
-                className={`text-sm transition-colors duration-200 ${
+                className={`text-sm transition-colors duration-200 ${link.href === '/' ? 'hidden min-[1680px]:inline' : ''} ${
                   pathname === link.href
                     ? 'text-white'
                     : 'text-zinc-400 hover:text-white'
