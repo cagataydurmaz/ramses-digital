@@ -28,6 +28,7 @@ const mobilHizmetler = [
   { href: '/hizmetler/e-ticaret', label: 'E-ticaret (Mağaza + Reklam)' },
   { href: '/geo-ajansi', label: 'Yapay Zekâ Görünürlüğü' },
   { href: '/hizmetler/n8n-otomasyon', label: 'Otomasyon' },
+  { href: '/hizmetler/dijital-donusum', label: 'Dijital Dönüşüm & Yapay Zekâ' },
 ]
 const mobilSayfalar = [
   { href: '/portfolyo', label: 'Portföy' },

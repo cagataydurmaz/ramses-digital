@@ -11,6 +11,7 @@ const services = [
   { label: 'E-ticaret: Mağaza + Reklam', href: '/hizmetler/e-ticaret', hoverClass: 'hover:text-emerald-400' },
   { label: 'Sosyal Medya Yönetimi', href: '/hizmetler/sosyal-medya', hoverClass: 'hover:text-pink-400' },
   { label: 'E-Posta & Otomasyon', href: '/hizmetler/eposta-otomasyon', hoverClass: 'hover:text-orange-400' },
+  { label: 'Dijital Dönüşüm & Yapay Zekâ', href: '/hizmetler/dijital-donusum', hoverClass: 'hover:text-blue-400' },
   { label: 'n8n İş Akışı Otomasyonu', href: '/hizmetler/n8n-otomasyon', hoverClass: 'hover:text-fuchsia-400' },
   { label: 'Veri Analizi & Danışmanlık', href: '/hizmetler/veri-analizi', hoverClass: 'hover:text-cyan-400' },
 ]

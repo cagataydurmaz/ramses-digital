@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, MessageCircle, Star, Calculator, Type, BrainCircuit } from 'lucide-react'
+import { ArrowRight, MessageCircle, Star, Calculator, Type, BrainCircuit, Clock, ScrollText } from 'lucide-react'
 import { araclar } from '@/lib/araclar'
 import RelatedPages from '@/components/RelatedPages'
 import KisaOzet from '@/components/KisaOzet'
 
 const SITE = 'https://ramsesdigital.com'
 const title = 'Ücretsiz Dijital Pazarlama Araçları | Ramses Dijital'
-const description = 'Yapay zekâ hazırlık testi, WhatsApp link oluşturucu, Google yorum linki, Google Ads bütçe hesaplayıcı ve meta başlık kontrolü. Ücretsiz, kayıtsız, tarayıcıda çalışır.'
+const description = 'Yapay zekâ hazırlık testi, zaman kaybı hesaplayıcı, yapay zekâ kullanım kuralları şablonu, WhatsApp link oluşturucu, Google yorum linki, Google Ads bütçe hesaplayıcı ve meta başlık kontrolü. Ücretsiz, kayıtsız, tarayıcıda çalışır.'
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +22,10 @@ const ikon: Record<string, typeof MessageCircle> = {
   'google-ads-butce-hesaplayici': Calculator,
   'meta-baslik-kontrol': Type,
   'yapay-zeka-hazirlik-testi': BrainCircuit,
+  'zaman-kaybi-hesaplayici': Clock,
+  'yapay-zeka-kullanim-kurallari': ScrollText,
 }
+const oneCikan = araclar.find((a) => a.yeni)?.slug
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -48,13 +51,13 @@ export default function AraclarPage() {
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">Günlük dijital pazarlama işlerinizi hızlandıran pratik araçlar. Kayıt yok, ücret yok.</p>
         </div>
       </section>
-      <KisaOzet>Bu sayfadaki araçlar tamamen tarayıcınızda çalışır ve girdiğiniz bilgileri kaydetmez. Şirketinizin yapay zekâya hazırlığını 10 soruda ölçebilir, WhatsApp ve Google yorum bağlantısı oluşturabilir, Google Ads bütçenizi hesaplayabilir, SEO başlığınızı kontrol edebilirsiniz.</KisaOzet>
+      <KisaOzet>Bu sayfadaki araçlar tamamen tarayıcınızda çalışır ve girdiğiniz bilgileri kaydetmez. Şirketinizin yapay zekâya hazırlığını 10 soruda ölçebilir, elle yapılan işlerin zaman ve maliyetini hesaplayabilir, şirketiniz için yapay zekâ kullanım kuralları taslağı oluşturabilir, WhatsApp ve Google yorum bağlantısı oluşturabilir, Google Ads bütçenizi hesaplayabilir, SEO başlığınızı kontrol edebilirsiniz.</KisaOzet>
       <section className="pb-20 px-6">
         <div className="max-w-5xl mx-auto grid sm:grid-cols-2 gap-5">
           {araclar.map((a) => {
             const Icon = ikon[a.slug] ?? Calculator
             return (
-              <Link key={a.slug} href={`/araclar/${a.slug}`} className={`group bg-[#0D1225] rounded-xl p-4 sm:p-6 transition-colors ${a.yeni ? 'sm:col-span-2 border-2 border-blue-500/60 hover:border-blue-500 shadow-[0_18px_50px_-18px_rgba(37,99,235,0.45)]' : 'border border-white/[0.06] hover:border-blue-500/30'}`}>
+              <Link key={a.slug} href={`/araclar/${a.slug}`} className={`group bg-[#0D1225] rounded-xl p-4 sm:p-6 transition-colors ${a.slug === oneCikan ? 'sm:col-span-2 border-2 border-blue-500/60 hover:border-blue-500 shadow-[0_18px_50px_-18px_rgba(37,99,235,0.45)]' : 'border border-white/[0.06] hover:border-blue-500/30'}`}>
                 {/* Mobilde ikon ve başlık yan yana, kart kısa */}
                 <div className="flex items-center gap-3 sm:block">
                   <div className="w-10 h-10 shrink-0 rounded-lg bg-blue-500/10 flex items-center justify-center sm:mb-4">

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Scale, Stethoscope, Brain, PawPrint, Calculator, ShoppingCart, Coffee, Briefcase, Hospital, Smile, Sparkles, Home, Car, MessageCircle, Star, Wallet, FileSearch, BrainCircuit } from 'lucide-react'
+import { ArrowRight, Scale, Stethoscope, Brain, PawPrint, Calculator, ShoppingCart, Coffee, Briefcase, Hospital, Smile, Sparkles, Home, Car, MessageCircle, Star, Wallet, FileSearch, BrainCircuit, Clock, ScrollText } from 'lucide-react'
 import { sektorler } from '@/lib/sektorler'
 import { araclar } from '@/lib/araclar'
 
@@ -42,10 +42,13 @@ const aracIkon: Record<string, typeof Briefcase> = {
   'google-ads-butce-hesaplayici': Wallet,
   'meta-baslik-kontrol': FileSearch,
   'yapay-zeka-hazirlik-testi': BrainCircuit,
+  'zaman-kaybi-hesaplayici': Clock,
+  'yapay-zeka-kullanim-kurallari': ScrollText,
 }
-// Ana sayfada: "yeni" araç üstte geniş kart, altında 3 araç yan yana (meta başlık kontrolü yalnız /araclar'da).
+// Ana sayfada: ilk "yeni" araç üstte geniş kart, altında 4 araç (tablet 2x2, masaüstü yan yana).
+// Meta başlık kontrolü yalnız /araclar'da (anaSayfa: false).
 const yeniArac = araclar.find((a) => a.yeni)
-const digerAraclar = araclar.filter((a) => !a.yeni && a.anaSayfa !== false).slice(0, 3)
+const digerAraclar = araclar.filter((a) => a !== yeniArac && a.anaSayfa !== false).slice(0, 4)
 const yeniRozet = (
   <span className="inline-flex items-center gap-1 rounded-full bg-[#FDE047] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0F1B2D]">
     <Star size={11} className="fill-[#0F1B2D] text-[#0F1B2D]" /> Yeni
@@ -93,10 +96,10 @@ export default function AnaSayfaSektorAraclar() {
             <h2 id="araclar-baslik" className="text-3xl sm:text-4xl font-bold text-white mb-4">Hemen Kullanabileceğiniz Ücretsiz Araçlar</h2>
             <p className="text-zinc-400 text-lg max-w-2xl mx-auto">Üyelik yok, veri kaydı yok. Tarayıcınızda çalışır, saniyeler içinde sonuç verir.</p>
           </div>
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {yeniArac && (
               <Link href={`/araclar/${yeniArac.slug}`} prefetch={false}
-                className="group md:col-span-3 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 bg-[#0D1225] border-2 border-blue-500/60 hover:border-blue-500 shadow-[0_18px_50px_-18px_rgba(37,99,235,0.45)] hover:-translate-y-1 rounded-2xl p-4 sm:p-7 transition-all duration-300">
+                className="group md:col-span-2 lg:col-span-4 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 bg-[#0D1225] border-2 border-blue-500/60 hover:border-blue-500 shadow-[0_18px_50px_-18px_rgba(37,99,235,0.45)] hover:-translate-y-1 rounded-2xl p-4 sm:p-7 transition-all duration-300">
                 <span className="hidden sm:flex w-14 h-14 shrink-0 rounded-2xl bg-blue-500/10 items-center justify-center">
                   <BrainCircuit size={28} className="text-blue-400" />
                 </span>
@@ -113,13 +116,14 @@ export default function AnaSayfaSektorAraclar() {
             {digerAraclar.map((a) => {
               const Icon = aracIkon[a.slug] ?? FileSearch
               return (
-                <Link key={a.slug} href={`/araclar/${a.slug}`} prefetch={false} className="group h-full flex flex-col bg-[#0D1225] border border-white/[0.14] hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(59,130,246,0.35)] rounded-2xl p-4 sm:p-6 transition-all duration-300">
+                <Link key={a.slug} href={`/araclar/${a.slug}`} prefetch={false} className="group relative h-full flex flex-col bg-[#0D1225] border border-white/[0.14] hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(59,130,246,0.35)] rounded-2xl p-4 sm:p-6 transition-all duration-300">
+                  {a.yeni && <span className="absolute top-2 right-2 sm:top-4 sm:right-4">{yeniRozet}</span>}
                   {/* Mobilde ikon ve başlık yan yana, kart kısa; geniş ekranda dikey düzen */}
                   <div className="flex items-center gap-3 md:block">
                     <span className="w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-xl bg-blue-500/10 flex items-center justify-center md:mb-5">
                       <Icon size={20} className="text-blue-400" />
                     </span>
-                    <h3 className="text-white font-semibold text-base md:mb-2 flex-1">{a.ad}</h3>
+                    <h3 className={`text-white font-semibold text-base md:mb-2 flex-1 ${a.yeni ? 'pr-16 md:pr-0' : ''}`}>{a.ad}</h3>
                     <ArrowRight size={16} className="text-blue-400 shrink-0 md:hidden" />
                   </div>
                   <p className="text-zinc-400 text-sm leading-relaxed mt-2 md:mt-0 md:mb-4 line-clamp-2 md:line-clamp-none flex-1">{a.kisa}</p>

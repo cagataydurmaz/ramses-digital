@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/hizmetler/meta-reklam' },
     { path: '/hizmetler/e-ticaret' },
     { path: '/hizmetler/n8n-otomasyon' },
+    { path: '/hizmetler/dijital-donusum' },
     { path: '/hizmetler/web-tasarim' },
     { path: '/hizmetler/eposta-otomasyon' },
     { path: '/hizmetler/veri-analizi' },

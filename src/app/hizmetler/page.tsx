@@ -30,7 +30,7 @@ import {
   CheckCircle2,
   Workflow,
   ArrowRight,
-  Share2, Megaphone, ChevronDown } from 'lucide-react'
+  Share2, Megaphone, ChevronDown, BrainCircuit } from 'lucide-react'
 
 const services = [
   {
@@ -128,6 +128,22 @@ const services = [
     ],
     color: 'orange',
     href: '/hizmetler/eposta-otomasyon',
+  },
+  {
+    icon: BrainCircuit,
+    title: 'Dijital Dönüşüm & Yapay Zekâ Danışmanlığı',
+    tagline: 'Otomasyon · Yapay Zekâ Asistanı · Veri · Ekip Atölyesi',
+    desc: 'Elle tekrarlanan işleri otomasyona, sık soruları yapay zekâ asistanına, dağınık verileri tek panoya taşıyoruz. Ücretsiz hazırlık testi ve zaman kaybı hesabıyla başlıyor, en çok vakit alan tek işle ilerliyoruz.',
+    features: [
+      'Yapay Zekâ Hazırlık Testi (Ücretsiz)',
+      'Süreç Haritası ve Otomasyon Planı',
+      'Sitede ve WhatsApp’ta Yapay Zekâ Asistanı',
+      'Tek Panoda Raporlama',
+      'Yapay Zekâ Kullanım Kuralları',
+      'Yarım Günlük Ekip Atölyesi',
+    ],
+    color: 'blue',
+    href: '/hizmetler/dijital-donusum',
   },
   {
     icon: Workflow,
