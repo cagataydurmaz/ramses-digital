@@ -26,7 +26,7 @@ const values = [
   {
     icon: Code2,
     title: 'Mühendislik Temelli',
-    desc: 'Mühendis kökenli bir kurucu tarafından yönetilen ajans olarak her kararı veriyle, her stratejiyi teknik disiplinle alıyoruz. Tahmin yok, analiz var.',
+    desc: 'Mühendis kökenli bir ekip tarafından yönetilen ajans olarak her kararı veriyle, her stratejiyi teknik disiplinle alıyoruz. Tahmin yok, analiz var.',
   },
   {
     icon: Target,
@@ -123,21 +123,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Kurucu */}
-      <section aria-labelledby="kurucu" className="py-12 px-6">
+      {/* Çağatay Durmaz (sitede "kurucu" yazılmaz) */}
+      <section aria-labelledby="cagatay" className="py-12 px-6">
         <div className="max-w-4xl mx-auto bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center text-center sm:text-left gap-6 md:gap-8">
           <div className="relative shrink-0 w-36 h-36 md:w-40 md:h-40">
             <div className="absolute -inset-[4px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
             <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-            <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital kurucusu" width={320} height={320} className="relative w-full h-full rounded-full object-cover p-1" />
+            <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital yapay zekâ ve otomasyon lideri" width={320} height={320} className="relative w-full h-full rounded-full object-cover p-1" />
           </div>
           <div className="min-w-0">
-            <p className="text-blue-500 text-xs font-medium tracking-wider uppercase mb-2">Kurucu</p>
-            <h2 id="kurucu" className="text-2xl md:text-3xl font-bold text-white mb-1">Çağatay Durmaz</h2>
+            <p className="text-blue-500 text-xs font-medium tracking-wider uppercase mb-2">Ekibimizden</p>
+            <h2 id="cagatay" className="text-2xl md:text-3xl font-bold text-white mb-1">Çağatay Durmaz</h2>
             <p className="text-zinc-500 text-sm mb-3">Yapay Zekâ ve Otomasyon Lideri · Elektrik-Elektronik Mühendisi</p>
             <p className="text-zinc-400 text-sm md:text-base leading-relaxed mb-5">
-              Ramses Dijital’i 2019 yılında, işletmelerin Google’da, haritalarda ve yapay zekâ aramalarındaki
-              görünürlüğünü ölçülebilir bir hizmete dönüştürmek amacıyla kurdum. SEO, reklam, web tasarımı ve
+              Ramses Dijital’de 2019’dan bu yana işletmelerin Google’da, haritalarda ve yapay zekâ aramalarındaki
+              görünürlüğünü ölçülebilir bir hizmete dönüştürmek için çalışıyorum. SEO, reklam, web tasarımı ve
               yazılımda uzman ekibimizle her kararı veriye dayandırıyor, her projeyi planlı ve şeffaf yürütüyoruz.
             </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
@@ -354,8 +354,8 @@ export default function AboutPage() {
               description:
                 'Performans odaklı dijital pazarlama ajansı. Mühendislik temelli yaklaşımla SEO, Google Ads ve n8n otomasyon hizmetleri sunuyoruz.',
               url: 'https://ramsesdigital.com',
-              founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu, Yapay Zekâ ve Otomasyon Lideri', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
               employee: [
+                { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Yapay Zekâ ve Otomasyon Lideri', image: 'https://ramsesdigital.com/ekip/cagatay-durmaz-2026b-kare.webp', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
                 {
                   '@type': 'Person',
                   name: 'Batuhan Özbalaban',
@@ -386,7 +386,7 @@ export default function AboutPage() {
 const aboutFaqs = [
   {
     q: 'Ramses Dijital ne zaman kuruldu?',
-    a: 'Ramses Dijital, 2019 yılında mühendis kökenli kurucu Çağatay Durmaz tarafından kuruldu. Kuruluşumuzdan bu yana 50+ proje tamamladık ve dijital pazarlamayı mühendislik disiplinine dayandıran çözümler üretiyoruz.',
+    a: 'Ramses Dijital, 2019 yılında kuruldu; mühendis kökenli bir ekiple çalışıyoruz. Kuruluşumuzdan bu yana 50+ proje tamamladık ve dijital pazarlamayı mühendislik disiplinine dayandıran çözümler üretiyoruz.',
   },
   {
     q: 'Nerede konumlanıyorsunuz?',

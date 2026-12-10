@@ -280,7 +280,7 @@ export default function BlogPostPage({ params }: Props) {
 
         {/* Yazar kutusu (E-E-A-T: içeriğin arkasındaki gerçek kişi) */}
         <aside aria-label="Yazar hakkında" className="mb-8 sm:mb-12 flex flex-col sm:flex-row items-center sm:items-start gap-5 bg-[#0D1225] border border-white/[0.08] rounded-2xl p-6">
-          <Image src={KURUCU.foto} alt={`${KURUCU.ad}, Ramses Dijital kurucusu`} width={80} height={80} className="w-20 h-20 rounded-full object-cover ring-2 ring-blue-500/40 shrink-0" />
+          <Image src={KURUCU.foto} alt={`${KURUCU.ad}, Ramses Dijital ${KURUCU.unvan}`} width={80} height={80} className="w-20 h-20 rounded-full object-cover ring-2 ring-blue-500/40 shrink-0" />
           <div className="text-center sm:text-left">
             <p className="text-zinc-500 text-xs uppercase tracking-wider mb-1">Yazan</p>
             <p className="text-white font-semibold">{KURUCU.ad} <span className="block sm:inline text-zinc-500 text-sm font-normal"><span className="hidden sm:inline">· </span>{KURUCU.rol}</span></p>

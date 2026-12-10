@@ -149,7 +149,7 @@ export default function RootLayout({
                 telephone: '+905355601936',
                 address: { '@type': 'PostalAddress', streetAddress: 'Körfez Mah. Sanayi Cd., Berk Sk., Dolphin AVM Kat:2', postalCode: '41050', addressLocality: 'İzmit', addressRegion: 'Kocaeli', addressCountry: 'TR' },
                 hasMap: 'https://maps.app.goo.gl/xKzk4Q5VCeK4ePbz6',
-                founder: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Kurucu, Yapay Zekâ ve Otomasyon Lideri' },
+                employee: { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Yapay Zekâ ve Otomasyon Lideri' },
                 email: 'ramsesdijital@gmail.com',
                 openingHoursSpecification: [
                   {
