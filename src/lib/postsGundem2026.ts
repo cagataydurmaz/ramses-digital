@@ -690,4 +690,113 @@ export const gundem2026Postlari: Post[] = [
       <p>Kasım yeniliklerinin ortak noktası şeffaflık: Bütçenin nereye gittiğini ve talebin nereden geldiğini daha net görmek artık mümkün. Bu verileri okuyup karara dönüştürmek ise düzenli takip ister. Reklam hesabınız için ihtiyacınıza göre bir plan görmek isterseniz <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/google-ads">Google Ads hizmetimizi</a> inceleyebilirsiniz. Hesabınıza birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20Ads%20hesab%C4%B1m%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
     `,
   },
+
+  // ─── 8. GOOGLE ARALIK 2026 SPAM GÜNCELLEMESİ (10 Aralık 2026) ───────────
+  {
+    slug: 'google-aralik-2026-spam-guncellemesi',
+    coverImage: '/gorseller/blog/google-aralik-2026-spam-guncellemesi.webp',
+    title: 'Google Aralık 2026 Spam Güncellemesi: Siteniz Etkilendi mi? 16 Politika ve Kontrol Listesi',
+    excerpt:
+      'Google, Aralık 2026 spam güncellemesini 8 Aralık’ta önceden haber vermeden başlattı ve bir günde tamamladı. Spam güncellemesi çekirdek güncellemeden nasıl ayrılır, Google’ın 16 spam politikası işletme sitelerinde neye karşılık gelir, trafiğiniz düştüyse hangi sırayla kontrol etmelisiniz?',
+    category: 'SEO',
+    categoryColor: 'blue',
+    emoji: '🛡️',
+    coverGradient: 'from-blue-500/10 to-blue-900/5',
+    readTime: 7,
+    date: '2026-12-10',
+    author: YAZAR,
+    authorRole: ROL,
+    tags: ['Google Spam Güncellemesi', 'Spam Update', 'SEO', 'Google Spam Politikaları', 'Search Console'],
+    content: `
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-number">8 Aralık</span><span class="stat-label">Spam güncellemesi duyurusuz başladı</span></div>
+        <div class="stat-card"><span class="stat-number">9 Aralık</span><span class="stat-label">Dağıtım yaklaşık bir günde tamamlandı</span></div>
+        <div class="stat-card"><span class="stat-number emerald">Bekleniyor</span><span class="stat-label">Aralık 2026 çekirdek güncellemesi henüz başlamadı</span></div>
+      </div>
+
+      <h2>Kısaca: Bu Hafta Google’da Ne Oldu?</h2>
+      <p>Google Arama Durumu Panosu’na göre <strong>Aralık 2026 spam güncellemesi</strong> 8 Aralık’ta (ABD saatiyle) yayına girdi ve 9 Aralık’ta tamamlandı. Güncelleme <strong>tüm ülkelerde ve tüm dillerde</strong> geçerli; yani Türkçe siteler de kapsamda. Google bunu “olağan bir spam güncellemesi” olarak tanımladı, önceden duyurmadı ve hangi politikalara ağırlık verdiğini açıklamadı.</p>
+      <p>Aynı dönemde bir de 24 Kasım’da duyurulan <strong>Aralık 2026 çekirdek güncellemesi</strong> bekleniyor. İki güncellemenin etkisi üst üste binebileceği için bu hafta Search Console verinizi kaydetmeniz her zamankinden önemli.</p>
+
+      <h2>Spam Güncellemesi ile Çekirdek Güncelleme Arasındaki Fark</h2>
+      <p>İkisi de sıralamayı etkiler ama mantıkları farklıdır. Çekirdek güncellemenin ne olduğunu <a href="/blog/google-kasim-2026-cekirdek-guncellemesi">Kasım 2026 çekirdek güncellemesi yazımızda</a> anlattık; aşağıdaki tablo ikisini yan yana koyuyor:</p>
+      <table>
+        <thead><tr><th>Konu</th><th>Spam güncellemesi</th><th>Çekirdek güncelleme</th></tr></thead>
+        <tbody>
+          <tr><td>Amaç</td><td>Google’ın spam politikalarını ihlal eden sayfaları daha iyi yakalamak</td><td>Hangi sayfanın aramaya daha iyi cevap verdiğini yeniden değerlendirmek</td></tr>
+          <tr><td>Etkilenen siteler</td><td>Kural dışı yöntem kullananlar</td><td>Her site; ihlal olmadan da sıra değişebilir</td></tr>
+          <tr><td>Duyuru</td><td>Çoğu zaman önceden duyurulmaz</td><td>Genellikle önceden ya da başladığı gün duyurulur</td></tr>
+          <tr><td>Süre</td><td>Bu sefer yaklaşık bir gün</td><td>Genellikle birkaç gün ile iki hafta</td></tr>
+          <tr><td>Düzeltme yolu</td><td>İhlali kaldırmak, politikalara uyum</td><td>İçeriğin genel faydasını artırmak</td></tr>
+          <tr><td>Toparlanma</td><td>Google’ın sistemlerinin uyumu fark etmesi aylar sürebilir</td><td>Birkaç gün ile birkaç ay arası, bazen bir sonraki güncelleme</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Manuel işlem ayrı bir konu:</strong> Spam güncellemesi otomatik sistemlerle çalışır ve size bildirim gelmez. Bir Google çalışanının sitenize yaptırım uygulaması ise “manuel işlem”dir; Search Console’da <em>Güvenlik ve Manuel İşlemler</em> bölümünde görünür ve düzeltmeden sonra yeniden inceleme istenebilir.</p>
+
+      <h2>Google’ın 16 Spam Politikası: İşletme Sitesinde Neye Karşılık Gelir?</h2>
+      <p>Google Search Central’daki spam politikaları sayfasında 16 başlık var. Teknik isimleri ürkütücü görünse de çoğunun işletme sitesindeki karşılığı basit. En sık karşılaştıklarımızı öne aldık:</p>
+      <table>
+        <thead><tr><th>Politika</th><th>Sade anlamı</th><th>İşletme sitesinde sık görülen örnek</th></tr></thead>
+        <tbody>
+          <tr><td>Ölçeklendirilmiş içerik kötüye kullanımı</td><td>Kullanıcıya değer katmayan çok sayıda sayfa üretmek</td><td>Yapay zekâyla kontrolsüz üretilmiş yüzlerce blog ya da hizmet sayfası</td></tr>
+          <tr><td>Köprü sayfa (doorway) kötüye kullanımı</td><td>Aynı yere yönlendiren, sadece arama yakalamak için açılmış sayfalar</td><td>Yalnızca il ya da ilçe adı değişen şehir sayfaları</td></tr>
+          <tr><td>Bağlantı spam’i</td><td>Sıralama için bağlantı satın almak, satmak veya takas etmek</td><td>Paket halinde satılan “1000 backlink” hizmetleri</td></tr>
+          <tr><td>Anahtar kelime doldurma</td><td>Aynı kelimeyi doğal olmayan sıklıkta tekrarlamak</td><td>Sayfa altına dizilmiş şehir ve hizmet listeleri</td></tr>
+          <tr><td>Gizli metin ve bağlantı</td><td>Kullanıcının görmediği, sadece Google için yazılan metin</td><td>Zemin rengiyle aynı renkte yazılmış kelimeler</td></tr>
+          <tr><td>Hacklenmiş içerik</td><td>Site sahibinin bilgisi dışında eklenen sayfa veya kod</td><td>Güncellenmeyen eklentiler yüzünden eklenen bahis/ilaç sayfaları</td></tr>
+          <tr><td>Kullanıcı kaynaklı spam</td><td>Yorum, forum gibi alanlara bırakılan spam</td><td>Denetlenmeyen blog yorumlarındaki bağlantılar</td></tr>
+          <tr><td>Süresi dolmuş alan adı kötüye kullanımı</td><td>Eski bir alan adının itibarını alakasız içerikle kullanmak</td><td>Başka sektörden satın alınmış eski bir alan adına yeni site kurmak</td></tr>
+          <tr><td>Site itibarı kötüye kullanımı</td><td>Güçlü bir sitenin içinde, sitenin asıl konusuyla ilgisiz üçüncü taraf sayfalar barındırmak</td><td>Haber sitelerinde ücret karşılığı yayımlanan alakasız “kupon” sayfaları</td></tr>
+        </tbody>
+      </table>
+      <p>Listenin geri kalanı (gizleme/cloaking, sinsi yönlendirmeler, kazıma/scraping, zayıf satış ortaklığı, makine kaynaklı trafik, kötü amaçlı uygulamalar, yanıltıcı işlev) çoğunlukla bilinçli olarak yapılan yöntemlerdir. Bunlardan biri sitenizde varsa genellikle eski bir yazılım ya da bir hizmet sağlayıcının yaptığı uygulamadan kaynaklanır.</p>
+
+      <h2>Trafiğiniz Düştüyse: 6 Adımlı Kontrol Sırası</h2>
+      <ol>
+        <li><strong>Manuel işlem var mı?</strong> Search Console → Güvenlik ve Manuel İşlemler. Bildirim varsa öncelik budur; ne düzeltilmesi gerektiği orada yazar.</li>
+        <li><strong>Tarihler örtüşüyor mu?</strong> <a href="/blog/google-search-console-rehberi">Search Console</a> Performans raporunda 1–7 Aralık ile 10–16 Aralık’ı karşılaştırın. Düşüş 8–9 Aralık’ta başladıysa spam güncellemesiyle ilişkili olabilir.</li>
+        <li><strong>Site hacklenmiş mi?</strong> Google’da <em>site:alanadiniz.com</em> yazıp tanımadığınız sayfa, yabancı dilde başlık veya bahis/ilaç içerikleri arayın.</li>
+        <li><strong>Şablon sayfalarınızı sayın:</strong> Sadece şehir adı değişen sayfalar, aynı metni tekrar eden hizmet sayfaları var mı? Konuyu <a href="/blog/ilce-bazli-seo-sablon-sayfa-mi-gercek-icerik-mi">ilçe bazlı SEO yazımızda</a> ayrıntılı ele aldık.</li>
+        <li><strong>Bağlantı geçmişinizi gözden geçirin:</strong> Daha önce paket bağlantı satın alındıysa bunu not edin. Google, bu tür bağlantıların sağladığı faydanın düzeltmeden sonra geri gelmeyebileceğini söylüyor. Doğal bağlantı yöntemleri için <a href="/blog/kaliteli-backlink-alma-yontemleri">backlink yazımıza</a> bakabilirsiniz.</li>
+        <li><strong>Başka bir nedeni eleyin:</strong> Yılsonu mevsimselliği, site taşıma, yavaşlama veya dizinden çıkan sayfalar da aynı haftaya denk gelebilir.</li>
+      </ol>
+
+      <h2>Hangi Durumda Ne Yapmalı?</h2>
+      <table>
+        <thead><tr><th>Bulduğunuz durum</th><th>Önerilen adım</th><th>Beklenecek süre</th></tr></thead>
+        <tbody>
+          <tr><td>Manuel işlem bildirimi</td><td>Belirtilen sorunu düzeltip Search Console’dan yeniden inceleme isteyin</td><td>İnceleme sonucuna bağlı</td></tr>
+          <tr><td>Hacklenmiş sayfalar</td><td>Zararlı içeriği temizleyin, yazılım ve şifreleri güncelleyin, URL’leri kaldırın</td><td>Temizlikten sonra kademeli</td></tr>
+          <tr><td>Şablon veya toplu üretilmiş sayfalar</td><td>Birleştirin, gerçekten farklı bilgi verecek şekilde yeniden yazın ya da kaldırın</td><td>Aylar sürebilir</td></tr>
+          <tr><td>Satın alınmış bağlantılar</td><td>Yenilerini almayı bırakın, kalıcı ve doğal bağlantıya yönelin</td><td>Kaybedilen fayda geri gelmeyebilir</td></tr>
+          <tr><td>İhlal yok, düşüş var</td><td>Çekirdek güncellemeyi ve teknik sorunları değerlendirin, aceleci değişiklik yapmayın</td><td>En az bir hafta izleyin</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Aralık Çekirdek Güncellemesinden Önce 3 Hazırlık</h2>
+      <ul>
+        <li><strong>Bugünkü veriyi dışa aktarın:</strong> Search Console’dan son üç ayın sayfa ve sorgu verisini indirin. Çekirdek güncelleme başladığında karşılaştırma noktanız olur.</li>
+        <li><strong>Değişiklik günlüğü tutun:</strong> Sitede yaptığınız her değişikliği tarihiyle not edin. Etkiyi doğru nedene bağlamanın en kolay yolu budur.</li>
+        <li><strong>Uzun soruları cevaplayın:</strong> Google, Aralık çekirdek güncellemesinin uzun ve karmaşık soruları daha iyi anlamaya odaklandığını açıkladı. Müşterilerinizin gerçekten sorduğu soruları sayfalarınızda açıkça yanıtlayın.</li>
+      </ul>
+
+      <h2>Sık Sorulan Sorular</h2>
+      <h3>Spam güncellemesinden etkilendiğimi Google bana bildirir mi?</h3>
+      <p>Hayır. Spam güncellemeleri otomatik sistemlerle çalışır ve bildirim gönderilmez. Bildirim yalnızca manuel işlemlerde gelir; Search Console’daki Manuel İşlemler bölümünde görünür.</p>
+      <h3>Yapay zekâyla yazılmış içerik spam sayılır mı?</h3>
+      <p>Tek başına hayır. Google üretim yöntemine değil, içeriğin kullanıcıya fayda sağlayıp sağlamadığına bakar. Sorun, kontrol edilmeden çok sayıda ve birbirinin benzeri sayfa üretmektir; Google bunu ölçeklendirilmiş içerik kötüye kullanımı olarak tanımlar.</p>
+      <h3>Şehir sayfalarım spam mı sayılır?</h3>
+      <p>Her şehir sayfası spam değildir. O bölgeye özgü bilgi, hizmet ayrıntısı ve gerçek fark içeren sayfalar sorun değildir; yalnızca şehir adı değişen kopya sayfalar risklidir.</p>
+      <h3>Toparlanmak ne kadar sürer?</h3>
+      <p>Google, ihlal giderildikten sonra otomatik sistemlerin sitenin uyumlu olduğunu öğrenmesinin aylar sürebileceğini belirtiyor. Kesin süre yoktur; kalıcı düzeltme önemlidir.</p>
+      <h3>Rakibim bana spam bağlantı gönderirse zarar görür müyüm?</h3>
+      <p>Google, sistemlerinin değersiz bağlantıları büyük ölçüde görmezden gelecek şekilde çalıştığını söylüyor. Kendiniz bağlantı satın almadıysanız çoğu durumda bir şey yapmanız gerekmez.</p>
+
+      <h3>Kaynaklar</h3>
+      <p><strong>Kaynak:</strong> <a href="https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z" target="_blank" rel="noopener noreferrer">Google Arama Durumu Panosu: Aralık 2026 spam güncellemesi</a> · <a href="https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X" target="_blank" rel="noopener noreferrer">Google Arama Durumu Panosu: Aralık 2026 çekirdek güncellemesi duyurusu</a> · <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">Google Search Central: Spam politikaları</a> · <a href="https://developers.google.com/search/docs/appearance/spam-updates" target="_blank" rel="noopener noreferrer">Google Search Central: Spam güncellemeleri</a> · <a href="https://support.google.com/webmasters/answer/9044175" target="_blank" rel="noopener noreferrer">Search Console Yardım: Manuel işlemler raporu</a></p>
+
+      <h3>Sonuç</h3>
+      <p>Spam güncellemeleri kural dışı kısa yolları hedef alır; kurallara uygun çalışan bir işletme sitesi için endişe değil, kontrol fırsatıdır. Önce manuel işlem ve hack kontrolü, sonra şablon sayfalar ve bağlantı geçmişi. Sitenizin bugünkü durumunu görmek için <a href="/seo-analiz">ücretsiz SEO analizi</a> ile başlayabilir, ihtiyacınıza göre bir plan için <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/seo">SEO hizmetimizi</a> inceleyebilirsiniz. Search Console verinize birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20spam%20g%C3%BCncellemesi%20sonras%C4%B1%20sitem%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
+    `,
+  },
 ]

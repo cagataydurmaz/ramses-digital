@@ -187,4 +187,8 @@ export const blogZenginlestirme: Record<string, Zengin> = {
     kisa: 'Google Ads’te Kasım 2026’nın en önemli yenilikleri geçersiz trafik kartı, AI Max tıklamalarını ayıran {search_term_matchtype} parametresi, A/B test önerileri ve video reklamlar için markalı arama ölçümüdür. AI Modu’ndaki reklamlar ise Türkiye’de henüz açılmadı; Aralık’ta önce geçersiz trafik kartına ve arama terimleri raporuna bakın.',
     bilesen: 'ads-butce', video: 'google-ads',
   },
+  'google-aralik-2026-spam-guncellemesi': {
+    kisa: 'Google’ın Aralık 2026 spam güncellemesi 8 Aralık’ta başladı ve 9 Aralık’ta tamamlandı; tüm dillerde geçerli ve spam politikalarını ihlal eden sayfaları hedefler. Trafiğiniz bu tarihlerde düştüyse önce Search Console’da manuel işlem ve hack kontrolü yapın, ardından şablon sayfalarınızı ve bağlantı geçmişinizi gözden geçirin.',
+    bilesen: 'rapor', video: 'seo-nedir',
+  },
 }

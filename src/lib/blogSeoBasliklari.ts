@@ -1,6 +1,7 @@
 // Google'da görünen kısa başlıklar (≤60 karakter). Sayfadaki H1 başlık ve adres
 // değişmez; sadece <title> kısalır ki arama sonuçlarında kesilmesin.
 export const blogSeoBasliklari: Record<string, string> = {
+  'google-aralik-2026-spam-guncellemesi': 'Google Aralık 2026 Spam Güncellemesi: Ne Yapmalı?',
   'google-ads-kasim-2026-yenilikleri': 'Google Ads Kasım 2026 Yenilikleri: 5 Değişiklik',
   'google-kasim-2026-cekirdek-guncellemesi': 'Google Kasım 2026 Core Update: SEO İçin Ne Yapmalı?',
   'email-pazarlama-acilma-orani': 'E-Posta Açılma Oranı Nasıl Artırılır? 6 Yöntem',
