@@ -123,33 +123,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Çağatay Durmaz (sitede "kurucu" yazılmaz) */}
-      <section aria-labelledby="cagatay" className="py-12 px-6">
-        <div className="max-w-4xl mx-auto bg-[#0D1225] border border-white/[0.06] rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center text-center sm:text-left gap-6 md:gap-8">
-          <div className="relative shrink-0 w-36 h-36 md:w-40 md:h-40">
-            <div className="absolute -inset-[4px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
-            <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-            <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital yapay zekâ ve otomasyon lideri" width={320} height={320} className="relative w-full h-full rounded-full object-cover p-1" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-blue-500 text-xs font-medium tracking-wider uppercase mb-2">Ekibimizden</p>
-            <h2 id="cagatay" className="text-2xl md:text-3xl font-bold text-white mb-1">Çağatay Durmaz</h2>
-            <p className="text-zinc-500 text-sm mb-3">Yapay Zekâ ve Otomasyon Lideri · Elektrik-Elektronik Mühendisi</p>
-            <p className="text-zinc-400 text-sm md:text-base leading-relaxed mb-5">
-              Ramses Dijital’de 2019’dan bu yana işletmelerin Google’da, haritalarda ve yapay zekâ aramalarındaki
-              görünürlüğünü ölçülebilir bir hizmete dönüştürmek için çalışıyorum. SEO, reklam, web tasarımı ve
-              yazılımda uzman ekibimizle her kararı veriye dayandırıyor, her projeyi planlı ve şeffaf yürütüyoruz.
-            </p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-              <CalendlyButton label="Tanışalım" variant="primary" />
-              <a href="https://www.linkedin.com/in/cagataydurmaz/" target="_blank" rel="noopener noreferrer" aria-label="Çağatay Durmaz LinkedIn profili" className="inline-flex items-center gap-2 rounded-full border border-[#0A66C2]/40 px-5 py-3 text-sm font-semibold text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-colors">
-                <Linkedin size={18} /> LinkedIn
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Ekip */}
       <section aria-labelledby="ekip" className="py-16 px-6">
         <div className="max-w-5xl mx-auto">
@@ -158,6 +131,25 @@ export default function AboutPage() {
             <h2 id="ekip" className="text-3xl md:text-4xl font-bold text-white">Sizinle Çalışan Ekip</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
+            {/* Çağatay Durmaz: ekibin içinde, sitede "kurucu" yazılmaz (10 Aralık 2026) */}
+            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+              <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
+                <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
+                <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
+                <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital yapay zekâ ve otomasyon lideri" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-white text-lg font-semibold">Çağatay Durmaz</h3>
+                <p className="text-blue-400 text-sm font-medium mb-2">Yapay Zekâ ve Otomasyon Lideri</p>
+                <p className="text-zinc-400 text-sm leading-relaxed">
+                  SEO, reklam ve yapay zekâ otomasyon projelerinin stratejisini yürütür. Elektrik-Elektronik
+                  Mühendisi; 2019’dan beri işletmelerin Google’da ve yapay zekâ aramalarında görünürlüğü üzerine çalışır.
+                </p>
+                <a href="https://www.linkedin.com/in/cagataydurmaz/" target="_blank" rel="noopener noreferrer" aria-label="Çağatay Durmaz LinkedIn profili" className="inline-flex items-center gap-1.5 text-[#0A66C2] hover:underline text-sm font-medium mt-2">
+                  <Linkedin size={15} /> LinkedIn
+                </a>
+              </div>
+            </div>
             <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
               <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
                 <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
@@ -203,7 +195,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+            <div className="bg-[#0D1225] border border-white/[0.06] md:col-span-2 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
               <div className="shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full bg-blue-500/10 ring-1 ring-blue-500/30 flex items-center justify-center">
                 <Sparkles size={34} className="text-blue-400" aria-hidden="true" />
               </div>
