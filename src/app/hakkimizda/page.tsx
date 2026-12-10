@@ -52,7 +52,7 @@ const values = [
 
 
 const milestones = [
-  { year: '2019', title: 'Kuruluş', desc: 'Çağatay Durmaz, dijital pazarlamayı mühendislik disipliniyle yürüten Ramses Dijital’i kurdu.' },
+  { year: '2019', title: 'Kuruluş', desc: 'Ramses Dijital, dijital pazarlamayı mühendislik disipliniyle yürütmek için kuruldu.' },
   { year: 'Bugün', title: '50+ Proje', desc: '50+ tamamlanan proje, 50+ müşteri ve %96 müşteri memnuniyeti.' },
   { year: '2026', title: 'Yapay Zekâ ve Otomasyon', desc: 'SEO, Google Ads ve web tasarımın yanına yapay zekâ asistanı ve iş akışı otomasyonu eklendi; merkez İzmit.' },
 ]
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 Markalar İçin Değer Yaratıyoruz
               </h2>
               <p className="text-zinc-400 leading-relaxed">
-                Ramses Dijital, elektrik-elektronik mühendisi Çağatay Durmaz tarafından kuruldu. Dijital
+                Ramses Dijital, mühendis kökenli bir ekiple çalışan bir dijital ajans. Dijital
                 pazarlamanın sezgiye değil, mühendislik disiplinine dayanması gerektiğine inanıyoruz.
               </p>
               <p className="text-zinc-400 leading-relaxed">
