@@ -4,8 +4,8 @@ import { ArrowRight } from 'lucide-react'
 
 export const KURUCU = {
   ad: 'Çağatay Durmaz',
-  rol: 'Yapay Zekâ ve Otomasyon Lideri',
-  unvan: 'Yapay Zekâ ve Otomasyon Lideri',
+  rol: 'İş Geliştirme ve Yapay Zekâ Lideri',
+  unvan: 'İş Geliştirme ve Yapay Zekâ Lideri',
   foto: '/ekip/cagatay-durmaz-2026b-kare.webp',
   kisaBio:
     'Elektrik-elektronik mühendisi. 2019’dan beri işletmelerin Google’da, haritada ve yapay zekâ aramalarında bulunması için SEO, Google Ads ve web projeleri yürütüyor.',

@@ -35,7 +35,7 @@ export default function HakkimizdaLayout({ children }: { children: React.ReactNo
               employee: {
                 '@type': 'Person',
                 name: 'Çağatay Durmaz',
-                jobTitle: 'Yapay Zekâ ve Otomasyon Lideri',
+                jobTitle: 'İş Geliştirme ve Yapay Zekâ Lideri',
                 description: 'Elektrik-elektronik mühendisi. Yapay zekâ ve otomasyon, SEO, Google Ads ve web projeleri yürütüyor.',
                 image: 'https://ramsesdigital.com/ekip/cagatay-durmaz-2026b.webp',
                 url: 'https://ramsesdigital.com/hakkimizda',

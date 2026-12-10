@@ -22,7 +22,7 @@ export const soruRehberleri: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['İnternet Sitesi', 'Web Sitesi Yaptırmak', 'Web Tasarım', 'Küçük İşletme'],
     content: `
       <div class="callout">
@@ -119,7 +119,7 @@ export const soruRehberleri: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ["Google'da Çıkmak", 'SEO', 'Yerel SEO', 'Google İşletme Profili'],
     content: `
       <div class="callout">
@@ -205,7 +205,7 @@ export const soruRehberleri: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Google İşletme Profili', 'Google Haritalar', 'Yerel SEO', 'Haritaya Ekleme'],
     content: `
       <div class="callout">

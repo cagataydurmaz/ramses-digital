@@ -136,14 +136,14 @@ export default function AboutPage() {
               <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
                 <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
                 <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-                <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital yapay zekâ ve otomasyon lideri" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
+                <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital iş geliştirme ve yapay zekâ lideri" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
               </div>
               <div className="min-w-0">
                 <h3 className="text-white text-lg font-semibold">Çağatay Durmaz</h3>
-                <p className="text-blue-400 text-sm font-medium mb-2">Yapay Zekâ ve Otomasyon Lideri</p>
+                <p className="text-blue-400 text-sm font-medium mb-2">İş Geliştirme ve Yapay Zekâ Lideri</p>
                 <p className="text-zinc-400 text-sm leading-relaxed">
-                  SEO, reklam ve yapay zekâ otomasyon projelerinin stratejisini yürütür. Elektrik-Elektronik
-                  Mühendisi; 2019’dan beri işletmelerin Google’da ve yapay zekâ aramalarında görünürlüğü üzerine çalışır.
+                  Satış ve iş birliklerini, SEO, reklam ve yapay zekâ otomasyon projelerinin stratejisini yürütür.
+                  Elektrik-Elektronik Mühendisi; 2019’dan beri işletmelerin dijitalde büyümesi üzerine çalışır.
                 </p>
                 <a href="https://www.linkedin.com/in/cagataydurmaz/" target="_blank" rel="noopener noreferrer" aria-label="Çağatay Durmaz LinkedIn profili" className="inline-flex items-center gap-1.5 text-[#0A66C2] hover:underline text-sm font-medium mt-2">
                   <Linkedin size={15} /> LinkedIn
@@ -347,7 +347,7 @@ export default function AboutPage() {
                 'Performans odaklı dijital pazarlama ajansı. Mühendislik temelli yaklaşımla SEO, Google Ads ve n8n otomasyon hizmetleri sunuyoruz.',
               url: 'https://ramsesdigital.com',
               employee: [
-                { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'Yapay Zekâ ve Otomasyon Lideri', image: 'https://ramsesdigital.com/ekip/cagatay-durmaz-2026b-kare.webp', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
+                { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'İş Geliştirme ve Yapay Zekâ Lideri', image: 'https://ramsesdigital.com/ekip/cagatay-durmaz-2026b-kare.webp', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
                 {
                   '@type': 'Person',
                   name: 'Batuhan Özbalaban',

@@ -22,7 +22,7 @@ export const yapayZekaPostlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Chatbot', 'Yapay Zekâ Asistanı', 'Web Sitesi', 'Müşteri Talebi', 'WhatsApp'],
     content: `
       <div class="callout">
@@ -106,7 +106,7 @@ export const yapayZekaPostlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Reels', 'Instagram', 'Yapay Zekâ', 'Video İçerik', 'Sosyal Medya'],
     content: `
       <div class="callout">
@@ -188,7 +188,7 @@ export const yapayZekaPostlari: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['ChatGPT', 'Claude', 'Gemini', 'Yapay Zekâ', 'Karşılaştırma'],
     content: `
       <div class="callout">
@@ -261,7 +261,7 @@ export const yapayZekaPostlari: Post[] = [
     readTime: 8,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Claude', 'Yapay Zekâ', 'Verimlilik', 'Küçük İşletme', 'Komut Örnekleri'],
     content: `
       <div class="callout">
@@ -356,7 +356,7 @@ export const yapayZekaPostlari: Post[] = [
     readTime: 5,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'Yapay Zekâ ve Otomasyon Lideri',
+    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Google Yorumları', 'Yapay Zekâ', 'Google İşletme Profili', 'Müşteri İlişkileri'],
     content: `
       <div class="callout">
