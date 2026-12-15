@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { ArrowRight, BrainCircuit, Clock, ScrollText, Workflow, Bot, BarChart3, Users, Mail, Globe, GraduationCap, HardHat, FileText, Gavel, MessageCircle } from 'lucide-react'
 import KisaOzet from '@/components/KisaOzet'
 import CalendlyButton from '@/components/CalendlyButton'
-import KurucuKutusu from '@/components/KurucuKutusu'
 import RelatedPages from '@/components/RelatedPages'
 import OtomasyonTelefon from '@/components/telefon/OtomasyonTelefon'
 import { waLink, waMesaj } from '@/lib/whatsapp'
@@ -211,7 +210,6 @@ export default function DijitalDonusumPage() {
         </div>
       </section>
 
-      <KurucuKutusu yerel />
 
       <section className="py-12 sm:py-16 px-6">
         <div className="max-w-3xl mx-auto">

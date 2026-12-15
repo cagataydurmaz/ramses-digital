@@ -3,7 +3,6 @@ import { GoogleAdsVideoBolumu, WebSitesiVideoBolumu, SeoVideoBolumu } from '@/co
 import AdsButceGrafigi from '@/components/grafik/AdsButceGrafigi'
 import SeoBuyumeGrafigi from '@/components/grafik/SeoBuyumeGrafigi'
 import IlceBaglantilari from '@/components/IlceBaglantilari'
-import KurucuKutusu from '@/components/KurucuKutusu'
 import BolgeMenusu from '@/components/BolgeMenusu'
 import { sehirHizmet, type Hizmet } from '@/lib/sehirHizmet'
 import { sehirOzelSss } from '@/lib/sehirOzelSss'
@@ -101,7 +100,6 @@ export default function CityServiceSections({ city, hizmet }: { city: string; hi
       baslik={`Hizmet Verdiğimiz ${v.sehir} İlçeleri`}
       aciklama="Kendi ilçenizi seçin; o bölgede müşterinin nasıl aradığını, öne çıkan sektörleri ve size özel yaklaşımımızı görün."
     />
-    <KurucuKutusu yerel={['kocaeli', 'izmit'].includes(city)} />
     </>
   )
 }

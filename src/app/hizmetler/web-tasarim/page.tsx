@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import KurucuKutusu from '@/components/KurucuKutusu'
 import KampanyaSeridi from '@/components/KampanyaSeridi'
 import SiteKaydirmaTelefon from '@/components/telefon/SiteKaydirmaTelefon'
 import { WhatsAppTelefonBolumu, ChatbotTelefonBolumu, WebSitesiVideoBolumu } from '@/components/telefon/TelefonBolumleri'
@@ -98,7 +97,6 @@ export default function WebTasarimHizmetPage() {
       <WebSitesiVideoBolumu ters />
       <EticaretOrtakBolumu />
 
-      <KurucuKutusu yerel />
       <KisaOzet>
         Hızlı açılan, mobilde rahat kullanılan ve ziyaretçiyi aramaya ya da mesaja yönlendiren web siteleri tasarlıyoruz. Siteler SEO uyumlu altyapıyla kurulur; böylece sonradan Google görünürlüğü için baştan yapılması gerekmez.
       </KisaOzet>

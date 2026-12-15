@@ -1,5 +1,4 @@
 import { MapPin } from 'lucide-react'
-import KurucuKutusu from '@/components/KurucuKutusu'
 import { sehirSeo } from '@/lib/sehirSeo'
 import IlceBaglantilari from '@/components/IlceBaglantilari'
 import GoogleOnizleme from '@/components/GoogleOnizleme'
@@ -86,7 +85,6 @@ export default function CitySeoSections({ city }: { city: string }) {
           </div>
         </div>
       </section>
-      <KurucuKutusu yerel={['kocaeli', 'izmit'].includes(city)} />
     </>
   )
 }

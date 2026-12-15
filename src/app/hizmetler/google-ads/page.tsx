@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import KurucuKutusu from '@/components/KurucuKutusu'
 import KampanyaSeridi from '@/components/KampanyaSeridi'
 import { WhatsAppTelefonBolumu, GoogleAdsVideoBolumu } from '@/components/telefon/TelefonBolumleri'
 import AdsButceGrafigi from '@/components/grafik/AdsButceGrafigi'
@@ -103,7 +102,6 @@ export default function GoogleAdsHizmetPage() {
       <AdsButceGrafigi />
       <EticaretOrtakBolumu />
 
-      <KurucuKutusu yerel />
       <KisaOzet>
         Google Ads, arama yapan kişinin karşısına hemen çıkmanızı sağlar; bütçe durunca görünürlük de durur. Kampanya kurulumu, dönüşüm takibi ve düzenli optimizasyonu biz yürütüyoruz; reklam bütçesi doğrudan Google’a ödenir, yönetim ücretimiz ayrıdır.
       </KisaOzet>

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import KurucuKutusu from '@/components/KurucuKutusu'
 import KampanyaSeridi from '@/components/KampanyaSeridi'
 import GoogleAramaAnimasyonu from '@/components/GoogleAramaAnimasyonu'
 import { HaritaTelefonBolumu, SeoVideoBolumu } from '@/components/telefon/TelefonBolumleri'
@@ -102,7 +101,6 @@ export default function SeoHizmetPage() {
       <SeoVideoBolumu ters />
       <SeoBuyumeGrafigi />
       <HaritaTelefonBolumu />
-      <KurucuKutusu yerel />
       <KisaOzet>
         SEO, işletmenizin Google’da ücretli reklam olmadan bulunmasını sağlayan teknik, içerik ve yerel çalışmaların bütünüdür; buna yapay zekâ aramaları için GEO/AEO da dahildir. Google’a göre etkisini görmek genellikle 4 ay ile 1 yıl arasında sürer ve sıralama garanti edilemez.
       </KisaOzet>
