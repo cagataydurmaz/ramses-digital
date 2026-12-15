@@ -268,21 +268,18 @@ export default function Footer() {
             Hizmet Verdiğimiz Şehirler
             <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
           </summary>
-          <div className="mt-6 grid lg:grid-cols-2 gap-x-12 gap-y-4">
+          {/* Stil tek yerde (globals.css .alt-sehirler): ~100 grup ve ~250 bağlantıda sınıf tekrarı olmasın.
+              Düz <a>: istemci bileşeni/önceden yükleme yok, sayfa ve RSC verisi küçük kalır (Vercel kotası). */}
+          <div className="alt-sehirler mt-6 grid lg:grid-cols-2 gap-x-12 gap-y-4">
             {sehirGruplari.map(([sehir, sayfalar]) => (
-              <div key={sehir} className="sm:flex sm:gap-4">
-                <p className="text-zinc-300 text-xs font-semibold sm:w-28 shrink-0 mb-1.5 sm:mb-0">{sehir}</p>
-                {/* Bağlantı stili tek yerde (üst öğede): ~200 bağlantıda sınıf tekrarı olmasın, sayfa küçük kalsın */}
-                <div className="flex flex-wrap gap-x-4 sm:gap-y-1.5 [&>a]:inline-flex [&>a]:items-center [&>a]:text-zinc-500 [&>a:hover]:text-white [&>a]:text-xs [&>a]:transition-colors">
+              <div key={sehir}>
+                <p>{sehir}</p>
+                <div>
                   {sayfalar.map((sayfa) => (
-                    <Link
-                      key={sayfa.href}
-                      href={sayfa.href}
-                      prefetch={false}
-                    >
+                    <a key={sayfa.href} href={sayfa.href}>
                       {sayfa.sehir && <span className="sr-only">{sayfa.sehir} </span>}
                       {sayfa.hizmet}
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>
