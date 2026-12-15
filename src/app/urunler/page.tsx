@@ -153,18 +153,18 @@ export default function UrunlerSayfasi() {
             className="group mt-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-10 items-center bg-[#0D1225] border border-white/[0.06] hover:border-blue-500/40 rounded-3xl p-5 md:p-8 transition-colors"
           >
             <div className="tema-koyu relative mx-auto w-[200px] md:w-full rounded-[1.8rem] bg-[#05070d] p-2 ring-1 ring-white/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
-              <div className="relative aspect-[9/16] rounded-[1.4rem] overflow-hidden bg-[#13284F] p-4 flex flex-col">
-                <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#e9dcc6]">Toplantı tutanağı · 31 dk</p>
-                <p className="mt-1 text-white font-bold leading-snug">Web Sitesi Yenileme ve Ocak Hazırlığı</p>
-                <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Kararlar</p>
-                <ul className="mt-1.5 space-y-1.5 text-[12px] text-zinc-200">
+              <div aria-hidden="true" className="relative aspect-[9/16] rounded-[1.4rem] overflow-hidden bg-[#13284F] p-3.5 md:p-4 flex flex-col">
+                <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#e9dcc6]">Tutanak · 31 dk</p>
+                <p className="mt-1 text-white text-[15px] md:text-base font-bold leading-snug">Site Yenileme Toplantısı</p>
+                <p className="mt-3 md:mt-4 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Kararlar</p>
+                <ul className="mt-1.5 space-y-1 md:space-y-1.5 text-[12px] text-zinc-200">
                   <li>1. Site 10 Ocak’ta açılacak.</li>
-                  <li>2. Yeni fotoğraf çekimi yapılacak.</li>
+                  <li>2. Yeni çekim yapılacak.</li>
                 </ul>
-                <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Yapılacaklar</p>
+                <p className="mt-3 md:mt-4 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Yapılacaklar</p>
                 <ul className="mt-1.5 space-y-2 text-[12px] text-zinc-200">
-                  {[['Ürün sayfalarını bitir', 'Burak · Cuma'], ['Çekim tarihini netleştir', 'Kerem'], ['Ocak bütçesini bildir', 'Selin · Haftaya']].map(([i, k]) => (
-                    <li key={i} className="flex items-start gap-2">
+                  {[['Ürün sayfalarını bitir', 'Burak · Cuma'], ['Çekim tarihini netleştir', 'Kerem'], ['Ocak bütçesini bildir', 'Selin · Haftaya']].map(([i, k], s) => (
+                    <li key={i} className={`${s === 2 ? 'hidden md:flex' : 'flex'} items-start gap-2`}>
                       <span className="mt-0.5 w-3.5 h-3.5 shrink-0 rounded ring-1 ring-white/30" />
                       <span>{i}<span className="block text-[10px] text-blue-300">{k}</span></span>
                     </li>
@@ -197,7 +197,7 @@ export default function UrunlerSayfasi() {
             className="group mt-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-10 items-center bg-[#0D1225] border border-white/[0.06] hover:border-blue-500/40 rounded-3xl p-5 md:p-8 transition-colors"
           >
             <div className="tema-koyu relative mx-auto w-full max-w-[320px] md:max-w-none rounded-2xl bg-[#05070d] p-2 ring-1 ring-white/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[radial-gradient(ellipse_at_top_left,#7c3aed_0%,#2563eb_45%,#0b1220_100%)] p-3">
+              <div aria-hidden="true" className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[radial-gradient(ellipse_at_top_left,#7c3aed_0%,#2563eb_45%,#0b1220_100%)] p-3">
                 <div className="absolute left-3 right-3 top-3 bottom-6 rounded-lg bg-white/90 shadow-lg overflow-hidden">
                   <div className="h-3 bg-zinc-200 flex items-center gap-1 px-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-400" /><span className="w-1.5 h-1.5 rounded-full bg-amber-400" /><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /></div>
                   <div className="p-2 space-y-1.5">
