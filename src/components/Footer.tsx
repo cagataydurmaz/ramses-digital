@@ -135,7 +135,6 @@ const sehirGruplari = localPages.reduce<[string, { href: string; sehir: string; 
   []
 )
 
-const foundingYear = 2019
 const currentYear = new Date().getFullYear()
 
 export default function Footer() {
@@ -293,7 +292,7 @@ export default function Footer() {
 
         <div className="mt-6 pt-6 border-t border-white/[0.05] flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
           <p className="text-zinc-400 text-xs sm:text-sm">
-            © {foundingYear}{currentYear > foundingYear ? `–${currentYear}` : ''} Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı. Tüm hakları saklıdır.
+            © {currentYear} Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı. Tüm hakları saklıdır.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/gizlilik-politikasi" className="text-zinc-400 hover:text-white text-xs transition-colors">

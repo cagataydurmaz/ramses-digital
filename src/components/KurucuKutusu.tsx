@@ -8,7 +8,7 @@ export const KURUCU = {
   unvan: 'İş Geliştirme ve Yapay Zekâ Lideri',
   foto: '/ekip/cagatay-durmaz-2026b-kare.webp',
   kisaBio:
-    'Elektrik-elektronik mühendisi. 2019’dan beri işletmelerin Google’da, haritada ve yapay zekâ aramalarında bulunması için SEO, Google Ads ve web projeleri yürütüyor.',
+    'Elektrik-elektronik mühendisi. 5+ yıldır işletmelerin Google’da, haritada ve yapay zekâ aramalarında bulunması için SEO, Google Ads ve web projeleri yürütüyor.',
 }
 
 // "Ekibimizden" güven kutusu: Çağatay Durmaz'ın fotoğrafı ve kısa notu (sitede "kurucu" yazılmaz, 10 Aralık 2026). Şirket ekip olarak anlatılır, kişi sayısı verilmez.

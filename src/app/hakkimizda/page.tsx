@@ -6,7 +6,7 @@ import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2, Sparkles, Linke
 export const metadata: Metadata = {
   title: 'Hakkımızda – Mühendislik Temelli Dijital Ajans | Ramses',
   description:
-    'Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı kimdir? 2019\'dan bu yana SEO, Google Ads, web tasarımı ve dijital pazarlama alanında işletmelere gerçek…',
+    'Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı kimdir? 5+ yıldır SEO, Google Ads, web tasarımı ve dijital pazarlama alanında işletmelere gerçek…',
   alternates: { canonical: 'https://ramsesdigital.com/hakkimizda' },
   openGraph: {
     title: 'Hakkımızda | Ramses Dijital',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Hakkımızda | Ramses Dijital',
-    description: 'Mühendislik temelli dijital pazarlama ajansı. 2019\'dan beri ölçülebilir sonuçlar.',
+    description: 'Mühendislik temelli dijital pazarlama ajansı. 5+ yıldır ölçülebilir sonuçlar.',
     images: ['https://ramsesdigital.com/og-image.png'],
   },
 }
@@ -52,7 +52,7 @@ const values = [
 
 
 const milestones = [
-  { year: '2019', title: 'Kuruluş', desc: 'Ramses Dijital, dijital pazarlamayı mühendislik disipliniyle yürütmek için kuruldu.' },
+  { year: 'Temel', title: 'Mühendislik Disiplini', desc: 'Ramses Dijital, dijital pazarlamayı mühendislik disipliniyle yürütmek için yola çıktı.' },
   { year: 'Bugün', title: '50+ Proje', desc: '50+ tamamlanan proje, 50+ müşteri ve %96 müşteri memnuniyeti.' },
   { year: '2026', title: 'Yapay Zekâ ve Otomasyon', desc: 'SEO, Google Ads ve web tasarımın yanına yapay zekâ asistanı ve iş akışı otomasyonu eklendi; merkez İzmit.' },
 ]
@@ -94,8 +94,8 @@ export default function AboutPage() {
                 pazarlamanın sezgiye değil, mühendislik disiplinine dayanması gerektiğine inanıyoruz.
               </p>
               <p className="text-zinc-400 leading-relaxed">
-                2019 yılında İstanbul&apos;da başladığımız yolculuğumuzda bugün 50&apos;den
-                fazla projeyi başarıyla tamamladık.
+                5 yılı aşkın deneyimimizle bugüne kadar 50&apos;den fazla projeyi başarıyla
+                tamamladık.
               </p>
               <p className="text-zinc-400 leading-relaxed">
                 KOBİ&apos;lerden büyük ölçekli şirketlere, startup&apos;lardan köklü markalara kadar
@@ -143,7 +143,7 @@ export default function AboutPage() {
                 <p className="text-blue-400 text-sm font-medium mb-2">İş Geliştirme ve Yapay Zekâ Lideri</p>
                 <p className="text-zinc-400 text-sm leading-relaxed">
                   Satış ve iş birliklerini, SEO, reklam ve yapay zekâ otomasyon projelerinin stratejisini yürütür.
-                  Elektrik-Elektronik Mühendisi; 2019’dan beri işletmelerin dijitalde büyümesi üzerine çalışır.
+                  Elektrik-Elektronik Mühendisi; 5+ yıldır işletmelerin dijitalde büyümesi üzerine çalışır.
                 </p>
                 <a href="https://www.linkedin.com/in/cagataydurmaz/" target="_blank" rel="noopener noreferrer" aria-label="Çağatay Durmaz LinkedIn profili" className="inline-flex items-center gap-1.5 text-[#0A66C2] hover:underline text-sm font-medium mt-2">
                   <Linkedin size={15} /> LinkedIn
@@ -342,7 +342,6 @@ export default function AboutPage() {
             mainEntity: {
               '@type': 'Organization',
               name: 'Ramses Dijital',
-              foundingDate: '2019',
               description:
                 'Performans odaklı dijital pazarlama ajansı. Mühendislik temelli yaklaşımla SEO, Google Ads ve n8n otomasyon hizmetleri sunuyoruz.',
               url: 'https://ramsesdigital.com',
@@ -377,8 +376,8 @@ export default function AboutPage() {
 
 const aboutFaqs = [
   {
-    q: 'Ramses Dijital ne zaman kuruldu?',
-    a: 'Ramses Dijital, 2019 yılında kuruldu; mühendis kökenli bir ekiple çalışıyoruz. Kuruluşumuzdan bu yana 50+ proje tamamladık ve dijital pazarlamayı mühendislik disiplinine dayandıran çözümler üretiyoruz.',
+    q: 'Ramses Dijital ne kadar deneyimli?',
+    a: 'Ramses Dijital ekibi 5+ yıldır dijital pazarlama alanında çalışıyor; mühendis kökenli bir ekibiz. Bugüne kadar 50+ proje tamamladık ve dijital pazarlamayı mühendislik disiplinine dayandıran çözümler üretiyoruz.',
   },
   {
     q: 'Nerede konumlanıyorsunuz?',
