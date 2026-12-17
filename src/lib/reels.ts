@@ -57,6 +57,7 @@ export const REELS: Reel[] = [
   { slug: 'guzellik-lazer-oneri', baslik: 'Müşteriniz lazer epilasyon için Google’a ne yazıyor?', yayin: '2026-12-14T21:00:00+03:00', eslesme: 'lazer epilasyon için', konular: ['guzellik', 'seo'] },
   { slug: 'yerel-siralama', baslik: 'Para verip Haritalar’da üste çıkabilir misiniz?', yayin: '2026-12-14T19:00:00+03:00', eslesme: 'üste çıkabilir', konular: ['harita', 'seo'] },
   { slug: 'kotu-yorum', baslik: 'Kötü yoruma nasıl cevap verilir?', yayin: '2026-12-13T19:00:00+03:00', eslesme: 'kötü yoruma', konular: ['harita'] },
+  { slug: 'harita-igne', baslik: 'Hastanız yol tarifiyle yanlış kapıya mı gidiyor?', yayin: '2026-12-11T21:00:00+03:00', yt: 'AHfL3CqrDlQ', eslesme: 'yanlış kapıya', konular: ['sac-ekimi', 'harita'] },
   { slug: 'whatsapp-hizli-cevap', baslik: 'Aynı soruya her gün baştan mı yazıyorsunuz?', yayin: '2026-12-11T19:00:00+03:00', eslesme: 'aynı soruya', konular: ['sosyal'] },
   { slug: 'mobil-oncelik', baslik: 'Google sitenizin hangi sürümüne bakıyor?', yayin: '2026-12-10T19:00:00+03:00', eslesme: 'hangi sürümüne', konular: ['seo', 'web'] },
   { slug: 'arama-terimleri', baslik: 'Reklamınız hangi aramalarda çıkıyor?', yayin: '2026-12-09T19:00:00+03:00', eslesme: 'reklamınız hangi aramalarda', konular: ['google-ads'] },
