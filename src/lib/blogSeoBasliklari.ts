@@ -45,4 +45,5 @@ export const blogSeoBasliklari: Record<string, string> = {
   'sifirdan-instagram-isletme-hesabi-buyutme': "Sıfırdan Instagram'da İşletme Hesabı Büyütmek",
   'influencer-ile-calismak-2026': 'Influencer ile Çalışmak: 2026 Ücretleri',
   'e-ticaret-icin-n8n-otomasyon-ornekleri': 'E-Ticaret İçin 7 Pratik n8n Otomasyonu',
+  'google-ocak-2027-cekirdek-guncellemesi-icerik-tazeligi': 'Google Ocak 2027 Core Update: İçerik Tazeliği Rehberi',
 }

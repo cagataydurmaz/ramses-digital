@@ -187,4 +187,8 @@ export const blogZenginlestirme: Record<string, Zengin> = {
     kisa: 'Google Ads’te Kasım 2026’nın en önemli yenilikleri geçersiz trafik kartı, AI Max tıklamalarını ayıran {search_term_matchtype} parametresi, A/B test önerileri ve video reklamlar için markalı arama ölçümüdür. AI Modu’ndaki reklamlar ise Türkiye’de henüz açılmadı; Aralık’ta önce geçersiz trafik kartına ve arama terimleri raporuna bakın.',
     bilesen: 'ads-butce', video: 'google-ads',
   },
+  'google-ocak-2027-cekirdek-guncellemesi-icerik-tazeligi': {
+    kisa: 'Google, 16 Aralık 2026’da Ocak 2027 çekirdek güncellemesini duyurdu; odak içeriğin değerlendirilmesi, tazelik ve uzun, karmaşık sorular. Kesin gün yok; Aralık güncellemesi sürerken sayfa değiştirmeden bugünün Search Console kaydını alın, hızlı eskiyen sayfalardaki bilgileri düzeltin ve yalnızca gerçekten değişen içeriğin tarihini güncelleyin.',
+    bilesen: 'rapor', video: 'seo-nedir',
+  },
 }

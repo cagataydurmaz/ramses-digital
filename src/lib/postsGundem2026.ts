@@ -690,4 +690,109 @@ export const gundem2026Postlari: Post[] = [
       <p>Kasım yeniliklerinin ortak noktası şeffaflık: Bütçenin nereye gittiğini ve talebin nereden geldiğini daha net görmek artık mümkün. Bu verileri okuyup karara dönüştürmek ise düzenli takip ister. Reklam hesabınız için ihtiyacınıza göre bir plan görmek isterseniz <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/google-ads">Google Ads hizmetimizi</a> inceleyebilirsiniz. Hesabınıza birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20Ads%20hesab%C4%B1m%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
     `,
   },
+  // ─── 8. GOOGLE OCAK 2027 ÇEKİRDEK GÜNCELLEMESİ: TAZELİK (17 Aralık 2026) ─
+  {
+    slug: 'google-ocak-2027-cekirdek-guncellemesi-icerik-tazeligi',
+    coverImage: '/gorseller/blog/google-ocak-2027-guncelleme-tazelik.webp',
+    title: 'Google Ocak 2027 Core Update: İçerik Tazeliği İçin 7 Adımlı Hazırlık',
+    excerpt:
+      'Google 16 Aralık’ta Ocak 2027 çekirdek güncellemesini önceden duyurdu: odak içeriğin değerlendirilmesi, tazelik ve uzun, karmaşık sorular. Aralık güncellemesi sürerken sitenizde hangi sayfaları, nasıl güncel tutmalısınız?',
+    category: 'SEO',
+    categoryColor: 'blue',
+    emoji: '🗓️',
+    coverGradient: 'from-blue-500/10 to-blue-900/5',
+    readTime: 7,
+    date: '2026-12-17',
+    author: YAZAR,
+    authorRole: ROL,
+    tags: ['Google Core Update', 'Ocak 2027', 'İçerik Tazeliği', 'SEO', 'Search Console'],
+    content: `
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-number">2 Aralık</span><span class="stat-label">Aralık 2026 çekirdek güncellemesi yayınlandı</span></div>
+        <div class="stat-card"><span class="stat-number">16 Aralık</span><span class="stat-label">Ocak 2027 güncellemesi önceden duyuruldu</span></div>
+        <div class="stat-card"><span class="stat-number emerald">Ocak 2027</span><span class="stat-label">Google kesin gün vermedi</span></div>
+      </div>
+
+      <h2>Kısaca: Google Ne Duyurdu?</h2>
+      <p>Google, 16 Aralık 2026’da bir sonraki çekirdek güncellemesini önceden duyurdu. Duyuruya göre güncelleme <strong>Ocak 2027’de</strong> yayınlanacak ve sistemlerin <strong>içeriği nasıl değerlendirdiğini</strong> iyileştirmeye odaklanıyor; özellikle <strong>içeriğin güncel olup olmadığının</strong> anlaşılması ve insanların sorduğu <strong>uzun, karmaşık soruların</strong> cevaplanması öne çıkıyor. Güncelleme tüm dillerde ve ülkelerde geçerli. Kesin başlangıç günü verilmedi; Google, başladığı gün duyuracağını belirtiyor.</p>
+      <p>Bu arada <strong>Aralık 2026 çekirdek güncellemesi</strong> de sürüyor. Google’ın açıklamasına göre 2 Aralık’ta yayınlandı ve tamamlanması üç haftaya kadar sürebilir. Yani Ocak’a kadar iki güncelleme birbirine yaklaşıyor.</p>
+
+      <h2>Zaman Çizelgesi: İki Güncelleme, Tek Hazırlık</h2>
+      <table>
+        <thead><tr><th>Tarih</th><th>Gelişme</th><th>Sizin için anlamı</th></tr></thead>
+        <tbody>
+          <tr><td>24 Kasım</td><td>Kasım güncellemesi tamamlandı, Aralık güncellemesi duyuruldu</td><td>Kasım’ın etkisini ölçmek için doğru zaman</td></tr>
+          <tr><td>2 Aralık</td><td>Aralık 2026 çekirdek güncellemesi yayınlandı</td><td>Sıralamalar dalgalanabilir; sayfa değiştirmeden izleyin</td></tr>
+          <tr><td>16 Aralık</td><td>Ocak 2027 güncellemesi önceden duyuruldu</td><td>Hazırlık için yaklaşık bir ay var</td></tr>
+          <tr><td>Aralık sonu</td><td>Aralık güncellemesinin tamamlanması bekleniyor (en fazla 3 hafta)</td><td>Karşılaştırma için tamamlanmasından sonra en az bir hafta bekleyin</td></tr>
+          <tr><td>Ocak 2027</td><td>Ocak güncellemesi yayınlanacak, tarih belli değil</td><td>Öncesinde “bugünkü durum” kaydı hazır olmalı</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Önemli ayrıntı:</strong> Bu tabloda Google’ın açıkladığı tarihler var. Güncellemenin hangi sitelere nasıl etki edeceğini Google açıklamadı; aşağıdaki adımlar bizim yorumumuz ve genel iyi uygulamalardır, garanti değildir.</p>
+
+      <h2>“Tazelik” Ne Demek, Ne Demek Değil?</h2>
+      <table>
+        <thead><tr><th>Yaygın yanlış anlama</th><th>Doğrusu</th></tr></thead>
+        <tbody>
+          <tr><td>“Her sayfanın tarihini yenilemeliyim”</td><td>Tarihi değiştirmek tazelik değildir; içerik gerçekten değişmediyse tarih oynatmak yanıltıcıdır</td></tr>
+          <tr><td>“Eski sayfalar zarar görür”</td><td>Zamansız bilgi (ör. temel kavramlar) eski olsa da değerli olabilir; sorun, <strong>güncelliği önemli</strong> olan konuların eskimesidir</td></tr>
+          <tr><td>“Her hafta yeni yazı yayınlamalıyım”</td><td>Sıklık değil, ihtiyaç olan sayfanın doğru ve güncel olması önemli</td></tr>
+          <tr><td>“Yapay zekâya yeniden yazdırırım”</td><td>Aynı bilgiyi başka kelimelerle yazmak güncelleme değildir; yeni ve doğrulanmış bilgi eklemek gerekir</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Hangi Sayfaların Güncel Olması Önemli?</h2>
+      <p>Bir sayfanın tazeliği ne kadar önemli, konusuna bağlıdır. Sitenizi bu üç gruba ayırmak işi kolaylaştırır:</p>
+      <table>
+        <thead><tr><th>Grup</th><th>Örnek</th><th>Kontrol sıklığı</th></tr></thead>
+        <tbody>
+          <tr><td>Hızlı eskiyenler</td><td>Kampanya, mevzuat, yıl içeren başlıklar, çalışma saatleri, ekip ve iletişim bilgisi, fiyat/ücret açıklamaları</td><td>Her ay</td></tr>
+          <tr><td>Yavaş eskiyenler</td><td>Hizmet sayfaları, SSS, rehber yazıları, sektör sayfaları</td><td>3–6 ayda bir</td></tr>
+          <tr><td>Zamansız olanlar</td><td>Temel kavram açıklamaları, ilkeler</td><td>Yılda bir</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Ocak’a Kadar 7 Adımlı Hazırlık</h2>
+      <ol>
+        <li><strong>Bugünün kaydını alın:</strong> <a href="/blog/google-search-console-rehberi">Search Console</a>’da Performans raporundan son 28 günün sayfa ve sorgu verisini dışa aktarın. Ocak güncellemesi sonrası karşılaştırma bu kayda göre yapılır.</li>
+        <li><strong>Aralık güncellemesinin bitmesini bekleyin:</strong> Sürerken sayfa değiştirmek, hangi etkinin neden kaynaklandığını görmeyi zorlaştırır.</li>
+        <li><strong>Envanter çıkarın:</strong> En çok trafik ve talep getiren ilk 20 sayfayı listeleyin. Her biri için son güncelleme tarihini ve “hızlı/yavaş eskiyen” grubunu yazın.</li>
+        <li><strong>Bilgi hatalarını düzeltin:</strong> Biten kampanyalar, eski yıllar, değişen saat, adres ve hizmet kapsamı. Bu, sıralama kaygısından bağımsız olarak müşteri güveni için de önceliklidir.</li>
+        <li><strong>Gerçek yeni bilgi ekleyin:</strong> Müşterilerin WhatsApp’ta son aylarda sorduğu yeni soruları SSS’e, değişen uygulamaları ilgili bölüme ekleyin. Özgün ve doğrulanmış bilgi, tazeliğin asıl kaynağıdır.</li>
+        <li><strong>Uzun soruları cevaplayın:</strong> “İzmit’te hafta sonu açık olan, randevusuz hizmet veren klinik var mı?” gibi uzun aramalara sayfanızda açık cevap bulunsun. Bu konu <a href="/blog/google-ai-modu-seo-rehberi">Google AI Modu yazımızda</a> da önemli.</li>
+        <li><strong>Gerçek değişiklikte tarihi işleyin:</strong> Sayfada “Son güncelleme” notu ve doğru yayın/değişiklik tarihi bulunsun; yalnızca içerik gerçekten değiştiyse güncelleyin.</li>
+      </ol>
+
+      <h2>Yapmayın: 5 Riskli Kısayol</h2>
+      <table>
+        <thead><tr><th>Kısayol</th><th>Neden sorunlu?</th></tr></thead>
+        <tbody>
+          <tr><td>Toplu “güncellendi” tarihi basmak</td><td>Gerçek değişiklik yoksa kullanıcıyı yanıltır, güven kaybettirir</td></tr>
+          <tr><td>Şablon sayfaları yeniden yazdırmak</td><td>Sadece şehir adı değişen sayfalar sorun olmaya devam eder; <a href="/blog/ilce-bazli-seo-sablon-sayfa-mi-gercek-icerik-mi">ilçe bazlı SEO yazımıza</a> bakın</td></tr>
+          <tr><td>Güncelleme sürerken sürekli değişiklik yapmak</td><td>Etkiyi ölçmeyi imkânsız kılar</td></tr>
+          <tr><td>Eski sayfaları toplu silmek</td><td>İşe yarayan sayfaları da kaybedebilirsiniz; önce neyin işlediğine bakın</td></tr>
+          <tr><td>“Ocak güncellemesine garantili hazırlık” satan hizmetler</td><td>Google kesin sonuç vaat etmiyor; kimse de edemez</td></tr>
+        </tbody>
+      </table>
+      <p>Kasım güncellemesinin ardından yapılacak kontrolleri <a href="/blog/google-kasim-2026-cekirdek-guncellemesi">Kasım 2026 çekirdek güncellemesi yazımızda</a> anlattık.</p>
+
+      <h2>Sık Sorulan Sorular</h2>
+      <h3>Ocak 2027 güncellemesi ne zaman başlayacak?</h3>
+      <p>Google yalnızca “Ocak 2027’de” yayınlanacağını açıkladı. Kesin gün yok; başladığı gün Google Arama Durumu Panosu’nda duyurulacak.</p>
+      <h3>Aralık güncellemesi bitti mi?</h3>
+      <p>Google’ın panosunda 17 Aralık itibarıyla hâlâ etkin görünüyor. Google, tamamlanmasının üç haftaya kadar sürebileceğini belirtti.</p>
+      <h3>Tazelik her sektörde aynı mı önemli?</h3>
+      <p>Hayır. Kampanya, mevzuat, haber ve fiyat gibi konularda güncellik belirleyici; temel kavramları anlatan sayfalarda daha az. Önce müşterinizin güncel bilgi beklediği sayfalara odaklanın.</p>
+      <h3>Sayfa tarihini yenilemek sıralamayı yükseltir mi?</h3>
+      <p>Böyle bir garanti yok. Üstelik içerik değişmediyse tarihi değiştirmek yanıltıcıdır. Gerçek bilgi güncellemesi yapın ve tarihi ancak o zaman işleyin.</p>
+      <h3>İki güncelleme birbirini etkiler mi?</h3>
+      <p>Dönemler yaklaştığı için etkilerin karışması mümkündür. Bu yüzden Aralık güncellemesi tamamlandıktan sonra bir kayıt alıp Ocak’a bu kayıtla girmenizi öneriyoruz.</p>
+
+      <h3>Kaynaklar</h3>
+      <p><strong>Kaynak:</strong> <a href="https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp" target="_blank" rel="noopener noreferrer">Google Arama Durumu Panosu: Ocak 2027 çekirdek güncellemesi</a> · <a href="https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X" target="_blank" rel="noopener noreferrer">Google Arama Durumu Panosu: Aralık 2026 çekirdek güncellemesi</a> · <a href="https://developers.google.com/search/docs/appearance/core-updates" target="_blank" rel="noopener noreferrer">Google Search Central: Çekirdek güncellemeler hakkında</a></p>
+
+      <h3>Sonuç</h3>
+      <p>Ocak güncellemesine hazırlık, panik değil düzen işi: bugünün kaydını alın, önemli sayfalardaki eski bilgiyi düzeltin, gerçek yeni bilgi ekleyin. Sitenizin mevcut durumunu görmek için <a href="/seo-analiz">ücretsiz SEO analizi</a> ile başlayabilir, ihtiyacınıza göre bir plan için <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/seo">SEO hizmetimizi</a> inceleyebilirsiniz. Sayfalarınıza birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20g%C3%BCncellemesi%20%C3%B6ncesi%20sitem%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
+    `,
+  },
 ]
