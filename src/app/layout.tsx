@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import dynamic from 'next/dynamic'
+import HtmlDil from '@/components/HtmlDil'
 import './globals.css'
 import ConsentScripts from '@/components/ConsentScripts'
 import Navbar from '@/components/Navbar'
@@ -84,9 +85,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="tr" className={inter.variable}>
+    <html lang="tr" className={inter.variable} suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="dark" />
+        {/* İngilizce sayfa (/en): sayfa dili ilk boyamadan önce "en" olsun */}
+        <script dangerouslySetInnerHTML={{ __html: "if(location.pathname==='/en')document.documentElement.lang='en'" }} />
       </head>
       <body className="bg-[#0A0F1E] text-white antialiased">
         <Navbar />
@@ -95,6 +98,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <HtmlDil />
         <WhatsAppButton />
         <PhoneButton />
         <MobileContactBar />
@@ -134,7 +138,6 @@ export default function RootLayout({
                 '@id': 'https://ramsesdigital.com/#organization',
                 name: 'Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı',
                 alternateName: ['Ramses Digital', 'Ramses Dijital', 'Ramses Reklam Ajansı', 'Ramses Dijital Reklam Ajansı'],
-                legalName: 'Ramses Dijital Yazılım ve Dijital Pazarlama Ajansı',
                 url: 'https://ramsesdigital.com',
                 logo: {
                   '@type': 'ImageObject',

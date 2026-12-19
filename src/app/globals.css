@@ -78,6 +78,10 @@ body {
 }
 
 /* Fade-in CSS animation — Framer Motion'sız, GPU compositor-safe */
+/* Sağ alttaki WhatsApp / Ara düğmeleri: sayfa açılınca 0,6 sn sonra yumuşakça belirir (eskiden framer-motion ile) */
+.yuzen-dugme { animation: yuzen-belir 0.4s ease-out 0.6s both; }
+@keyframes yuzen-belir { from { opacity: 0; } to { opacity: 1; } }
+
 @keyframes fadein {
   from { opacity: 0; }
   to   { opacity: 1; }

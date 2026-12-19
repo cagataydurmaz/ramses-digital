@@ -23,6 +23,21 @@ const nextConfig = {
       },
     ],
   },
+  async headers() {
+    // Güvenlik başlıkları: tarayıcıya "siteyi başka sitelerin içine gömme, dosya türünü tahmin etme,
+    // kamera/mikrofon/konum isteme" der. Görünümü değiştirmez. (HSTS'yi Vercel zaten gönderiyor.)
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       { source: '/hizmetler/seo-kocaeli', destination: '/kocaeli-seo', permanent: true },
