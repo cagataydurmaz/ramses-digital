@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import BolgeMenusu from '@/components/BolgeMenusu'
-import SiziArayalimFormu from '@/components/SiziArayalimFormu'
 import ProjeGalerisi from '@/components/ProjeGalerisi'
 import Link from 'next/link'
 import CityServiceSections, { cityServiceFaqs } from '@/components/CityServiceSections'
@@ -11,6 +10,8 @@ import { MapPin, Globe, ArrowRight, CheckCircle2, Zap, Smartphone, Search, Shiel
 import HeroGuvenSatiri from '@/components/HeroGuvenSatiri'
 import SiteKaydirmaTelefon from '@/components/telefon/SiteKaydirmaTelefon'
 import WebSurecAdimlari from '@/components/WebSurecAdimlari'
+import SehirTeklifCerceve from '@/components/SehirTeklifCerceve'
+import TembelTeklifHesaplayici from '@/components/TembelTeklifHesaplayici'
 
 export const metadata: Metadata = {
   title: 'Kocaeli Web Tasarım Ajansı – Kurumsal Site | Ramses Dijital',
@@ -38,7 +39,7 @@ const ilceler = ['İzmit', 'Gebze', 'Darıca', 'Körfez', 'Gölcük', 'Başiskel
 
 const faqs = [
   { q: 'Kocaeli\'deki sanayi ve B2B firmaları için web sitesi farklı mı?', a: 'Evet. B2B firmalar için ürün kataloğu, teknik özellik sayfaları, PDF indirme, talep formu ve LinkedIn entegrasyonu kritiktir. B2C işletmelere kıyasla içerik mimarisi ve CTA yapısı farklı kurulur. Kocaeli\'nin sanayi kimliğini iyi tanıdığımız için bu ayrımı yapabiliyoruz.' },
-  { q: 'Gebze\'de web sitesi için de hizmet veriyor musunuz?', a: 'Evet. Gebze, Darıca, Körfez, Gölcük, Başiskele, Çayırova ve tüm Kocaeli ilçelerine hizmet veriyoruz. Tüm çalışmalar uzaktan yürütülür; fiziksel görüşme zorunluluğu yok.' },
+  { q: 'Gebze\'de web sitesi için de hizmet veriyor musunuz?', a: 'Evet. Gebze, Darıca, Körfez, Gölcük, Başiskele, Çayırova ve tüm Kocaeli ilçelerine hizmet veriyoruz. Kocaeli\'deyseniz yüz yüze görüşebiliriz; isterseniz bütün süreci online da yürütürüz.' },
   { q: 'Web sitem yapıldıktan sonra kim günceller?', a: 'İçerik güncellemeleri için basit panel kuruyoruz. Blog, ürün ve haber güncellemelerini kendiniz yapabilirsiniz. Tasarım ve teknik değişiklikler için aylık bakım paketi sunuyoruz. Projeyi teslim edip kaybolan bir ajans değiliz.' },
   { q: 'Kocaeli\'deki rakiplerimden nasıl öne çıkarız?', a: 'Çoğu Kocaeli işletmesinin sitesi eski, yavaş veya mobil uyumsuz. Modern Next.js altyapı, yerel SEO optimizasyonu ve dönüşüm odaklı tasarım kombinasyonu sizi rakiplerinizden belirgin şekilde ayırır. Hız farkı bile Google sıralamalarında anlamlı avantaj sağlıyor.' },
   ...cityServiceFaqs('kocaeli', 'web'),
@@ -179,7 +180,9 @@ export default function KocaeliWebTasarimPage() {
       </section>
 
       <ProjeGalerisi />
-      <SiziArayalimFormu />
+      <SehirTeklifCerceve place="Kocaeli">
+        <TembelTeklifHesaplayici />
+      </SehirTeklifCerceve>
       <ReviewsMarquee />
 
       <RelatedPages

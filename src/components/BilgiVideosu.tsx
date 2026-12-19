@@ -11,6 +11,24 @@ export default function BilgiVideosu({ ad, baslik }: { ad: string; baslik: strin
   const [yukle, setYukle] = useState(false)
   const [sesli, setSesli] = useState(false)
   const izlendi = useRef(false)
+  // Kapak resmi de sayfa açılırken değil, bölüme yaklaşınca iner (ilk açılış hızı).
+  const [yakin, setYakin] = useState(false)
+
+  useEffect(() => {
+    const el = kutu.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setYakin(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '800px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     const el = kutu.current
@@ -54,7 +72,7 @@ export default function BilgiVideosu({ ad, baslik }: { ad: string; baslik: strin
           <video
             ref={video}
             src={yukle ? `/video/bilgi/${ad}.mp4` : undefined}
-            poster={`/video/bilgi/${ad}-kapak.jpg`}
+            poster={yakin ? `/video/bilgi/${ad}-kapak.jpg` : undefined}
             muted
             loop
             playsInline
