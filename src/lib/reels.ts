@@ -15,6 +15,11 @@ export type Reel = {
 }
 
 export const REELS: Reel[] = [
+  // Trend günleri (Salı/Cumartesi 19:00, Aralık 2026)
+  { slug: 'yeni-profil', baslik: 'Yeni işletmeniz Google’da çıkmıyor mu?', yayin: '2026-12-19T19:00:00+03:00', yt: '0XPbCjIX0gY', eslesme: 'yeni işletmeniz', konular: ['harita'] },
+  { slug: 'yz-etiket', baslik: 'Yapay zekâ görselinizi etiketlediniz mi?', yayin: '2026-12-15T19:00:00+03:00', yt: 'JxwhNW3nWAE', eslesme: 'görselinizi etiketlediniz', konular: ['sosyal', 'yapay-zeka'] },
+  { slug: 'hikaye-duzenle', baslik: 'Hikâyede yanlış saat mi yazdınız?', yayin: '2026-12-12T19:00:00+03:00', yt: 'jzlAWtQI4Cc', eslesme: 'yanlış saat', konular: ['sosyal'] },
+  { slug: 'randevu-baglantisi', baslik: 'Profilinizde sizin eklemediğiniz bir randevu linki mi var?', yayin: '2026-12-08T19:00:00+03:00', yt: '4wObH7jBqhM', eslesme: 'eklemediğiniz bir randevu', konular: ['harita'] },
   // Hikâye serisi (13:00, 6–20 Aralık 2026; çizimli hikâye + bilgi)
   { slug: 'hikaye-musteri-ne-goruyor', baslik: 'Google’da en üstte misiniz? Bir de müşteriye sorun', yayin: '2026-12-20T13:00:00+03:00', yt: 'uN0hHlxpous', eslesme: 'bir de müşteriye sorun', konular: ['seo', 'harita'] },
   { slug: 'hikaye-google-siler', baslik: 'Google işletmenizi silebilir mi?', yayin: '2026-12-19T13:00:00+03:00', yt: 'JYrdzman7TM', eslesme: 'işletmenizi silebilir', konular: ['harita'] },
