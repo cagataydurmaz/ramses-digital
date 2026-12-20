@@ -30,7 +30,7 @@ export default function RamakDemoSayfasi() {
             Ramak’ı bir dakikada deneyin
           </h1>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-            Soldaki telefonda çalışan gibi bir bildirim gönderin; sağdaki panelde İSG uzmanı olarak kaydı kapatın. Çalışanın telefonuna “çözüldü” mesajı gider.
+            Telefonda çalışan gibi bir bildirim gönderin; panelde İSG uzmanı olarak kaydı kapatın. Çalışanın telefonuna “çözüldü” mesajı gider.
           </p>
         </div>
       </section>

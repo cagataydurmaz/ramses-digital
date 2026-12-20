@@ -60,7 +60,7 @@ function FotoKart({ s, kucuk = false }: { s: Senaryo; kucuk?: boolean }) {
   const v = SENARYO[s]
   const Ikon = v.ikon
   return (
-    <div className={`relative overflow-hidden rounded-lg ${kucuk ? 'h-20 w-28' : 'h-36 w-full'}`} style={{ background: v.zemin }}>
+    <div role="img" aria-label={`Temsili fotoğraf: ${v.foto || v.etiket}`} className={`relative overflow-hidden rounded-lg ${kucuk ? 'h-20 w-28' : 'h-36 w-full'}`} style={{ background: v.zemin }}>
       <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 2px,transparent 2px 14px)' }} />
       {s === 'zemin' && <div className="absolute left-[18%] bottom-[16%] h-[34%] w-[58%] rounded-[50%] bg-[#0b0f14]/70 blur-[2px] ring-2 ring-[#f6c343]/30" />}
       {s === 'kayis' && <div className="absolute left-[10%] top-[44%] h-[18%] w-[80%] rounded-full bg-[#111]/70 ring-2 ring-[#f6c343]/40" />}
@@ -90,22 +90,33 @@ export default function RamakDemo() {
   const [bildirim, setBildirim] = useState<string | null>(null)
   const [form, setForm] = useState<{ risk?: string; sorumlu: string; duzeltme: string; foto: boolean }>({ sorumlu: 'Bakım ekibi', duzeltme: '', foto: false })
   const sohbet = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
   const adim = useRef('')
   const calisiyor = useRef(true)
+  // Her "başla/sıfırla" yeni bir oturum numarası alır; eski oturumun bekleyen bot mesajları
+  // (sıfırlama sırasında yazıyor olan) yeni sohbete karışmaz.
+  const oturum = useRef(0)
+  const iptal = (t: number) => !calisiyor.current || t !== oturum.current
 
   const ekle = (m: Omit<Mesaj, 'id' | 'saat'>) => setMesajlar((x) => [...x, { ...m, id: ++sayac, saat: simdi() }])
+  // Yazıyor göstergesi + mesaj. Oturum bu arada değiştiyse false döner, hiçbir şey eklemez.
   const botYaz = async (metin: string, sonra?: Secenek[]) => {
+    const t = oturum.current
     setYaziyor(true)
     await bekle(Math.min(1500, 500 + metin.length * 8))
-    if (!calisiyor.current) return
+    if (iptal(t)) return false
     setYaziyor(false)
     ekle({ kim: 'bot', metin })
     if (sonra) setSecenekler(sonra)
+    return true
   }
 
   const basla = async () => {
     calisiyor.current = true
+    oturum.current += 1
     setMesajlar([])
+    setSecenekler(null)
+    setYaziyor(false)
     setSenaryo(null)
     setCevap({})
     adim.current = 'senaryo'
@@ -131,19 +142,22 @@ export default function RamakDemo() {
   }, [bildirim])
 
   const sec = async (s: Secenek) => {
+    if (yaziyor) return // bot yazarken (çift dokunma) seçim alınmaz
     setSecenekler(null)
     const a = adim.current
+    const t = oturum.current
     if (a === 'senaryo') {
+      if (!(s.deger in SENARYO)) return
       const k = s.deger as Senaryo
       setSenaryo(k)
       ekle({ kim: 'ben', metin: SENARYO[k].metin, foto: k === 'saglik' ? undefined : k })
       if (k === 'saglik') {
         adim.current = 'saglik-devam'
-        await botYaz('Geçmiş olsun 🙏 Bu bir sağlık şikâyeti. Bildiriminiz yalnızca işyeri hekimine iletilecek; amiriniz ve İSG uzmanı içeriğini görmez.')
+        if (!(await botYaz('Geçmiş olsun 🙏 Bu bir sağlık şikâyeti. Bildiriminiz yalnızca işyeri hekimine iletilecek; amiriniz ve İSG uzmanı içeriğini görmez.'))) return
         await botYaz('Şikâyetiniz şu an devam ediyor mu?', [{ etiket: 'Evet, devam ediyor', deger: 'evet' }, { etiket: 'Hayır, geçti', deger: 'hayir' }])
       } else {
         adim.current = 'bolum'
-        await botYaz('Teşekkürler 🙏 Kayda geçirmek için 3 kısa soru soracağım.')
+        if (!(await botYaz('Teşekkürler 🙏 Kayda geçirmek için 3 kısa soru soracağım.'))) return
         await botYaz('1/3 · Hangi bölümdesiniz?', BOLUMLER.map((b) => ({ etiket: b, deger: b })))
       }
       return
@@ -160,13 +174,13 @@ export default function RamakDemo() {
     } else if (a === 'yara') {
       const kaza = s.deger === 'evet'
       const k = senaryo as Senaryo
-      const no = `RK-0${142 + kayitlar.length - ILK_KAYITLAR.length}`
+      const no = `RK-${String(142 + kayitlar.length - ILK_KAYITLAR.length).padStart(4, '0')}`
       const yeni: Kayit = { no, bolum: cevap.bolum || SENARYO[k].bolum!, tur: cevap.tur || SENARYO[k].tur!, metin: SENARYO[k].metin, durum: 'Yeni', foto: k, kaza, yeni: true }
       adim.current = 'bitti'
       if (kaza) {
-        await botYaz('⚠️ Bu bir iş kazası olabilir. Yaralı varsa önce ilk yardım; gerekirse 112’yi arayın. İSG uzmanına ve amirinize acil bildirim gönderildi.')
+        if (!(await botYaz('⚠️ Bu bir iş kazası olabilir. Yaralı varsa önce ilk yardım; gerekirse 112’yi arayın. İSG uzmanına ve amirinize acil bildirim gönderildi.'))) return
       }
-      await botYaz(`Kaydınız alındı ✅\nNo: ${no}\nÇözüldüğünde size buradan haber vereceğim. Teşekkürler, dikkatiniz bir kazayı önleyebilir.`)
+      if (!(await botYaz(`Kaydınız alındı ✅\nNo: ${no}\nÇözüldüğünde size buradan haber vereceğim. Teşekkürler, dikkatiniz bir kazayı önleyebilir.`))) return
       setKayitlar((x) => [yeni, ...x.map((r) => ({ ...r, yeni: false }))])
       setSecili(no)
       setSekme('uzman')
@@ -175,10 +189,10 @@ export default function RamakDemo() {
       setSecenekler([{ etiket: '↺ Yeni bildirim deneyin', deger: 'yeniden' }])
     } else if (a === 'saglik-devam') {
       const devam = s.deger === 'evet'
-      const no = `SG-00${31 + saglik.length - ILK_SAGLIK.length}`
+      const no = `SG-${String(31 + saglik.length - ILK_SAGLIK.length).padStart(4, '0')}`
       adim.current = 'bitti'
-      if (devam) await botYaz('Lütfen çalışmayı bırakın, temiz havaya çıkın ve amirinize haber verin. Durum ağırsa 112’yi arayın.')
-      await botYaz(`Bildiriminiz işyeri hekimine iletildi 🩺\nNo: ${no}\nHekim sizinle iletişime geçecek.`)
+      if (devam && !(await botYaz('Lütfen çalışmayı bırakın, temiz havaya çıkın ve amirinize haber verin. Durum ağırsa 112’yi arayın.'))) return
+      if (!(await botYaz(`Bildiriminiz işyeri hekimine iletildi 🩺\nNo: ${no}\nHekim sizinle iletişime geçecek.`))) return
       setSaglik((x) => [{ no, bolum: 'Boyahane', metin: SENARYO.saglik.metin, durum: 'Yeni', devam, yeni: true }, ...x.map((r) => ({ ...r, yeni: false }))])
       setSecili(no)
       setSekme('hekim')
@@ -192,7 +206,7 @@ export default function RamakDemo() {
 
   const kapat = async (no: string) => {
     const k = kayitlar.find((r) => r.no === no)
-    if (!k) return
+    if (!k || k.durum === 'Kapandı') return // aynı kayıt iki kez kapatılmaz
     setKayitlar((x) => x.map((r) => (r.no === no ? { ...r, durum: 'Kapandı', risk: form.risk || SENARYO[k.foto as Senaryo]?.risk, sorumlu: form.sorumlu, duzeltme: form.duzeltme } : r)))
     setGorevler((g) => [`Risk değerlendirmesini gözden geçirin: ${k.bolum} · ${k.tur.toLowerCase()} (${no})`, ...g])
     setBildirim('Çalışana “çözüldü” mesajı gitti')
@@ -201,6 +215,7 @@ export default function RamakDemo() {
   }
 
   const hekimPlanla = async (no: string) => {
+    if (saglik.find((r) => r.no === no)?.durum !== 'Yeni') return
     setSaglik((x) => x.map((r) => (r.no === no ? { ...r, durum: 'Görüşme planlandı' } : r)))
     setBildirim('Çalışana randevu mesajı gitti')
     await bekle(700)
@@ -209,7 +224,10 @@ export default function RamakDemo() {
 
   const raporIndir = () => {
     const w = window.open('', '_blank')
-    if (!w) return
+    if (!w) {
+      setBildirim('Tarayıcı yeni pencereyi engelledi. Açılır pencerelere izin verip tekrar deneyin.')
+      return
+    }
     const satirlar = kayitlar.map((r) => `<tr><td>${r.no}</td><td>${r.bolum}</td><td>${r.tur}</td><td>${r.risk || '-'}</td><td>${r.durum}</td></tr>`).join('')
     w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Ramak · Örnek aylık rapor</title><style>body{font-family:system-ui,sans-serif;color:#0F1B2D;padding:32px;max-width:760px;margin:auto}h1{font-size:22px;margin:0}p{color:#475569}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}td,th{border:1px solid #e2e8f0;padding:6px 8px;text-align:left}th{background:#eff6ff}.k{display:flex;gap:12px;margin-top:16px}.k div{flex:1;border:1px solid #e2e8f0;border-radius:10px;padding:10px}.k b{font-size:22px;display:block}.n{margin-top:24px;font-size:11px;color:#64748b}</style></head><body><h1>Ramak · Aylık ramak kala raporu</h1><p>Örnek Metal A.Ş. · Kasım 2026 · ÖRNEK VERİ</p><div class="k"><div><b>46</b>bildirim</div><div><b>41</b>kapandı</div><div><b>2,1 gün</b>ort. kapanma</div><div><b>3</b>tekrar eden risk</div></div><h3>Bu demodaki kayıtlar</h3><table><tr><th>No</th><th>Bölüm</th><th>Tür</th><th>Risk</th><th>Durum</th></tr>${satirlar}</table><h3>Risk değerlendirmesine aktarılacak konular</h3><ul>${gorevler.map((g) => `<li>${g}</li>`).join('') || '<li>Pres hattı · kayma riski (3 kayıt)</li><li>Depo · forklift–yaya yolu (2 kayıt)</li>'}</ul><p class="n">Bu rapor İSG uzmanının ve işyeri hekiminin incelemesinin, onaylı defterin ve risk değerlendirmesinin yerine geçmez; bu çalışmalara girdi sağlar. Sağlık bildirimlerinin içeriği bu rapora alınmaz.</p></body></html>`)
     w.document.close()
@@ -225,14 +243,21 @@ export default function RamakDemo() {
       {/* Mobil sekmeler */}
       <div className="lg:hidden flex gap-2 mb-4 justify-center">
         {(['telefon', 'panel'] as const).map((m) => (
-          <button key={m} type="button" onClick={() => setMobil(m)} className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${mobil === m ? 'bg-[#2563EB] text-[#ffffff]' : 'bg-[#ffffff] text-[#0F1B2D] ring-1 ring-[#cbd5e1]'}`}>
+          <button key={m} type="button" aria-pressed={mobil === m} onClick={() => setMobil(m)} className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${mobil === m ? 'bg-[#2563EB] text-[#ffffff]' : 'bg-[#ffffff] text-[#0F1B2D] ring-1 ring-[#cbd5e1]'}`}>
             {m === 'telefon' ? '📱 Çalışanın telefonu' : '🖥️ İSG paneli'}
           </button>
         ))}
       </div>
 
       {bildirim && (
-        <button type="button" onClick={() => setMobil('panel')} className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#0F1B2D] text-[#ffffff] px-4 py-2.5 text-sm font-semibold shadow-xl animate-[rk-belir_.3s_ease-out]">
+        <button
+          type="button"
+          onClick={() => {
+            setMobil('panel')
+            // Mobilde panel telefonun yerine gelir; kullanıcı sohbetin dibindeyse panel başı ekran dışında kalmasın.
+            if (window.matchMedia('(max-width: 1023px)').matches) setTimeout(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+          }}
+          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#0F1B2D] text-[#ffffff] px-4 py-2.5 text-sm font-semibold shadow-xl animate-[rk-belir_.3s_ease-out]">
           🔔 {bildirim}
         </button>
       )}
@@ -250,7 +275,7 @@ export default function RamakDemo() {
                   <p className="text-[11px] text-[#667781]">{yaziyor ? 'yazıyor…' : 'İSG bildirim hattı · işletme hesabı'}</p>
                 </div>
               </div>
-              <div ref={sohbet} className="flex-1 space-y-2 overflow-y-auto px-3 py-3" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px)', backgroundSize: '14px 14px' }}>
+              <div ref={sohbet} aria-live="polite" className="flex-1 space-y-2 overflow-y-auto px-3 py-3" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px)', backgroundSize: '14px 14px' }}>
                 <p className="mx-auto w-fit rounded-md bg-[#fff8c5] px-2.5 py-1 text-center text-[10.5px] text-[#54656f]">🔒 Demo · gerçek veri girilmez, hiçbir şey kaydedilmez</p>
                 {mesajlar.map((m) => (
                   <div key={m.id} className={`flex ${m.kim === 'ben' ? 'justify-end' : 'justify-start'} animate-[rk-belir_.25s_ease-out]`}>
@@ -288,7 +313,7 @@ export default function RamakDemo() {
         </div>
 
         {/* PANEL */}
-        <div className={`${mobil === 'panel' ? 'block' : 'hidden'} lg:block`}>
+        <div ref={panel} className={`${mobil === 'panel' ? 'block' : 'hidden'} lg:block scroll-mt-24`}>
           <div className="overflow-hidden rounded-2xl bg-[#ffffff] shadow-[0_20px_60px_-30px_rgba(15,27,45,.45)] ring-1 ring-[#e2e8f0]">
             <div className="flex flex-wrap items-center gap-3 border-b border-[#e2e8f0] bg-[#13284F] px-4 py-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-[#ffffff]"><ShieldCheck size={16} /></span>
@@ -298,7 +323,7 @@ export default function RamakDemo() {
               </div>
               <div className="flex gap-1 rounded-lg bg-[#0F2143] p-1">
                 {([['uzman', 'İSG uzmanı', ClipboardList], ['hekim', 'İşyeri hekimi', Stethoscope], ['rapor', 'Aylık rapor', BarChart3]] as const).map(([k, t, I]) => (
-                  <button key={k} type="button" onClick={() => setSekme(k)} className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12px] font-semibold transition-colors ${sekme === k ? 'bg-[#ffffff] text-[#13284F]' : 'bg-[#0F2143] text-[#bfd2f5] hover:text-[#ffffff]'}`}>
+                  <button key={k} type="button" aria-pressed={sekme === k} onClick={() => setSekme(k)} className={`flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12px] font-semibold transition-colors ${sekme === k ? 'bg-[#ffffff] text-[#13284F]' : 'bg-[#0F2143] text-[#bfd2f5] hover:text-[#ffffff]'}`}>
                     <I size={13} /> {t}
                   </button>
                 ))}
@@ -339,7 +364,7 @@ export default function RamakDemo() {
                     {!kayit ? (
                       <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-xl bg-[#f8fafc] p-6 text-center ring-1 ring-[#e2e8f0]">
                         <ClipboardList className="text-[#94a3b8]" />
-                        <p className="mt-2 text-[13px] text-[#64748b]">Soldaki telefondan bir bildirim gönderin; kayıt burada açılır.</p>
+                        <p className="mt-2 text-[13px] text-[#64748b]"><span className="lg:hidden">“Çalışanın telefonu” sekmesinden</span><span className="hidden lg:inline">Soldaki telefondan</span> bir bildirim gönderin; kayıt burada açılır.</p>
                       </div>
                     ) : (
                       <div className="rounded-xl ring-1 ring-[#e2e8f0] p-3.5 animate-[rk-belir_.3s_ease-out]">
@@ -471,7 +496,7 @@ export default function RamakDemo() {
           </div>
           <p className="mt-3 text-center text-[12px] text-[#64748b]">Ramak; uzmanın ve hekimin incelemesinin, onaylı defterin ve risk değerlendirmesinin yerine geçmez, onlara düzenli kayıt sağlar.</p>
           <div className="mt-2 text-center">
-            <button type="button" onClick={() => { setKayitlar(ILK_KAYITLAR); setSaglik(ILK_SAGLIK); setGorevler([]); setSecili(null); setSecenekler(null); basla() }} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2563EB]">
+            <button type="button" onClick={() => { setKayitlar(ILK_KAYITLAR); setSaglik(ILK_SAGLIK); setGorevler([]); setSecili(null); setSekme('uzman'); setBildirim(null); setForm({ sorumlu: 'Bakım ekibi', duzeltme: '', foto: false }); basla() }} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2563EB]">
               <RotateCcw size={13} /> Demoyu sıfırla
             </button>
           </div>
