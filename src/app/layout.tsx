@@ -14,6 +14,7 @@ import SayfaArkaPlani from '@/components/SayfaArkaPlani'
 const WhatsAppButton = dynamic(() => import('@/components/WhatsAppButton'), { ssr: false })
 const PhoneButton = dynamic(() => import('@/components/PhoneButton'), { ssr: false })
 const MobileContactBar = dynamic(() => import('@/components/MobileContactBar'), { ssr: false })
+const KarEfekti = dynamic(() => import('@/components/KarEfekti'), { ssr: false })
 const AsistanSohbet = dynamic(() => import('@/components/AsistanSohbet'), { ssr: false })
 const AkilliBalon = dynamic(() => import('@/components/AkilliBalon'), { ssr: false })
 
@@ -105,6 +106,7 @@ export default function RootLayout({
         <AsistanSohbet />
         <AkilliBalon />
         <LeadTracker />
+        <KarEfekti />
         {/* Google Analytics GA4 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-JQWD80KVTJ"

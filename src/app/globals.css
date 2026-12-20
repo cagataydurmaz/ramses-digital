@@ -763,3 +763,22 @@ footer.bg-\[\#080D18\] { border-top-color: transparent; }
   .alt-sehirler > div > p { width: 7rem; margin-bottom: 0; }
   .alt-sehirler > div > div { row-gap: .375rem; }
 }
+
+/* ===== Yılbaşı kar efekti (KarEfekti.tsx; 3 Ocak 2027'de kendiliğinden kapanır) ===== */
+.kar-alani { position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; contain: strict; }
+.kar-tanesi {
+  position: absolute; top: 0; border-radius: 9999px;
+  background: radial-gradient(circle at 40% 35%, #fff 0 45%, #dbeafe 70%, #93c5fd 100%);
+  box-shadow: 0 0 4px 1px rgba(37, 99, 235, .35);
+  opacity: 0; will-change: transform, opacity;
+  animation-name: kar-dus; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes kar-dus {
+  0%   { transform: translate3d(0, -12px, 0); opacity: 0; }
+  8%   { opacity: var(--saydamlik, .7); }
+  92%  { opacity: var(--saydamlik, .7); }
+  100% { transform: translate3d(var(--salinim, 0), 102vh, 0); opacity: 0; }
+}
+@media (max-width: 640px) { .kar-tanesi:nth-child(2n) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .kar-alani { display: none; } }
+@media print { .kar-alani { display: none; } }
