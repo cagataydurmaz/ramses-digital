@@ -239,7 +239,7 @@ img, video {
 
 /* ── Mobile: animasyonları kapat (chatbot + whatsapp hariç) ─────────────── */
 @media (max-width: 768px) {
-  *:not([class*="chat"]):not([class*="whatsapp"]):not([class*="ChatWidget"]):not([class*="WhatsApp"]):not([class*="marquee"]) {
+  *:not([class*="chat"]):not([class*="whatsapp"]):not([class*="ChatWidget"]):not([class*="WhatsApp"]):not([class*="marquee"]):not(.kar-tanesi) {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
