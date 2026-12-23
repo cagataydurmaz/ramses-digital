@@ -39,13 +39,12 @@ const services = [
 
 const whyUs = [
   { icon: MapPin, title: 'İzmit\'i Tanıyoruz', desc: 'Kocaeli\'nin dinamiklerini, rakiplerinizi ve yerel müşteri alışkanlıklarını biliyoruz. Genel şablon yok.' },
-  { icon: Users, title: 'Kanıtlanmış Referanslar', desc: 'Kocaeli\'den gerçek müşteriler, canlı siteler. İstediğiniz zaman ziyaret edebilirsiniz.' },
+  { icon: Users, title: 'Kanıtlanmış Referanslar', desc: 'Gerçek müşteriler, canlı siteler. İstediğiniz zaman ziyaret edebilirsiniz.' },
   { icon: TrendingUp, title: 'ROI Odaklı', desc: 'Her kuruşun nereye gittiğini raporluyoruz. Gösteriş metrikleri değil, satış ve dönüşüm.' },
   { icon: Star, title: 'Uzun Vadeli Ortaklık', desc: 'Bir kere al-git değil, aylık takip ve sürekli optimizasyon. Büyüdükçe birlikte büyüyoruz.' },
 ]
 
 const clients = [
-  { name: 'Psk. Nur Çelen', detail: 'Kocaeli psikolog — Yerel SEO & Web', url: 'https://nurcelen.com' },
   { name: 'Av. Mert Anıl Güler', detail: 'İstanbul avukat — Web & SEO', url: 'https://www.mertanilguler.av.tr' },
   { name: 'Gamzeli Dermokozmetik', detail: 'E-ticaret & SEO', url: 'https://gamzelidermokozmetik.com' },
   { name: 'Veterineri Bul', detail: 'Platform & Yapay Zeka', url: 'https://www.veterineribul.com' },

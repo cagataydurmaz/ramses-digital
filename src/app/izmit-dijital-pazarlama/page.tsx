@@ -95,7 +95,6 @@ const faqs = [
   { q: 'İzmit\'te hangi hizmetle başlamalıyım: SEO mu, Google Ads mi?', a: 'Hemen sonuç istiyorsanız Google Ads 1-2 hafta içinde trafik getirir. Uzun vadeli ve sürdürülebilir büyüme istiyorsanız SEO\'ya paralel yatırım yapın; 3-6 ay içinde organik trafik reklam bütçesi olmadan gelmeye başlar. Çoğu İzmit müşterimiz ikisini birlikte yürütüyor.' },
   { q: 'İzmit\'te dijital pazarlama bütçesi ne kadar olmalı?', a: 'Sektörünüze ve İzmit merkezdeki rekabet düzeyine göre değişir. Ücretsiz danışmanlık seansında işletmenize özel bütçe planını netleştiriyoruz.' },
   { q: 'İzmit dışındaki Kocaeli ilçelerine de hizmet veriyor musunuz?', a: 'Evet, Gebze, Darıca, Körfez, Gölcük, Başiskele, Çayırova, Kandıra, Karamürsel ve Dilovası dahil Kocaeli\'nin tamamına hizmet veriyoruz. Kocaeli kökenli olmamız bölgeyi tanımamızı sağlıyor, hizmet alanımızı sınırlamıyor.' },
-  { q: 'İzmit\'teki müşteri referanslarınız var mı?', a: 'Evet, portföyümüzdeki Psk. Nur Çelen Kocaeli\'de faaliyet gösteren gerçek bir müşterimiz; SEO ve web çalışması sonrası organik aramadan randevu almaya başladı. Sitesini doğrudan ziyaret edebilirsiniz.' },
   { q: 'Yerinde toplantı yapabiliyor musunuz, yoksa yalnızca uzaktan mı çalışıyorsunuz?', a: 'Görüşmelerin tamamı online yapılıyor; video görüşme, ekran paylaşımı ve yazılı raporlarla ilerliyoruz. Ancak sürecin büyük kısmı — raporlama, güncelleme, iletişim — dijital ortamda hızlı biçimde yürütülüyor.' },
   { q: 'İzmit\'teki işletmem yapay zeka aramalarında (ChatGPT, Gemini) çıkabilir mi?', a: 'Evet. GEO (Generative Engine Optimization) çalışmasıyla, biri ChatGPT\'ye "İzmit\'te [hizmetiniz]" diye sorduğunda önerilme ihtimalinizi artırıyoruz. Bu, yapılandırılmış içerik ve güvenilir kaynak bağlantılarıyla oluşturuluyor ve SEO paketlerimize dahil.' },
   ...cityServiceFaqs('izmit', 'pazarlama'),
@@ -267,11 +266,11 @@ export default function IzmitDijitalPazarlamaPage() {
           <div className="bg-blue-500/5 border border-blue-500/15 rounded-2xl p-8 text-center">
             <CheckCircle2 size={32} className="text-blue-400 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-white mb-3">
-              İzmit ve Kocaeli&apos;den Gerçek Müşterilerimiz Var
+              Çalışmalarımızı Canlı İnceleyin
             </h2>
             <p className="text-zinc-400 mb-6 max-w-xl mx-auto text-sm leading-relaxed">
-              Portföyümüzdeki Psk. Nur Çelen (Kocaeli psikolog) SEO ve web çalışması sonrası Google&apos;da
-              üst sıralara çıkarak organik randevu almaya başladı. Boş söz değil, canlı referans.
+              Portföyümüzdeki siteler yayında. Web tasarım, SEO ve e-ticaret projelerimizi açıp kendiniz
+              gezebilir, işletmenize uygun olanı birlikte konuşabiliriz.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/portfolyo" className="inline-flex items-center gap-2 group border border-blue-500/40 hover:border-blue-500 text-blue-400 hover:text-blue-300 text-sm font-medium rounded-full px-6 py-3 transition-all">

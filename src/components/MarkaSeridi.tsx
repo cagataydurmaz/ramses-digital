@@ -9,7 +9,6 @@ import KayanSerit from '@/components/KayanSerit'
 type Logo = { src: string; w: number; ad?: boolean; h?: string }
 const LOGO: Record<string, Logo> = {
   depodez: { src: '/logolar/depodez.png', w: 215, h: 'h-9 sm:h-11' },
-  'nur-celen': { src: '/logolar/nur-celen.png', w: 174, h: 'h-10 sm:h-12' },
   'gamzeli-dermokozmetik': { src: '/logolar/gamzeli-dermokozmetik.png', w: 95, ad: true },
   'terapisti-bul': { src: '/logolar/terapisti-bul.png', w: 96, ad: true },
   'furkan-arikan': { src: '/logolar/furkan-arikan.png', w: 646, h: 'h-7 sm:h-8' },

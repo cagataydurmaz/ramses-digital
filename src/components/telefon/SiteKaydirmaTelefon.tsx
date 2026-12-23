@@ -7,7 +7,6 @@ import TelefonKasa from './TelefonKasa'
 // Gerçek müşteri sitelerinin telefon görünümü ekranda yavaşça aşağı kayar, sonra sıradaki siteye geçer.
 const SITELER = [
   { src: '/portfolio/uzun/depodez.webp', ad: 'DepoDez', alan: 'depodez.com' },
-  { src: '/portfolio/uzun/nur-celen.webp', ad: 'Psk. Nur Çelen', alan: 'nurcelen.com' },
   { src: '/portfolio/uzun/tenvor-springs.webp', ad: 'Tenvor Springs', alan: 'tenvorsprings.com.tr' },
   { src: '/portfolio/uzun/mert-anil-guler.webp', ad: 'Av. Mert Anıl Güler', alan: 'mertanilguler.av.tr' },
   { src: '/portfolio/uzun/gamzeli-dermokozmetik.webp', ad: 'Gamzeli Eczanem', alan: 'gamzelidermokozmetik.com' },

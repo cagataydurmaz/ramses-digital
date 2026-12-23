@@ -8,7 +8,6 @@ import TelefonCercevesi from './TelefonCercevesi'
 // Öne çıkan projeler için özel kısa özet; diğerlerinde portföydeki kategori yazılır.
 const OZET: Record<string, string> = {
   depodez: 'İlk 3 sıradaki arama sayısı 2’den 24’e çıktı',
-  'nur-celen': '11 ayda Google’da 161 bin gösterim',
   'mert-anil-guler': 'Reklamsız, 5,5 ayda Google’dan 1.271 tıklama',
 }
 

@@ -148,7 +148,7 @@ export default function WebTasarimAjansiPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
             {[
-              { name: 'nurcelen.com', desc: 'Kocaeli psikolog sitesi' },
+              { name: 'tenvorsprings.com.tr', desc: 'Üretici firma sitesi' },
               { name: 'mertanilguler.av.tr', desc: 'İstanbul hukuk bürosu' },
               { name: 'gamzelidermokozmetik.com', desc: 'E-ticaret sitesi' },
             ].map(({ name, desc }) => (

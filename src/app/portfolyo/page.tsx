@@ -18,7 +18,7 @@ const colorMap: Record<ProjectColor, { border: string; shadow: string; badge: st
 
 export const metadata: Metadata = {
   title: 'Portföy | Gerçek Projeler, Gerçek Sonuçlar — Ramses Dijital',
-  description: 'Ramses Dijital\'in gerçek müşteri projeleri. Kocaeli psikolog, İstanbul avukat, e-ticaret ve platform projelerimizi inceleyin. Canlı siteler, doğrulanabilir sonuçlar.',
+  description: 'Ramses Dijital\'in gerçek müşteri projeleri. Hukuk bürosu, üretim, e-ticaret ve platform projelerimizi inceleyin. Canlı siteler, doğrulanabilir sonuçlar.',
   alternates: { canonical: 'https://ramsesdigital.com/portfolyo' },
   openGraph: {
     title: 'Portföy — Ramses Dijital',

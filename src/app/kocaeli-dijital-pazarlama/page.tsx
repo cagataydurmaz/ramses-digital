@@ -87,7 +87,7 @@ const sectors = [
 
 const faqs = [
   { q: 'Kocaeli\'deki rakiplerime karşı nasıl öne çıkabilirim?', a: 'Üç odak noktası: (1) Google Haritalar\'da üst sıra — çoğu yerel rakip GBP\'yi hâlâ eksik dolduruyor. (2) Yerel anahtar kelimede içerik üstünlüğü — "İzmit + hizmetiniz" aramasında bilgi veren tek site olmak. (3) Kullanıcı yorumları — yerel aramalarda en belirleyici faktörlerden biri.' },
-  { q: 'Kocaeli\'deki KOBİ\'ler dijital pazarlamadan gerçekten fayda görüyor mu?', a: 'Kesinlikle. Portföyümüzdeki Kocaeli merkezli Psk. Nur Çelen\'in sitesi SEO çalışması sonrası organik aramadan düzenli randevu almaya başladı. Yerel işletmeler için dijital pazarlama; reklam panolarından ve gazetelerden çok daha ölçülebilir ve maliyet etkin sonuçlar verir.' },
+  { q: 'Kocaeli\'deki KOBİ\'ler dijital pazarlamadan gerçekten fayda görüyor mu?', a: 'Evet, doğru kurgulandığında. Yerel işletmeler için dijital pazarlama; reklam panolarından ve gazetelerden çok daha ölçülebilir ve maliyet etkin sonuçlar verir.' },
   { q: 'Uzaktan çalışıyor musunuz, yoksa yerinde mi?', a: 'Tüm hizmetlerimiz uzaktan yürütülüyor. Toplantılar Google Meet/Zoom üzerinden, raporlar dijital rapor panosu ve PDF ile paylaşılıyor. Kocaeli kökenli olmamız yerel pazarı anlamamızı sağlıyor; fiziksel ofis gerekliliği ortadan kalktı.' },
   { q: 'Yapay zeka reklamcılığı ve GEO nedir, Kocaeli işletmesi için gerekli mi?', a: 'GEO (Generative Engine Optimization), ChatGPT veya Gemini\'de "Kocaeli\'de [sektörünüz]" aramasında alıntılanma olasılığını artırmak için yapılan içerik ve yapı çalışmasıdır. AEO (Answer Engine Optimization) ise Google\'da direkt cevap kutusuna girmektir. Yapay zekâ destekli arama özellikleri yaygınlaşıyor; bugün başlayan işletmeler yarın önemli bir avantaja sahip olacak.' },
   ...cityServiceFaqs('kocaeli', 'pazarlama'),
@@ -264,11 +264,11 @@ export default function KocaeliDijitalPazarlamaPage() {
           <div className="bg-blue-500/5 border border-blue-500/15 rounded-2xl p-8 text-center">
             <CheckCircle2 size={32} className="text-blue-400 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-white mb-3">
-              Kocaeli&apos;den Gerçek Müşterilerimiz Var
+              Çalışmalarımızı Canlı İnceleyin
             </h2>
             <p className="text-zinc-400 mb-6 max-w-xl mx-auto text-sm leading-relaxed">
-              Portföyümüzdeki Psk. Nur Çelen (Kocaeli psikolog) SEO ve web çalışması sonrası Google&apos;da
-              üst sıralara çıkarak organik randevu almaya başladı. Boş söz değil, canlı referans.
+              Portföyümüzdeki her proje yayında. Hukuk bürosu, e-ticaret, üretim ve platform sitelerimizi
+              ziyaret edip nasıl çalıştığımızı kendiniz görebilirsiniz.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/portfolyo" className="inline-flex items-center gap-2 group border border-blue-500/40 hover:border-blue-500 text-blue-400 hover:text-blue-300 text-sm font-medium rounded-full px-6 py-3 transition-all">

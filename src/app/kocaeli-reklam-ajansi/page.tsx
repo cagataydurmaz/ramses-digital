@@ -45,11 +45,10 @@ const whyUs = [
   { icon: Factory, title: 'Sanayi Bölgesini Biliyoruz', desc: 'Kocaeli\'nin OSB\'leri ve B2B üretim işletmeleri için dijital pazarlamanın farklı çalıştığını biliyoruz — jenerik ajans şablonu kullanmıyoruz.' },
   { icon: Building2, title: 'Her İlçeye Özel Strateji', desc: 'Gebze\'deki bir fabrika ile Gölcük\'teki bir klinik aynı kampanyayla yönetilmez. İlçe ve sektöre göre ayrı strateji kurarız.' },
   { icon: ShieldCheck, title: 'Şeffaf Raporlama', desc: 'Reklam harcamasının nereye gittiğini, hangi ilçeden dönüşüm geldiğini her ay açık biçimde raporlarız.' },
-  { icon: CheckCircle2, title: 'Kanıtlanmış Referanslar', desc: 'Kocaeli bölgesinden gerçek, canlı müşteri siteleri — istediğiniz zaman ziyaret edip inceleyebilirsiniz.' },
+  { icon: CheckCircle2, title: 'Kanıtlanmış Referanslar', desc: 'Gerçek ve canlı müşteri siteleri — istediğiniz zaman ziyaret edip inceleyebilirsiniz.' },
 ]
 
 const clients = [
-  { name: 'Psk. Nur Çelen', detail: 'Kocaeli psikolog — Yerel SEO & Web', url: 'https://nurcelen.com' },
   { name: 'Av. Mert Anıl Güler', detail: 'İstanbul avukat — Web & SEO', url: 'https://www.mertanilguler.av.tr' },
   { name: 'Av. Furkan Arıkan', detail: 'İstanbul avukat — Web & SEO', url: 'https://www.furkanarikan.av.tr' },
   { name: 'Gamzeli Dermokozmetik', detail: 'E-ticaret & SEO', url: 'https://gamzelidermokozmetik.com' },

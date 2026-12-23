@@ -186,11 +186,10 @@ export default function IzmitSeoPage() {
             <div className="flex items-start gap-4">
               <CheckCircle2 size={24} className="text-blue-400 shrink-0 mt-1" />
               <div>
-                <h2 className="text-xl font-bold text-white mb-2">Kocaeli&apos;den Gerçek SEO Sonucu</h2>
+                <h2 className="text-xl font-bold text-white mb-2">SEO Çalışmalarımızı Canlı Görün</h2>
                 <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-                  Psk. Nur Çelen (Kocaeli psikolog) için yaptığımız web ve yerel SEO çalışması sonrası site
-                  Google&apos;da 1. sayfaya taşındı ve yeni randevu talepleri getirmeye başladı.
-                  İddia değil — <a href="https://nurcelen.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">nurcelen.com</a> adresini ziyaret edebilirsiniz.
+                  Portföyümüzde Google Search Console verileriyle anlattığımız başarı hikâyeleri var.
+                  Hangi çalışmanın ne kadar sürede nasıl bir sonuç verdiğini oradan inceleyebilirsiniz.
                 </p>
                 <Link href="/portfolyo" className="text-blue-400 text-sm font-medium flex items-center gap-1.5 hover:gap-2.5 transition-all">
                   Tüm Referanslar <ArrowRight size={13} />

@@ -133,13 +133,12 @@ export default function KocaeliWebTasarimPage() {
         <div className="max-w-4xl mx-auto">
           <div className="bg-blue-500/5 border border-blue-500/15 rounded-2xl p-8">
             <CheckCircle2 size={24} className="text-blue-400 mb-3" />
-            <h2 className="text-xl font-bold text-white mb-2">Kocaeli Referanslarımız Canlı</h2>
+            <h2 className="text-xl font-bold text-white mb-2">Referanslarımız Canlı</h2>
             <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-              Kocaeli psikolog Psk. Nur Çelen için tasarladığımız site SEO odaklı yapısıyla Google&apos;da üst sıralara çıktı.
-              Hukuk bürosu, e-ticaret ve platform projelerimizi portföyden inceleyebilirsiniz.
+              Üretim, hukuk bürosu, e-ticaret ve platform projelerimizin hepsi yayında; portföyden inceleyebilirsiniz.
             </p>
             <div className="flex flex-wrap gap-2 mb-4">
-              {['nurcelen.com', 'mertanilguler.av.tr', 'gamzelidermokozmetik.com'].map((url) => (
+              {['tenvorsprings.com.tr', 'mertanilguler.av.tr', 'gamzelidermokozmetik.com'].map((url) => (
                 <span key={url} className="flex items-center gap-1.5 text-xs bg-white/[0.04] border border-white/[0.06] text-zinc-400 rounded-full px-3 py-1">
                   <Globe size={10} className="text-blue-400" /> {url}
                 </span>

@@ -190,11 +190,10 @@ export default function KocaeliSeoPage() {
         <div className="max-w-4xl mx-auto">
           <div className="bg-blue-500/5 border border-blue-500/15 rounded-2xl p-8">
             <CheckCircle2 size={24} className="text-blue-400 mb-4" />
-            <h2 className="text-xl font-bold text-white mb-2">Gerçek Kocaeli Referansı</h2>
+            <h2 className="text-xl font-bold text-white mb-2">Gerçek SEO Verileri, Canlı Siteler</h2>
             <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-              Psk. Nur Çelen (Kocaeli psikolog) için yaptığımız yerel SEO ve web çalışması sonrası
-              site Google&apos;da 1. sayfaya taşındı ve yeni randevu talepleri getirmeye başladı.
-              Canlı görün: <a href="https://nurcelen.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">nurcelen.com</a>
+              Tamamladığımız SEO çalışmalarının bir kısmını Google Search Console rakamlarıyla yayınlıyoruz.
+              Siteleri açıp gezebilir, sonuçları portföy sayfamızdan okuyabilirsiniz.
             </p>
             <Link href="/portfolyo" className="text-blue-400 text-sm font-medium flex items-center gap-1.5 hover:gap-2.5 transition-all">
               Tüm Referanslar <ArrowRight size={13} />

@@ -102,14 +102,6 @@ export const reviews: CustomerReview[] = [
     date: '2026-07-24',
   },
   {
-    name: 'Nur Çelen',
-    subtitle: 'Kocaeli Psikolog',
-    rating: 5,
-    text: 'Web sitemi ve reklam süreçlerimi profesyonel bir şekilde yönetti. Süreç boyunca her konuda hızlı geri dönüş aldı, isteklerimi dikkate aldı ve ortaya tam istediğim gibi bir çalışma çıktı. Emeğiniz ve ilginiz için çok teşekkür ederim.',
-    source: 'google',
-    date: '2026-07-24',
-  },
-  {
     name: 'Gamzeli Dermokozmetik',
     subtitle: 'E-Ticaret Ekibi',
     rating: 5,

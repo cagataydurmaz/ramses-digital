@@ -99,8 +99,8 @@ export const sektorler: SektorVeri[] = [
       { ad: 'Google Ads (uygunsa)', href: ADS, not: 'Mevzuata uygun, bilgilendirici metinlerle arama kampanyaları.' },
     ],
     bloglar: [{ label: 'Diş Hekimleri İçin Dijital Pazarlama Rehberi', href: '/blog/dis-hekimleri-icin-dijital-pazarlama-rehberi' }],
-    portfoy: ['nur-celen', 'gamzeli-dermokozmetik'],
-    portfoyNot: 'Diş kliniğine özel bir vaka çalışmamız henüz yok; sağlık alanından canlı projelerimizi inceleyebilirsiniz.',
+    portfoy: ['gamzeli-dermokozmetik'],
+    portfoyNot: 'Diş kliniğine özel bir vaka çalışmamız henüz yok; sağlık alanından canlı projemizi inceleyebilirsiniz.',
     sss: [
       { q: 'Diş klinikleri Google Ads kullanabilir mi?', a: 'Sağlık reklamlarında sınırlar vardır. Uygun durumlarda, bilgilendirici ve mevzuata uygun metinlerle arama kampanyası kurulabilir; her kampanyayı bu açıdan kontrol ediyoruz.' },
       { q: 'Diş kliniği için SEO mu, Google Ads mi?', a: 'SEO kalıcı ve uzun vadeli görünürlük sağlar; Google Ads daha hızlı başlar ama bütçe bitince durur. Çoğu klinik için önce web sitesi ve yerel SEO, ardından ihtiyaca göre Ads mantıklıdır.' },
@@ -140,7 +140,7 @@ export const sektorler: SektorVeri[] = [
       { ad: 'Web Tasarım', href: WEB, not: 'Sakin, güven veren ve mobilde kolay iletişim sağlayan kişisel site.' },
     ],
     bloglar: [{ label: 'Psikologlar ve Terapistler İçin Dijital Pazarlama Rehberi', href: '/blog/psikologlar-icin-dijital-pazarlama-rehberi' }],
-    portfoy: ['nur-celen', 'terapisti-bul'],
+    portfoy: ['terapisti-bul'],
     sss: [
       { q: 'Psikologlar reklam verebilir mi?', a: 'Sağlık alanındaki tanıtım kuralları ve meslek etiği ciddi sınırlar koyar. Bu yüzden ağırlıklı olarak SEO, içerik ve Google İşletme Profili ile organik görünürlük öneriyoruz.' },
       { q: 'Online terapi için ayrı bir strateji gerekir mi?', a: 'Evet. Online seans verdiğinizde rakipleriniz tüm Türkiye’deki uzmanlar olur; içerik ve sayfa yapısını şehirden bağımsız aramalara göre kurmak gerekir.' },
@@ -350,8 +350,8 @@ export const sektorler: SektorVeri[] = [
       { ad: 'Google Ads (uygunsa)', href: ADS, not: 'Mevzuata uygun, bilgilendirici metinlerle branş bazlı kampanyalar.' },
     ],
     bloglar: [{ label: 'Google Yorumları Nasıl Artırılır?', href: '/blog/google-yorumlari-nasil-artirilir' }, { label: 'Diş Klinikleri ve Sağlık Sektörü', href: '/sektorler/dis-hekimleri-klinikler' }],
-    portfoy: ['nur-celen', 'terapisti-bul'],
-    portfoyNot: 'Hastaneye özel bir vaka çalışmamız henüz yok; sağlık alanından canlı projelerimizi inceleyebilirsiniz.',
+    portfoy: ['terapisti-bul'],
+    portfoyNot: 'Hastaneye özel bir vaka çalışmamız henüz yok; sağlık alanından canlı projemizi inceleyebilirsiniz.',
     sss: [
       { q: 'Hastane sitesinde her branş için ayrı sayfa gerekli mi?', a: 'Evet. Hastalar "ortopedi doktoru", "çocuk doktoru" gibi branş adıyla arar. Her branş için ayrı, bilgilendirici sayfa hem Google’da görünürlüğü hem hastanın doğru bölüme ulaşmasını kolaylaştırır.' },
       { q: 'Hekim sayfaları neden önemli?', a: 'Hastaların önemli bir kısmı hekimi adıyla arar ve yorumlara bakar. Uzmanlık ve deneyimi anlatan hekim sayfaları güven verir ve bu aramalarda hastanenizi öne çıkarır.' },
@@ -388,8 +388,8 @@ export const sektorler: SektorVeri[] = [
       { ad: 'Google Ads (uygunsa)', href: ADS, not: 'Mevzuata uygun metinlerle tedavi bazlı kampanyalar.' },
     ],
     bloglar: [{ label: 'Diş Hekimleri İçin Sektör Sayfası', href: '/sektorler/dis-hekimleri-klinikler' }, { label: 'Google Yorumları Nasıl Artırılır?', href: '/blog/google-yorumlari-nasil-artirilir' }],
-    portfoy: ['nur-celen', 'gamzeli-dermokozmetik'],
-    portfoyNot: 'Diş merkezine özel bir vaka çalışmamız henüz yok; sağlık alanından canlı projelerimizi inceleyebilirsiniz.',
+    portfoy: ['gamzeli-dermokozmetik'],
+    portfoyNot: 'Diş merkezine özel bir vaka çalışmamız henüz yok; sağlık alanından canlı projemizi inceleyebilirsiniz.',
     sss: [
       { q: 'Birden fazla şubemiz var, her biri için ayrı sayfa gerekir mi?', a: 'Evet. Her şube için ayrı sayfa ve ayrı Google İşletme Profili, hastanın kendisine en yakın şubeyi bulmasını sağlar ve ilçe bazlı aramalarda görünürlüğü artırır.' },
       { q: 'Yabancı hastalara ulaşmak için ne gerekir?', a: 'Hastanın kendi dilinde tedavi süreci, süre, konaklama ve iletişim bilgisini veren sayfalar ve bu dillerde yapılan aramalara yönelik içerik. Otomatik çeviri yerine düzgün çeviri güven verir.' },

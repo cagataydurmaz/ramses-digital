@@ -3001,7 +3001,7 @@ export const posts: Post[] = [
         <li>Düzenli olarak (ayda birkaç kez) güncel fotoğraf ve post paylaşın</li>
         <li>Danışan yorumlarını nazikçe isteyin ve gelen yorumlara profesyonel yanıt verin</li>
       </ul>
-      <p>Gerçek bir örnek: <a href="/portfolyo/nur-celen">Psk. Nur Çelen</a> için sıfırdan kurduğumuz, yerel SEO odaklı site, Google'da 1. sayfaya taşındı — aynı yaklaşımı <a href="/portfolyo/terapisti-bul">TerapistiBul</a> platformunda yapay zeka destekli eşleştirme ile birleştirdik.</p>
+      <p>Gerçek bir örnek: <a href="/portfolyo/terapisti-bul">TerapistiBul</a> platformunda danışanları uzmanlarla yapay zeka destekli eşleştirmeyle buluşturuyoruz.</p>
 
       <h2>İçerik Stratejisi: Bilgilendirici, Etik, Değerli</h2>
       <p>"Anksiyete belirtileri nelerdir", "çift terapisi ne zaman gerekir" gibi bilgilendirici makaleler hem gerçek değer sunar hem Google'a uzmanlığınızı gösterir. Bu içerikler asla teşhis veya tedavi tavsiyesi niteliğinde olmamalı; genel bilgilendirme çerçevesinde kalmalıdır.</p>
