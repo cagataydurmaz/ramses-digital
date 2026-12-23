@@ -2,7 +2,7 @@ import type { Post } from './posts'
 
 // Kasım 2026 blog yazıları. Sitede açık fiyat yazılmaz; fiyat için AI teklif hesaplayıcıya yönlendirilir.
 
-const YAZAR = 'Çağatay Durmaz'
+const YAZAR = 'Ramses Dijital'
 const TARIH = '2026-11-19'
 
 export const kasim2026Postlari: Post[] = [
@@ -20,7 +20,6 @@ export const kasim2026Postlari: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['SEO Fiyatları', 'SEO', 'Fiyatlandırma', 'Yerel SEO', 'Şeffaflık'],
     content: `
       <div class="callout">
@@ -109,7 +108,6 @@ export const kasim2026Postlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Google Ads Fiyatları', 'Google Ads', 'Tıklama Başı Maliyet', 'Reklam Bütçesi', 'Fiyatlandırma'],
     content: `
       <div class="callout">
@@ -212,7 +210,6 @@ export const kasim2026Postlari: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Google Yorumları', 'Google İşletme Profili', 'Yerel SEO', 'Google Haritalar', 'İtibar Yönetimi'],
     content: `
       <div class="callout">
@@ -309,7 +306,6 @@ export const kasim2026Postlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['WhatsApp ile Satış', 'WhatsApp Business', 'Konuşarak Satış', 'Otomasyon', 'Müşteri Adayı'],
     content: `
       <div class="callout">
@@ -401,7 +397,6 @@ export const kasim2026Postlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Instagram', 'Sıfırdan Büyütme', 'İşletme Hesabı', 'Reels', 'Sosyal Medya'],
     content: `
       <div class="callout">
@@ -497,7 +492,6 @@ export const kasim2026Postlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Influencer Pazarlaması', 'Influencer', 'Mikro Influencer', 'Instagram', 'TikTok'],
     content: `
       <div class="callout">
@@ -602,7 +596,6 @@ export const kasim2026Postlari: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
     tags: ['Web Sitesi Fiyatları', 'Web Tasarım', 'Kurumsal Web Sitesi', 'Fiyatlandırma'],
     content: `
       <div class="callout">

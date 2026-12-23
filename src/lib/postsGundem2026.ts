@@ -5,8 +5,7 @@ import type { Post } from './posts'
 // Sitede açık fiyat yazılmaz; uydurma istatistik, müşteri sonucu veya sıralama garantisi yok.
 // Görseller telifsiz kaynaklardan (Unsplash, Pexels, Pixabay) alınıp sitede barındırılır.
 
-const YAZAR = 'Çağatay Durmaz'
-const ROL = 'İş Geliştirme ve Yapay Zekâ Lideri'
+const YAZAR = 'Ramses Dijital'
 const TARIH = '2026-11-25'
 
 export const gundem2026Postlari: Post[] = [
@@ -24,7 +23,6 @@ export const gundem2026Postlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: ROL,
     tags: ['Google AI Modu', 'SEO', 'Yapay Zekâ Arama', 'AI Bakışı', 'Yerel SEO'],
     content: `
       <div class="callout">
@@ -123,7 +121,6 @@ export const gundem2026Postlari: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: ROL,
     tags: ['ChatGPT Reklamları', 'ChatGPT Ads', 'Dijital Reklam', 'Yapay Zekâ', 'Google Ads'],
     content: `
       <div class="callout">
@@ -211,7 +208,6 @@ export const gundem2026Postlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: ROL,
     tags: ['Reklam Yönetmeliği', 'Influencer', 'Ticaret Bakanlığı', 'Yapay Zekâ', 'Sosyal Medya'],
     content: `
       <div class="callout">
@@ -295,7 +291,6 @@ export const gundem2026Postlari: Post[] = [
     readTime: 7,
     date: TARIH,
     author: YAZAR,
-    authorRole: ROL,
     tags: ['İstanbul SEO', 'Yerel SEO', 'Beşiktaş', 'Sarıyer', 'Göktürk', 'Google Haritalar'],
     content: `
       <div class="callout">
@@ -391,7 +386,6 @@ export const gundem2026Postlari: Post[] = [
     readTime: 6,
     date: TARIH,
     author: YAZAR,
-    authorRole: ROL,
     tags: ['Pazarlama Takvimi 2027', 'Kampanya Planlama', 'Ramazan', 'Bayram', 'Efsane Cuma'],
     content: `
       <div class="callout">
@@ -484,7 +478,6 @@ export const gundem2026Postlari: Post[] = [
     readTime: 7,
     date: '2026-11-29',
     author: YAZAR,
-    authorRole: ROL,
     tags: ['Google Core Update', 'Çekirdek Güncelleme', 'SEO', 'Search Console', 'Sıralama Düşüşü'],
     content: `
       <div class="stat-grid">
@@ -594,7 +587,6 @@ export const gundem2026Postlari: Post[] = [
     readTime: 7,
     date: '2026-11-30',
     author: YAZAR,
-    authorRole: ROL,
     tags: ['Google Ads', 'Google Ads Yenilikleri', 'AI Max', 'Geçersiz Trafik', 'Reklam Ölçümü'],
     content: `
       <div class="stat-grid">

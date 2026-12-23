@@ -22,14 +22,6 @@ export const reviews: CustomerReview[] = [
     date: '2026-12-02',
   },
   {
-    name: 'Batuhan Özbalaban',
-    subtitle: '',
-    rating: 5,
-    text: 'İlgisi, çözüm odaklı çalışması ve işini yakınen takip etmesiyle oldukça profesyonel bir çalışma ile karşılaştım. Özellikle son medya tarafında işimizi oldukça hızlandırdı. Kendilerine burdan da teşekkürlerimi iletmek isterim.',
-    source: 'google',
-    date: '2026-12-02',
-  },
-  {
     name: 'Salih Y.',
     subtitle: '',
     rating: 5,
@@ -84,14 +76,6 @@ export const reviews: CustomerReview[] = [
     text: 'İşletmemizin reklam faaliyetlerini başarıyla yürütüyorlar. Çağatay bey çok yardımcı oldu, ilgili ve işini titizlikle yapıyor.',
     source: 'google',
     date: '2026-07-19',
-  },
-  {
-    name: 'Atalay Durmaz',
-    subtitle: '',
-    rating: 5,
-    text: 'İşini titizlikle yapan, vizyoner bir ekip.',
-    source: 'google',
-    date: '2026-05-26',
   },
   {
     name: 'Mert Anıl Güler',

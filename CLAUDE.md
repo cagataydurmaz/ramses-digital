@@ -12,6 +12,7 @@ Türkçe dijital pazarlama ajansı sitesi. Next.js 14 App Router + Tailwind + Ty
 - **Tasarım/renk değişikliği önce onay.** Hero'ya dokunma. Yeni sayfalar mevcut bileşen ve sınıflarla yapılır.
 - **Sitede açık fiyat yok** (₺ rakamı yazma). Fiyat için AI teklif hesaplayıcı: `SehirTeklifBolumu` / `/teklif-al`. Fiyat verisi sadece `src/lib/pricing.ts` (hesaplayıcı kullanır).
 - **Uydurma yok:** istatistik, müşteri sonucu, sıralama garantisi, "orada ofisimiz var" yazma. Doğrulanmış: 50+ proje, 50+ müşteri, 5+ yıl, %96 memnuniyet, Google 5.0/5 (yorum sayısı yazılmaz). Ofis: İzmit (Kocaeli'de "yüz yüze görüşebiliriz" denebilir; diğer illerde "uzaktan").
+- **Ekip ve yüz yok (23 Aralık 2026, kullanıcı kararı):** Sitede, Google İşletme'de ve sosyal medyada ekip bölümü, ekip fotoğrafı ve ekip üyesi adı bulunmaz. Blog yazarı "Ramses Dijital". "Ekibimiz" gibi genel ifade serbest.
 - Avukat, eczane gibi reklam yasağı olan mesleklerde Google Ads önerilmez. Sağlıkta mevzuata uygun, iddiasız dil.
 - Başka sitelerden metin kopyalanmaz (fikir/yapı serbest).
 - Formlarda "Ortalama 2 saat içinde dönüş yapıyoruz" notu onaylı.

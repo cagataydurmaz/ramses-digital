@@ -16,7 +16,6 @@ export interface Post {
   readTime: number
   date: string
   author: string
-  authorRole: string
   tags: string[]
 }
 
@@ -36,8 +35,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 6,
     date: '2023-08-22',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['SEO', 'Google', 'Organik Trafik', 'Anahtar Kelime'],
     content: `
       <h2>Google'da Zirveye Çıkmanın 7 Sırrı</h2>
@@ -155,8 +153,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 6,
     date: '2023-11-14',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Google Ads', 'PPC', 'ROI', 'Kampanya Optimizasyonu'],
     content: `
       <div class="callout">
@@ -288,8 +285,7 @@ export const posts: Post[] = [
     coverGradient: 'from-pink-500/10 to-pink-900/5',
     readTime: 5,
     date: '2024-02-08',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Instagram', 'Sosyal Medya', 'Organik Büyüme', 'Reels', 'İçerik Stratejisi'],
     content: `
       <h2>Instagram Algoritması: Organik Büyümenin Formülü</h2>
@@ -378,8 +374,7 @@ export const posts: Post[] = [
     coverGradient: 'from-violet-500/10 to-violet-900/5',
     readTime: 5,
     date: '2024-05-30',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Strateji', 'Ajans Seçimi', 'Veri Analizi', 'ROI', 'Mühendislik'],
     content: `
       <h2>Neden Mühendislik Temelli Ajans Seçmelisiniz?</h2>
@@ -467,8 +462,7 @@ export const posts: Post[] = [
     coverGradient: 'from-cyan-500/10 to-cyan-900/5',
     readTime: 5,
     date: '2024-09-17',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Core Web Vitals', 'Teknik SEO', 'Sayfa Hızı', 'Dönüşüm Oranı', 'LCP', 'CLS'],
     content: `
       <h2>Core Web Vitals ile Dönüşüm Oranınızı Artırın</h2>
@@ -552,8 +546,7 @@ export const posts: Post[] = [
     coverGradient: 'from-emerald-500/10 to-emerald-900/5',
     readTime: 4,
     date: '2024-12-03',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Yapay Zeka', 'Rakip Analizi', 'Strateji', 'ChatGPT', 'Rekabetçi İstihbarat'],
     content: `
       <h2>Yapay Zekâ ile Rakip Analizi: Adım Adım Rehber</h2>
@@ -647,8 +640,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-amber-900/5',
     readTime: 4,
     date: '2025-02-19',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['E-Posta Pazarlama', 'Açılma Oranı', 'Segmentasyon', 'Otomasyon', 'Konu Satırı'],
     content: `
       <h2>E-Posta Pazarlamada Açılma Oranı Nasıl Artırılır?</h2>
@@ -744,11 +736,10 @@ export const posts: Post[] = [
     coverGradient: 'from-emerald-500/10 to-teal-900/5',
     readTime: 6,
     date: '2025-11-28',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['GEO', 'AI SEO', 'ChatGPT', 'Perplexity', 'Generative Engine Optimization', 'LLM'],
     content: `
-      <p><strong>Son güncelleme: Nisan 2025 · Yazar: Çağatay Durmaz, Ramses Dijital</strong></p>
+      <p><strong>Son güncelleme: Nisan 2025 · Yazar: Ramses Dijital</strong></p>
 
       <p>Bir kullanıcı ChatGPT'ye "İstanbul'da en iyi dijital pazarlama ajansı hangisi?" diye sorduğunda, ya da Perplexity'de "KOBİ'ler için SEO yapan güvenilir ajanslar" aradığında — markanız bu cevaplarda yer alıyor mu?</p>
 
@@ -887,11 +878,10 @@ export const posts: Post[] = [
     coverGradient: 'from-violet-500/10 to-indigo-900/5',
     readTime: 6,
     date: '2026-04-04',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['SEO', 'GEO', 'AEO', 'AI', 'ChatGPT', 'Perplexity', 'Yapay Zeka', 'Dijital Pazarlama'],
     content: `
-      <p><strong>Yayın tarihi: 4 Nisan 2026 · Yazar: Çağatay Durmaz, Ramses Dijital</strong></p>
+      <p><strong>Yayın tarihi: 4 Nisan 2026 · Yazar: Ramses Dijital</strong></p>
 
       <p>Bir kullanıcı artık "ayakkabı" yazmıyor. Şöyle soruyor: <em>"Ayağım düz taban, haftada 3 gün koşuyorum, hangi koşu ayakkabısını almalıyım?"</em> Ve cevabı Google'ın 10 mavi linkinden değil, ChatGPT'nin tek bir paragrafından alıyor.</p>
 
@@ -1048,8 +1038,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 6,
     date: '2026-04-25',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Yerel SEO', 'Kocaeli', 'Google Business Profile', 'KOBİ'],
     content: `
       <h2>Kocaeli'de SEO Neden Önemli?</h2>
@@ -1165,8 +1154,7 @@ export const posts: Post[] = [
     coverGradient: 'from-fuchsia-500/10 to-fuchsia-900/5',
     readTime: 4,
     date: '2026-04-20',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['n8n', 'Zapier', 'Make', 'Otomasyon', 'No-Code'],
     content: `
       <h2>İş Akışı Otomasyonunda Üç Dev: n8n, Zapier, Make</h2>
@@ -1267,8 +1255,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 4,
     date: '2026-04-15',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Google Search Console', 'SEO', 'Analytics', 'Sitemap'],
     content: `
       <h2>Google Search Console Nedir?</h2>
@@ -1400,8 +1387,7 @@ export const posts: Post[] = [
     coverGradient: 'from-violet-500/10 to-violet-900/5',
     readTime: 5,
     date: '2026-04-10',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Schema Markup', 'JSON-LD', 'Structured Data', 'GEO'],
     content: `
       <h2>Schema Markup Nedir?</h2>
@@ -1524,8 +1510,7 @@ export const posts: Post[] = [
     coverGradient: 'from-emerald-500/10 to-emerald-900/5',
     readTime: 5,
     date: '2026-04-05',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Backlink', 'Link Building', 'SEO', 'Domain Authority'],
     content: `
       <h2>Backlink Nedir?</h2>
@@ -1645,8 +1630,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 5,
     date: '2026-03-30',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Meta Description', 'CTR', 'SEO', 'Copywriting'],
     content: `
       <h2>Meta Açıklama Nedir, Neden Önemli?</h2>
@@ -1769,8 +1753,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 5,
     date: '2026-04-30',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['İzmit', 'Reklam Ajansı', 'KOBİ', 'Ajans Seçimi'],
     content: `
       <h2>İzmit'te Reklam Ajansı Seçmek Neden Zor?</h2>
@@ -1918,8 +1901,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 5,
     date: '2026-04-29',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Restoran', 'İzmit', 'Yerel SEO', 'Google Maps'],
     content: `
       <h2>İzmit Restoranları İçin Dijital Pazarlama Neden Kritik?</h2>
@@ -2064,8 +2046,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 4,
     date: '2026-07-01',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Dijital Pazarlama', 'Uzaktan Çalışma', 'Ajans Seçimi', 'Türkiye'],
     content: `
       <h2>Neden Artık Şehrinizdeki Ajansla Sınırlı Değilsiniz?</h2>
@@ -2161,8 +2142,7 @@ export const posts: Post[] = [
     coverGradient: 'from-cyan-500/10 to-cyan-900/5',
     readTime: 4,
     date: '2026-07-05',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['SEO', 'Ajans Seçimi', 'Freelancer', 'Bütçe'],
     content: `
       <h2>İki Farklı Model, İki Farklı Risk Profili</h2>
@@ -2261,8 +2241,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 4,
     date: '2026-07-09',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Google Ads', 'Ajans Seçimi', 'PPC', 'Bütçe Yönetimi'],
     content: `
       <h2>Google Ads Bütçeniz, Doğrudan Kâr veya Zarar Demek</h2>
@@ -2380,8 +2359,7 @@ export const posts: Post[] = [
     coverGradient: 'from-emerald-500/10 to-emerald-900/5',
     readTime: 5,
     date: '2026-07-14',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['GEO', 'AI Overviews', 'Google', 'SEO 2026'],
     content: `
       <h2>Google AI Overviews Nedir?</h2>
@@ -2486,8 +2464,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 5,
     date: '2026-07-18',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['E-E-A-T', 'SEO', 'İçerik Stratejisi', 'Google'],
     content: `
       <h2>E-E-A-T Nedir?</h2>
@@ -2600,8 +2577,7 @@ export const posts: Post[] = [
     coverGradient: 'from-indigo-500/10 to-indigo-900/5',
     readTime: 4,
     date: '2026-07-22',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Web Tasarım', 'CRO', 'UX', 'Dönüşüm Oranı'],
     content: `
       <h2>Tasarım Bir Sanat Değil, Bir Dönüşüm Aracıdır</h2>
@@ -2696,8 +2672,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 4,
     date: '2026-07-30',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Hukuk', 'Avukat SEO', 'Sektörel', 'İçerik Stratejisi'],
     content: `
       <h2>Avukatlar İçin Reklam Neden Yasak?</h2>
@@ -2782,8 +2757,7 @@ export const posts: Post[] = [
     coverGradient: 'from-fuchsia-500/10 to-fuchsia-900/5',
     readTime: 4,
     date: '2026-08-07',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['n8n', 'E-Ticaret', 'Otomasyon', 'CRM'],
     content: `
       <h2>E-Ticarette Manuel İş Yükü Nereye Gidiyor?</h2>
@@ -2874,8 +2848,7 @@ export const posts: Post[] = [
     coverGradient: 'from-pink-500/10 to-pink-900/5',
     readTime: 4,
     date: '2026-08-15',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['LinkedIn', 'B2B', 'İçerik Stratejisi', 'Sosyal Medya'],
     content: `
       <h2>LinkedIn, Instagram'ın B2B Versiyonu Değildir</h2>
@@ -2962,8 +2935,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 4,
     date: '2026-07-26',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Psikoloji', 'Terapi', 'Sektörel', 'Yerel SEO'],
     content: `
       <h2>Danışan Arayan Biri İlk Önce Ne Yapar? Google'a Bakar.</h2>
@@ -3055,8 +3027,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 4,
     date: '2026-08-03',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Diş Hekimliği', 'Sektörel', 'Google Ads', 'Yerel SEO'],
     content: `
       <h2>Diş Kliniği Ararken İnsanlar Ne Yazar?</h2>
@@ -3141,8 +3112,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 4,
     date: '2026-08-11',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Veterinerlik', 'Sektörel', 'Yerel SEO', 'Yapay Zeka'],
     content: `
       <h2>"En Yakın Veteriner" — Panik Anındaki Arama</h2>
@@ -3225,8 +3195,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 4,
     date: '2026-08-19',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Mali Müşavir', 'Muhasebe', 'B2B', 'Sektörel'],
     content: `
       <h2>Bir Şirket Mali Müşavir Değiştirirken Ne Arar?</h2>
@@ -3310,8 +3279,7 @@ export const posts: Post[] = [
     coverGradient: 'from-fuchsia-500/10 to-fuchsia-900/5',
     readTime: 5,
     date: '2026-08-27',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Vaka Analizi', 'GEO', 'AEO', 'Eğitim Teknolojisi', 'Web Tasarım'],
     content: `
       <h2>Müşteri: IEYP International</h2>
@@ -3388,8 +3356,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 5,
     date: '2026-08-29',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Fiyatlandırma', 'SEO', 'Google Ads', 'Web Tasarım', 'Şeffaflık'],
     content: `
       <div class="callout">
@@ -3465,8 +3432,7 @@ export const posts: Post[] = [
     coverGradient: 'from-orange-500/10 to-orange-900/5',
     readTime: 5,
     date: '2026-08-31',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['E-Ticaret', 'SEO', 'Google Ads', 'E-Posta Pazarlama', 'Sektörel'],
     content: `
       <h2>E-Ticarette Dijital Pazarlama Neden Farklı Çalışır?</h2>
@@ -3549,8 +3515,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 5,
     date: '2026-10-28',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Yerel SEO', 'İlçe SEO', 'pSEO', 'Google Haritalar'],
     content: `
       <h2>İlçe Bazlı SEO Neden Çalışıyor?</h2>
@@ -3622,8 +3587,7 @@ export const posts: Post[] = [
     coverGradient: 'from-violet-500/10 to-violet-900/5',
     readTime: 5,
     date: '2026-10-28',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['AEO', 'GEO', 'Yerel SEO', 'Yapay Zekâ'],
     content: `
       <h2>AEO ve GEO Nedir?</h2>
@@ -3693,8 +3657,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 7,
     date: '2026-11-17',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Kayseri', 'B2B SEO', 'Google Ads', 'Mobilya', 'Sanayi'],
     content: `
       <h2>Kayseri'de Üretici Firmaların Dijital Durumu</h2>
@@ -3775,8 +3738,7 @@ export const posts: Post[] = [
     coverGradient: 'from-blue-500/10 to-blue-900/5',
     readTime: 5,
     date: '2026-11-17',
-    author: 'Çağatay Durmaz',
-    authorRole: 'İş Geliştirme ve Yapay Zekâ Lideri',
+    author: 'Ramses Dijital',
     tags: ['Kayseri', 'Yerel SEO', 'Google İşletme Profili', 'KOBİ'],
     content: `
       <h2>Kayseri'de Yerel Arama Nasıl Çalışır?</h2>

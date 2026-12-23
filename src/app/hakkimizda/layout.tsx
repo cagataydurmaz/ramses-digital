@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Hakkımızda | Ramses Dijital — Mühendislik Temelli Dijital Ajans',
   description:
-    'Mühendis kökenli bir ekiple çalışan Ramses Dijital\'in hikâyesi, ekibi ve değerleri. 50+ tamamlanan proje, 5+ yıl deneyim.',
+    'Mühendis kökenli bir ekiple çalışan Ramses Dijital\'in hikâyesi ve değerleri. 50+ tamamlanan proje, 5+ yıl deneyim.',
   openGraph: {
     title: 'Hakkımızda | Ramses Dijital',
     description: 'Mühendislik disiplini ile dijital pazarlamayı birleştiren ajans. 5+ yıl deneyim, 50+ proje.',
@@ -30,14 +30,6 @@ export default function HakkimizdaLayout({ children }: { children: React.ReactNo
               '@type': 'Organization',
               name: 'Ramses Dijital',
               url: 'https://ramsesdigital.com',
-              employee: {
-                '@type': 'Person',
-                name: 'Çağatay Durmaz',
-                jobTitle: 'İş Geliştirme ve Yapay Zekâ Lideri',
-                description: 'Elektrik-elektronik mühendisi. Yapay zekâ ve otomasyon, SEO, Google Ads ve web projeleri yürütüyor.',
-                image: 'https://ramsesdigital.com/ekip/cagatay-durmaz-2026b.webp',
-                url: 'https://ramsesdigital.com/hakkimizda',
-              },
             },
           }),
         }}

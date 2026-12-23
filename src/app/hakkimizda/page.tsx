@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import CalendlyButton from '@/components/CalendlyButton'
-import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2, Sparkles, Linkedin } from 'lucide-react'
+import { Target, Zap, Heart, Shield, Users, Award, Globe, Code2 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Hakkımızda – Mühendislik Temelli Dijital Ajans | Ramses',
@@ -10,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://ramsesdigital.com/hakkimizda' },
   openGraph: {
     title: 'Hakkımızda | Ramses Dijital',
-    description: 'Performans odaklı dijital pazarlama ajansı. Ekibimiz, değerlerimiz ve başarı hikayemiz.',
+    description: 'Performans odaklı dijital pazarlama ajansı. Hikâyemiz, değerlerimiz ve çalışma biçimimiz.',
     url: 'https://ramsesdigital.com/hakkimizda',
     images: ['https://ramsesdigital.com/og-image.png'],
   },
@@ -118,95 +117,6 @@ export default function AboutPage() {
                   </div>
                 )
               })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Ekip */}
-      <section aria-labelledby="ekip" className="py-16 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
-            <p className="text-blue-500 text-sm font-medium tracking-wider uppercase mb-3">Ekibimiz</p>
-            <h2 id="ekip" className="text-3xl md:text-4xl font-bold text-white">Sizinle Çalışan Ekip</h2>
-          </div>
-          <div className="grid md:grid-cols-2 gap-5">
-            {/* Çağatay Durmaz: ekibin içinde, sitede "kurucu" yazılmaz (10 Aralık 2026) */}
-            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-              <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
-                <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
-                <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-                <Image src="/ekip/cagatay-durmaz-2026b-kare.webp" alt="Çağatay Durmaz, Ramses Dijital iş geliştirme ve yapay zekâ lideri" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-white text-lg font-semibold">Çağatay Durmaz</h3>
-                <p className="text-blue-400 text-sm font-medium mb-2">İş Geliştirme ve Yapay Zekâ Lideri</p>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  Satış ve iş birliklerini, SEO, reklam ve yapay zekâ otomasyon projelerinin stratejisini yürütür.
-                  Elektrik-Elektronik Mühendisi; 5+ yıldır işletmelerin dijitalde büyümesi üzerine çalışır.
-                </p>
-                <a href="https://www.linkedin.com/in/cagataydurmaz/" target="_blank" rel="noopener noreferrer" aria-label="Çağatay Durmaz LinkedIn profili" className="inline-flex items-center gap-1.5 text-[#0A66C2] hover:underline text-sm font-medium mt-2">
-                  <Linkedin size={15} /> LinkedIn
-                </a>
-              </div>
-            </div>
-            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-              <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
-                <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
-                <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-                <Image src="/ekip/batuhan-ozbalaban-kare.webp" alt="Batuhan Özbalaban, Ramses Dijital proje ve satış yöneticisi" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-white text-lg font-semibold">Batuhan Özbalaban</h3>
-                <p className="text-blue-400 text-sm font-medium mb-2">Proje ve Satış Yöneticisi</p>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  İşletmelerle ilk görüşmeden teklif ve proje planına kadar süreci yürütür. Metalurji ve Malzeme
-                  Mühendisi; otomotiv sektöründe proje ve satış mühendisliği deneyimine sahiptir.
-                </p>
-              </div>
-            </div>
-            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-              <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
-                <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
-                <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-                <Image src="/ekip/hakan-ay-kare.webp" alt="Hakan Ay, Ramses Dijital kurumsal satış yöneticisi" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-white text-lg font-semibold">Hakan Ay</h3>
-                <p className="text-blue-400 text-sm font-medium mb-2">Kurumsal Satış Yöneticisi</p>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  Kurumsal müşterilerle iş birliklerini ve yeni iş fırsatlarını yürütür. Çevre Mühendisi; B2B
-                  satış, bayi yönetimi ve müşteri operasyonlarında deneyime sahiptir.
-                </p>
-              </div>
-            </div>
-            <div className="bg-[#0D1225] border border-white/[0.06] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-              <div className="relative shrink-0 w-24 h-24 md:w-28 md:h-28">
-                <div className="absolute -inset-[3px] rounded-full bg-[conic-gradient(from_210deg,#3b82f6,#8b5cf6,#d946ef,#3b82f6)]" aria-hidden />
-                <div className="absolute -inset-[1px] rounded-full bg-[#0A0F1E]" aria-hidden />
-                <Image src="/ekip/atalay-durmaz-kare.webp" alt="Atalay Durmaz, Ramses Dijital yazılım ve yapay zekâ geliştirici" width={240} height={240} className="relative w-full h-full rounded-full object-cover p-1" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-white text-lg font-semibold">Atalay Durmaz</h3>
-                <p className="text-blue-400 text-sm font-medium mb-2">Yazılım ve Yapay Zekâ Geliştirici</p>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  Web siteleri, e-ticaret altyapıları ve yapay zekâ entegrasyonlarını geliştirir. Bilgisayar
-                  Mühendisliği öğrencisi; Next.js ve yapay zekâ ile uçtan uca bir e-ticaret platformu kurdu.
-                </p>
-              </div>
-            </div>
-            <div className="bg-[#0D1225] border border-white/[0.06] md:col-span-2 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-              <div className="shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-full bg-blue-500/10 ring-1 ring-blue-500/30 flex items-center justify-center">
-                <Sparkles size={34} className="text-blue-400" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-white text-lg font-semibold">Uzman Ekibimiz</h3>
-                <p className="text-blue-400 text-sm font-medium mb-2">SEO · Reklam · Tasarım · Yazılım</p>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  Her projede SEO, Google ve Meta reklamları, web tasarımı ve yazılım alanlarında çalışan
-                  uzmanlarımız birlikte yer alır; işi planlar, uygular ve her ay raporlar.
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -345,27 +255,6 @@ export default function AboutPage() {
               description:
                 'Performans odaklı dijital pazarlama ajansı. Mühendislik temelli yaklaşımla SEO, Google Ads ve n8n otomasyon hizmetleri sunuyoruz.',
               url: 'https://ramsesdigital.com',
-              employee: [
-                { '@type': 'Person', name: 'Çağatay Durmaz', jobTitle: 'İş Geliştirme ve Yapay Zekâ Lideri', image: 'https://ramsesdigital.com/ekip/cagatay-durmaz-2026b-kare.webp', sameAs: ['https://www.linkedin.com/in/cagataydurmaz/'] },
-                {
-                  '@type': 'Person',
-                  name: 'Batuhan Özbalaban',
-                  jobTitle: 'Proje ve Satış Yöneticisi',
-                  image: 'https://ramsesdigital.com/ekip/batuhan-ozbalaban-kare.webp',
-                },
-                {
-                  '@type': 'Person',
-                  name: 'Hakan Ay',
-                  jobTitle: 'Kurumsal Satış Yöneticisi',
-                  image: 'https://ramsesdigital.com/ekip/hakan-ay-kare.webp',
-                },
-                {
-                  '@type': 'Person',
-                  name: 'Atalay Durmaz',
-                  jobTitle: 'Yazılım ve Yapay Zekâ Geliştirici',
-                  image: 'https://ramsesdigital.com/ekip/atalay-durmaz-kare.webp',
-                },
-              ],
             },
           }),
         }}
