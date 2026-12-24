@@ -187,4 +187,8 @@ export const blogZenginlestirme: Record<string, Zengin> = {
     kisa: 'Google Ads’te Kasım 2026’nın en önemli yenilikleri geçersiz trafik kartı, AI Max tıklamalarını ayıran {search_term_matchtype} parametresi, A/B test önerileri ve video reklamlar için markalı arama ölçümüdür. AI Modu’ndaki reklamlar ise Türkiye’de henüz açılmadı; Aralık’ta önce geçersiz trafik kartına ve arama terimleri raporuna bakın.',
     bilesen: 'ads-butce', video: 'google-ads',
   },
+  'instagram-yapay-zeka-etiketi': {
+    kisa: 'Instagram, gerçek fotoğraf ya da video sanılabilecek yapay zekâ içeriklerinde etiket istiyor; etiketlenmeyen bu içerikler sizi takip etmeyen kişilere önerilmiyor. Meta’ya göre etiketin kendisi erişimi düşürmüyor; çizim gibi stilize içerikler ve küçük düzenlemeler muaf.',
+    bilesen: 'sosyal-medya',
+  },
 }

@@ -682,4 +682,112 @@ export const gundem2026Postlari: Post[] = [
       <p>Kasım yeniliklerinin ortak noktası şeffaflık: Bütçenin nereye gittiğini ve talebin nereden geldiğini daha net görmek artık mümkün. Bu verileri okuyup karara dönüştürmek ise düzenli takip ister. Reklam hesabınız için ihtiyacınıza göre bir plan görmek isterseniz <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilir veya <a href="/hizmetler/google-ads">Google Ads hizmetimizi</a> inceleyebilirsiniz. Hesabınıza birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Google%20Ads%20hesab%C4%B1m%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
     `,
   },
+  // ─── 8. INSTAGRAM YAPAY ZEKÂ ETİKETİ (24 Aralık 2026) ───────────────
+  {
+    slug: 'instagram-yapay-zeka-etiketi',
+    coverImage: '/gorseller/blog/instagram-yapay-zeka-etiketi.webp',
+    title: 'Instagram Yapay Zekâ Etiketi: Etiketsiz AI Görseller Artık Keşfette Çıkmıyor',
+    excerpt:
+      'Instagram 2 Aralık 2026’da kuralı sıkılaştırdı: Gerçek fotoğraf sanılabilecek yapay zekâ görselleri etiketlenmezse takip etmeyen kişilere önerilmiyor, tekrar edilirse tüm profil önerilerden çıkabiliyor. İşletme hesabınız için hangi içerik etiket ister, hangisi istemez, ne yapmalısınız?',
+    category: 'Sosyal Medya',
+    categoryColor: 'pink',
+    emoji: '🏷️',
+    coverGradient: 'from-pink-500/10 to-pink-900/5',
+    readTime: 7,
+    date: '2026-12-24',
+    author: YAZAR,
+    tags: ['Instagram', 'Yapay Zekâ Etiketi', 'Instagram Keşfet', 'Reels', 'Sosyal Medya Yönetimi'],
+    content: `
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-number">2 Aralık</span><span class="stat-label">Instagram etiketsiz gerçekçi AI içeriğine yönelik kuralı duyurdu</span></div>
+        <div class="stat-card"><span class="stat-number">Keşfet</span><span class="stat-label">Etiketsiz içerik, takip etmeyenlere yapılan önerilerden çıkarılıyor</span></div>
+        <div class="stat-card"><span class="stat-number emerald">Etkisiz</span><span class="stat-label">Meta’ya göre etiketin kendisi dağıtımı etkilemiyor</span></div>
+      </div>
+
+      <h2>Ne Değişti? (Özet Tablo)</h2>
+      <p>Yapay zekâ ile hazırlanan görseller artık birçok işletmenin vitrin, kampanya ve Reels içeriğinde. Instagram’ın yeni yaklaşımı “yasaklamak” değil, “açıkça söylemek”. Değişikliği tek tabloda topladık:</p>
+      <table>
+        <thead><tr><th>Konu</th><th>Önce</th><th>2 Aralık 2026’dan sonra</th></tr></thead>
+        <tbody>
+          <tr><td>Gerçekçi AI görsel</td><td>Etiket çoğunlukla isteğe bağlıydı</td><td>Gerçek fotoğraf sanılabiliyorsa etiket bekleniyor</td></tr>
+          <tr><td>Etiketsiz gerçekçi içerik</td><td>Normal şekilde önerilebiliyordu</td><td>Takip etmeyenlere önerilmiyor (Keşfet, Reels akışı)</td></tr>
+          <tr><td>Sürekli etiketsiz paylaşım</td><td>Belirgin bir yaptırım yoktu</td><td>Profilin tamamı önerilerden çıkabiliyor</td></tr>
+          <tr><td>Kameradan çekilmiş içerik</td><td>Ayrı bir işaret yoktu</td><td>“Kamerayla çekildi” türünde yeni bir bilgi etiketi geliyor</td></tr>
+          <tr><td>Facebook sayfaları</td><td>“AI creator” etiketi</td><td>AI ile üretilmiş kişiler paylaşan sayfalarda “AI-generated Page” etiketi</td></tr>
+        </tbody>
+      </table>
+      <p>Kaynak: <a href="https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/" target="_blank" rel="noopener">TechCrunch, 2 Aralık 2026</a> · <a href="https://creators.instagram.com/blog/ai-generated-profile-label" target="_blank" rel="noopener">Instagram Creators blogu</a></p>
+
+      <h2>Hangi İçerik Etiket İster, Hangisi İstemez?</h2>
+      <p>Belirleyici soru şu: <strong>Bakan kişi bunun gerçekten yaşandığını ya da çekildiğini düşünür mü?</strong> Düşünüyorsa etiket gerekir. İşletmelerin en sık kullandığı içerikleri bu soruya göre sınıfladık:</p>
+      <table>
+        <thead><tr><th>İçerik örneği</th><th>Etiket gerekir mi?</th><th>Neden?</th></tr></thead>
+        <tbody>
+          <tr><td>Hiç var olmayan mekânın gerçekçi “salon” fotoğrafı</td><td>✅ Evet</td><td>Gerçek bir yer sanılır</td></tr>
+          <tr><td>Yapay zekâ ile üretilmiş gerçekçi “müşteri” ya da model yüzü</td><td>✅ Evet</td><td>Gerçek bir kişi sanılır</td></tr>
+          <tr><td>Ürünün AI ile oluşturulmuş gerçekçi kullanım sahnesi</td><td>✅ Evet</td><td>Çekilmiş bir fotoğraf gibi görünür</td></tr>
+          <tr><td>Gerçekçi AI seslendirme ile yapılan “röportaj” videosu</td><td>✅ Evet</td><td>Gerçek bir konuşma sanılabilir</td></tr>
+          <tr><td>Çizgi film, illüstrasyon, belirgin dijital sanat</td><td>❌ Hayır</td><td>Açıkça stilize; gerçek sanılmaz</td></tr>
+          <tr><td>Kendi fotoğrafınızda kırpma, ışık, arka plan temizliği gibi küçük düzenleme</td><td>❌ Hayır</td><td>Küçük AI düzenlemeleri muaf</td></tr>
+          <tr><td>Metni AI ile yazılmış, görseli gerçek çekim olan gönderi</td><td>❌ Hayır</td><td>Etiket görsel ve ses içindir</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Sağlık, güzellik ve estetik işletmeleri için ek not:</strong> “Önce/sonra” gibi sonuç gösteren görsellerin yapay zekâ ile üretilmesi hem platform kuralı hem de reklam mevzuatı açısından risklidir. Bu tür içerikte AI görsel kullanmamanızı öneriyoruz. Mevzuat tarafını <a href="/blog/reklam-yonetmeligi-2026-isletmeler">Reklam Yönetmeliği 2026 yazımızda</a> anlattık.</p>
+
+      <h2>Etiketsiz Paylaşırsanız Ne Olur?</h2>
+      <p>Instagram’ın açıkladığı süreç kademeli. Hesabınız kapanmıyor; ama yeni kişilere ulaşma şansınız azalıyor. İşletmeler için asıl kayıp burada, çünkü yeni müşteri çoğunlukla sizi henüz takip etmeyen kişilerden gelir.</p>
+      <ol>
+        <li><strong>Uyarı:</strong> Paylaşmadan önce dosyanızda yaygın yapay zekâ işaretleri (üretim aracının bıraktığı bilgi) varsa Instagram sizi uyarabilir.</li>
+        <li><strong>Gönderi önerilerden çıkar:</strong> Etiketsiz gerçekçi içerik, takip etmeyenlere gösterilen önerilerde yer almaz. Takipçileriniz yine görebilir.</li>
+        <li><strong>Bildirim:</strong> Gönderinizin bu nedenle önerilerden çıkarılabileceği size bildirilir.</li>
+        <li><strong>Düzeltme:</strong> Etiketi eklediğinizde gönderi yeniden önerilebilir hâle gelir. Yanlış tespit edildiğini düşünüyorsanız inceleme isteyebilirsiniz.</li>
+        <li><strong>Tekrar ederse:</strong> Sürekli etiketsiz gerçekçi AI içeriği paylaşan profiller, profil düzeyinde önerilerden çıkabilir.</li>
+      </ol>
+      <p>Hesabınızın önerilere uygunluğunu uygulamadaki <strong>Hesap Durumu</strong> sayfasından takip edebilirsiniz; itirazlar da buradan yapılır (<a href="https://help.instagram.com/338481628002750/" target="_blank" rel="noopener">Instagram Yardım: Hesap Durumu</a>).</p>
+
+      <h2>Etiket Erişimi Düşürür mü?</h2>
+      <p>En çok sorulan soru bu. Meta’nın açıklamasına göre etiket <strong>bilgilendirme amaçlıdır ve dağıtımı etkilemez</strong>. Ceza, etiketlenmesi gerektiği hâlde etiketlenmeyen içeriğe uygulanıyor. Kısacası “etiket koyarsam görünmem” korkusu yersiz; asıl risk etiketsiz paylaşmak.</p>
+      <table>
+        <thead><tr><th>Durum</th><th>Takipçilere görünür mü?</th><th>Takip etmeyenlere önerilir mi?</th></tr></thead>
+        <tbody>
+          <tr><td>Gerçek çekim, etiketsiz</td><td>Evet</td><td>Evet</td></tr>
+          <tr><td>Gerçekçi AI, etiketli</td><td>Evet</td><td>Evet</td></tr>
+          <tr><td>Gerçekçi AI, etiketsiz</td><td>Evet</td><td>Hayır</td></tr>
+          <tr><td>Stilize AI (çizim), etiketsiz</td><td>Evet</td><td>Evet</td></tr>
+        </tbody>
+      </table>
+
+      <h2>İşletme Hesabı İçin 6 Adımlık Kontrol Listesi</h2>
+      <ol>
+        <li><strong>Son 30 günü gözden geçirin:</strong> Gerçekçi AI görsel ya da video içeren gönderilerinizi listeleyin.</li>
+        <li><strong>Eksik etiketleri ekleyin:</strong> Gönderiyi düzenleyip yapay zekâ etiketini açın. Seçeneğin adı ve yeri uygulama sürümüne göre değişebilir; genellikle paylaşım ekranındaki gelişmiş ayarlarda bulunur (<a href="https://help.instagram.com/1555776438852001" target="_blank" rel="noopener">Instagram Yardım: AI etiketleri</a>).</li>
+        <li><strong>Planlama aracınızı kontrol edin:</strong> Bazı zamanlama araçlarında etiket seçeneği bulunmayabilir. Bu durumda paylaşımdan sonra gönderiyi uygulamadan ya da web’den düzenleyerek etiketi ekleyin.</li>
+        <li><strong>Hesap Durumu’na bakın:</strong> Önerilerden çıkarılmış bir gönderi ya da profil uyarısı var mı?</li>
+        <li><strong>Ekibinize tek kural verin:</strong> “Gerçek sanılabilecek AI görseli = etiket.” Tasarımcı, ajans ya da çalışanınız aynı kuralı uygulasın.</li>
+        <li><strong>Gerçek çekimi ihmal etmeyin:</strong> Mekânınızın, ürününüzün ve hizmetinizin gerçek fotoğrafları güven için hâlâ en güçlü içerik. AI’ı süsleme ve fikir aşamasında kullanın.</li>
+      </ol>
+      <p>Yapay zekâyı Reels üretiminde nasıl kullanabileceğinizi <a href="/blog/yapay-zeka-ile-reels-hazirlama">Yapay Zekâ ile Reels hazırlama rehberimizde</a>, sıfırdan büyüme stratejisini ise <a href="/blog/sifirdan-instagram-isletme-hesabi-buyutme">Instagram işletme hesabı büyütme yazımızda</a> bulabilirsiniz.</p>
+
+      <h2>Bu Kural Neden Önemli?</h2>
+      <p>Instagram’da yeni müşteri kazanmanın ana yolu öneriler: Keşfet, Reels akışı ve “sizin için önerilenler”. Etiketsiz bir gönderi bu kanallardan çıktığında, hesabınız yalnızca mevcut takipçilerine konuşur. Takipçi sayısı az olan yeni ve yerel işletmeler için bu, erişimin büyük kısmını kaybetmek demektir. Etiketlemek ise birkaç saniyelik bir iş.</p>
+      <p>İkinci neden güven. Müşteri bir salonun ya da kliniğin gönderisinde gördüğü mekânı ziyaret ettiğinde farklı bir yerle karşılaşırsa, kaybedilen şey bir gönderinin erişimi değil, işletmenin itibarıdır. Şeffaf etiket bu riski de azaltır.</p>
+
+      <h2>Sık Sorulan Sorular</h2>
+      <h3>Yapay zekâ ile yazdığım açıklamalar için de etiket gerekir mi?</h3>
+      <p>Hayır. Etiket kuralı gerçekçi görünen görsel, video ve ses içindir. AI ile yazılmış açıklama ya da başlık için etiket istenmiyor; yine de metni yayınlamadan önce kendiniz okuyup doğrulayın.</p>
+      <h3>Canva veya benzeri bir araçta arka planı yapay zekâ ile sildim, etiket koymalı mıyım?</h3>
+      <p>Kırpma, ışık ayarı, arka plan temizliği gibi küçük düzenlemeler muaf. Ancak sahneye gerçek sanılacak yeni bir kişi, mekân ya da nesne eklediyseniz etiket koyun.</p>
+      <h3>Etiketi sonradan eklersem gönderi yeniden önerilir mi?</h3>
+      <p>Instagram’ın açıklamasına göre etiketi eklediğinizde gönderi yeniden önerilere uygun hâle gelebilir. Yanlış tespit edildiğini düşünüyorsanız Hesap Durumu üzerinden inceleme isteyebilirsiniz.</p>
+      <h3>Kural Türkiye’de de geçerli mi?</h3>
+      <p>Duyuruda bir ülke sınırlaması belirtilmedi; kural Instagram’ın genel öneri kuralları kapsamında açıklandı. Yeni özellikler hesaplara kademeli açıldığı için uyarı ve etiket ekranlarını bazı hesaplar daha geç görebilir.</p>
+      <h3>Reklamlar da bu kurala tabi mi?</h3>
+      <p>Duyuru organik önerilerle ilgili; reklamlar için ayrı bir değişiklik açıklanmadı. Meta’nın reklam politikaları ve Türkiye’deki reklam mevzuatı ayrıca geçerlidir; yanıltıcı AI görseli reklamda da risklidir.</p>
+      <h3>Hesabımda yapay zekâ ile üretilmiş bir “marka yüzü” var, ne yapmalıyım?</h3>
+      <p>Bu durumda profil düzeyinde “yapay zekâ tarafından oluşturulan profil” etiketini profil düzenleme ekranından açmanız gerekir. Instagram’a göre bu etiketi kendiniz eklediğinizde erişiminiz değişmez.</p>
+
+      <h3>Sonuç</h3>
+      <p>Yapay zekâ, sosyal medya içeriğini hızlandıran güçlü bir araç; yeni kural da onu kullanmayı yasaklamıyor, yalnızca açık olmayı istiyor. Gerçekçi AI içeriğini etiketleyin, gerçek çekimle dengeleyin ve önerilerden düşen gönderi var mı düzenli kontrol edin. Instagram hesabınız için içerik planı ve yönetim desteği isterseniz <a href="/hizmetler/sosyal-medya">sosyal medya hizmetimizi</a> inceleyebilir, ihtiyacınıza göre bir plan görmek için <a href="/teklif-al">AI teklif hesaplayıcıyı</a> kullanabilirsiniz. Hesabınıza birlikte bakmak isterseniz <a href="https://wa.me/905355601936?text=Merhaba%2C%20Instagram%20hesab%C4%B1m%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp’tan yazın</a>; ortalama 2 saat içinde dönüş yapıyoruz.</p>
+    `,
+  },
 ]
